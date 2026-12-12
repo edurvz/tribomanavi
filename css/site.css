@@ -20,7 +20,7 @@
   --texto-2: #e8e8e8;
   --texto-3: #b5b5b5;
   --raio: 16px;
-  --titulo: "Archivo Black", "Arial Black", sans-serif;
+  --titulo: "Lilita One", "Arial Rounded MT Bold", sans-serif;
   --corpo: "Nunito", system-ui, sans-serif;
 }
 
@@ -50,7 +50,7 @@ code { font: inherit; }
   letter-spacing: .01em;
   paint-order: stroke fill;
   -webkit-text-stroke: .16em var(--contorno);
-  text-shadow: 0 .09em 0 var(--contorno), 0 .16em 0 var(--ouro);
+  text-shadow: none;
 }
 h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; margin: 0 0 .5rem; }
 h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.05; margin: 0 0 1rem; display: flex; align-items: center; gap: .6rem; }
