@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-12T05:10:47Z",
+ "atualizado": "2026-12-12T15:31:28Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -23,13 +23,27 @@
    "tag": "#2JV0UC2JP",
    "cv": 18,
    "funcao": "Ancião",
-   "trofeus": 615,
-   "doou": 781,
-   "recebeu": 632,
+   "trofeus": 655,
+   "doou": 947,
+   "recebeu": 746,
    "xp": 239,
    "liga": {
     "nome": "Electro League 32",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iX8uNhG6jBcQATWFS8a0gtidGy9O1PRYtXZZMTtUK3U.png"
+   }
+  },
+  {
+   "nome": "Lous",
+   "tag": "#Q0YJG92U2",
+   "cv": 16,
+   "funcao": "Ancião",
+   "trofeus": 551,
+   "doou": 502,
+   "recebeu": 415,
+   "xp": 152,
+   "liga": {
+    "nome": "Dragon League 28",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/YCZ7O_3_c8eCBYvX-92qiWeLc6Md6eNJ5A8O-2vUg7I.png"
    }
   },
   {
@@ -38,8 +52,8 @@
    "cv": 15,
    "funcao": "Colíder",
    "trofeus": 467,
-   "doou": 2117,
-   "recebeu": 4969,
+   "doou": 2205,
+   "recebeu": 5316,
    "xp": 159,
    "liga": {
     "nome": "Titan League 25",
@@ -47,25 +61,11 @@
    }
   },
   {
-   "nome": "Lous",
-   "tag": "#Q0YJG92U2",
-   "cv": 16,
-   "funcao": "Ancião",
-   "trofeus": 443,
-   "doou": 388,
-   "recebeu": 249,
-   "xp": 152,
-   "liga": {
-    "nome": "Dragon League 28",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/YCZ7O_3_c8eCBYvX-92qiWeLc6Md6eNJ5A8O-2vUg7I.png"
-   }
-  },
-  {
    "nome": "H1R05H1",
    "tag": "#YVCPGCGQ",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 414,
+   "trofeus": 427,
    "doou": 583,
    "recebeu": 0,
    "xp": 187,
@@ -80,7 +80,7 @@
    "cv": 14,
    "funcao": "Membro",
    "trofeus": 393,
-   "doou": 330,
+   "doou": 413,
    "recebeu": 0,
    "xp": 124,
    "liga": {
@@ -89,13 +89,27 @@
    }
   },
   {
+   "nome": "Luís Novack",
+   "tag": "#20R88V82G",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 358,
+   "doou": 0,
+   "recebeu": 0,
+   "xp": 156,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+   }
+  },
+  {
    "nome": "Lone Wolf",
    "tag": "#GCGJV8YVR",
    "cv": 14,
-   "funcao": "Colíder",
+   "funcao": "Membro",
    "trofeus": 353,
-   "doou": 749,
-   "recebeu": 1869,
+   "doou": 166,
+   "recebeu": 0,
    "xp": 129,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -159,13 +173,27 @@
    }
   },
   {
+   "nome": "tiquin",
+   "tag": "#QVYUJ8J2G",
+   "cv": 16,
+   "funcao": "Ancião",
+   "trofeus": 330,
+   "doou": 218,
+   "recebeu": 1047,
+   "xp": 134,
+   "liga": {
+    "nome": "P.E.K.K.A League 24",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
+   }
+  },
+  {
    "nome": "rafa kk1809",
    "tag": "#R8QJPY28U",
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 327,
-   "doou": 83,
-   "recebeu": 365,
+   "doou": 166,
+   "recebeu": 418,
    "xp": 127,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -191,38 +219,10 @@
    "tag": "#QR8U2U2QL",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 287,
+   "trofeus": 302,
    "doou": 0,
    "recebeu": 0,
    "xp": 161,
-   "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
-   }
-  },
-  {
-   "nome": "tiquin",
-   "tag": "#QVYUJ8J2G",
-   "cv": 16,
-   "funcao": "Ancião",
-   "trofeus": 276,
-   "doou": 218,
-   "recebeu": 1047,
-   "xp": 134,
-   "liga": {
-    "nome": "P.E.K.K.A League 24",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
-   }
-  },
-  {
-   "nome": "Luís Novack",
-   "tag": "#20R88V82G",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 257,
-   "doou": 0,
-   "recebeu": 0,
-   "xp": 156,
    "liga": {
     "nome": "Golem League 21",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
@@ -235,7 +235,7 @@
    "funcao": "Ancião",
    "trofeus": 242,
    "doou": 107,
-   "recebeu": 451,
+   "recebeu": 504,
    "xp": 140,
    "liga": {
     "nome": "Golem League 21",
@@ -254,6 +254,20 @@
    "liga": {
     "nome": "Golem League 20",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
+   }
+  },
+  {
+   "nome": "NAN UCHIHA",
+   "tag": "#9RRVJRY0R",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 218,
+   "doou": 389,
+   "recebeu": 166,
+   "xp": 165,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
    }
   },
   {
@@ -277,7 +291,7 @@
    "funcao": "Colíder",
    "trofeus": 213,
    "doou": 358,
-   "recebeu": 629,
+   "recebeu": 664,
    "xp": 147,
    "liga": {
     "nome": "Titan League 27",
@@ -341,20 +355,6 @@
    }
   },
   {
-   "nome": "NAN UCHIHA",
-   "tag": "#9RRVJRY0R",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 144,
-   "doou": 389,
-   "recebeu": 83,
-   "xp": 165,
-   "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
-   }
-  },
-  {
    "nome": "ya",
    "tag": "#R0VG0PCC8",
    "cv": 16,
@@ -362,21 +362,21 @@
    "trofeus": 122,
    "doou": 18,
    "recebeu": 0,
-   "xp": 104,
+   "xp": 105,
    "liga": {
     "nome": "Golem League 20",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
    }
   },
   {
-   "nome": "Atreus",
-   "tag": "#QUGRQCQCP",
+   "nome": "Killer Pig",
+   "tag": "#8RG9Y2GC",
    "cv": 18,
    "funcao": "Membro",
-   "trofeus": 91,
-   "doou": 650,
+   "trofeus": 80,
+   "doou": 0,
    "recebeu": 0,
-   "xp": 228,
+   "xp": 254,
    "liga": {
     "nome": "Legend League III",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/BvEu_UE53UzADvTRiU9AdyOrlvb1RqvBmMau_uX6xm0.png"
@@ -387,8 +387,8 @@
    "tag": "#2LCV2Q2LR",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 59,
-   "doou": 0,
+   "trofeus": 71,
+   "doou": 53,
    "recebeu": 0,
    "xp": 188,
    "liga": {
@@ -401,13 +401,27 @@
    "tag": "#GU0VC8PRU",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 36,
+   "trofeus": 44,
    "doou": 139,
    "recebeu": 50,
    "xp": 132,
    "liga": {
     "nome": "Golem League 19",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yS8XBv_a_SNtCpcofsWMFaojRNwO504Py7HyDCBCjYU.png"
+   }
+  },
+  {
+   "nome": "STF.TDJ edu",
+   "tag": "#20UVCP8UY",
+   "cv": 15,
+   "funcao": "Colíder",
+   "trofeus": 42,
+   "doou": 408,
+   "recebeu": 254,
+   "xp": 160,
+   "liga": {
+    "nome": "P.E.K.K.A League 22",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
    }
   },
   {
@@ -422,20 +436,6 @@
    "liga": {
     "nome": "Titan League 27",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/1AhObOl55grQIWnGmn1J9qMWq5pmRA3aBObfYkQEjko.png"
-   }
-  },
-  {
-   "nome": "STF.TDJ edu",
-   "tag": "#20UVCP8UY",
-   "cv": 15,
-   "funcao": "Colíder",
-   "trofeus": 0,
-   "doou": 408,
-   "recebeu": 254,
-   "xp": 160,
-   "liga": {
-    "nome": "P.E.K.K.A League 22",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
    }
   },
   {
@@ -488,7 +488,7 @@
    "trofeus": 0,
    "doou": 328,
    "recebeu": 0,
-   "xp": 195,
+   "xp": 196,
    "liga": {
     "nome": "Witch League 17",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/3mEMvpajLceJ3EKu7u_JIh_cOEsT7wyh701zum9hqCY.png"
@@ -528,7 +528,7 @@
    "cv": 13,
    "funcao": "Membro",
    "trofeus": 0,
-   "doou": 15,
+   "doou": 98,
    "recebeu": 0,
    "xp": 132,
    "liga": {
@@ -618,26 +618,21 @@
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
-   "estrelas": 16,
-   "destruicao": 58.8,
-   "ataques": 8,
+   "estrelas": 30,
+   "destruicao": 100.0,
+   "ataques": 15,
    "brasao": "https://api-assets.clashofclans.com/badges/200/BrvUcvNCRsdIA8dvzE5BiV7C8Axe10UhZpMPCh2nIyk.png"
   },
   "eles": {
    "nome": "BACCA WARRIOR⚽⚽",
    "tag": "#VQJJQRVR",
-   "estrelas": 3,
-   "destruicao": 13.1,
-   "ataques": 2,
+   "estrelas": 14,
+   "destruicao": 57.0,
+   "ataques": 7,
    "brasao": "https://api-assets.clashofclans.com/badges/200/Xfe3_jBWRGPaUJLa_gKnvG1T3LQIxqRZ8RPZi5TL_kw.png"
   },
   "faltam": [
-   "wederson",
-   "Ainz Ooal Gown",
-   "H1R05H1",
-   "Hashirama",
    "Alienware",
-   "Lone Wolf",
    "philip.wak",
    "LUAN"
   ],
@@ -650,6 +645,10 @@
      {
       "estrelas": 3,
       "destruicao": 100
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100
      }
     ]
    },
@@ -657,13 +656,26 @@
     "nome": "Ainz Ooal Gown",
     "cv": 18,
     "posicao": 2,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
    },
    {
     "nome": "H1R05H1",
     "cv": 15,
     "posicao": 3,
     "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
      {
       "estrelas": 3,
       "destruicao": 100
@@ -674,7 +686,16 @@
     "nome": "Hashirama",
     "cv": 15,
     "posicao": 4,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
    },
    {
     "nome": "Alienware",
@@ -720,6 +741,10 @@
      {
       "estrelas": 2,
       "destruicao": 82
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100
      }
     ]
    },
@@ -753,8 +778,8 @@
     "nome": "FAYAS (SR)",
     "cv": 18,
     "posicao": 2,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Newt",
@@ -767,15 +792,15 @@
     "nome": "MRxGURUNG",
     "cv": 15,
     "posicao": 4,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Lord drogan",
     "cv": 15,
     "posicao": 5,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Panjshir DRAGON",
@@ -795,22 +820,22 @@
     "nome": "Shark",
     "cv": 15,
     "posicao": 8,
-    "estrelas": 2,
-    "destruicao": 93
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "MegaMind",
     "cv": 16,
     "posicao": 9,
-    "estrelas": 2,
-    "destruicao": 95
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Juicy Melon",
     "cv": 14,
     "posicao": 10,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    }
   ]
  },
@@ -1001,6 +1026,314 @@
    "estrelasDeles": 73,
    "nossaDestruicao": 95.7,
    "destruicaoDeles": 82.5
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-10-02T06:59:29Z",
+   "tamanho": 35,
+   "adversario": "PEJUANG KECIL",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/lswyKFzexbbAqAaIcgcDjE0RaDK5mPu25TnCAHXKjEQ.png",
+   "nossasEstrelas": 102,
+   "estrelasDeles": 89,
+   "nossaDestruicao": 98.0,
+   "destruicaoDeles": 91.3
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-09-30T04:23:47Z",
+   "tamanho": 40,
+   "adversario": "TEAM LEVELING",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/j1et6STL8d83BIQo8p301mV7uvAvCYE_VhYjMcavc2Y.png",
+   "nossasEstrelas": 120,
+   "estrelasDeles": 28,
+   "nossaDestruicao": 100.0,
+   "destruicaoDeles": 26.7
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-09-27T10:49:18Z",
+   "tamanho": 35,
+   "adversario": "Veneyork",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/zayuw40mCv5oxj5I5SPIcgQsRwtfZGtiixaFaljGMvw.png",
+   "nossasEstrelas": 85,
+   "estrelasDeles": 75,
+   "nossaDestruicao": 85.7,
+   "destruicaoDeles": 79.8
+  },
+  {
+   "resultado": "lose",
+   "fim": "2026-09-25T07:35:28Z",
+   "tamanho": 15,
+   "adversario": "_SPT_",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/nMGVqFMIzByoMco6cveB962pg9PPSgmQ7baQwQRWvLw.png",
+   "nossasEstrelas": 40,
+   "estrelasDeles": 43,
+   "nossaDestruicao": 95.1,
+   "destruicaoDeles": 97.3
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-09-23T07:29:57Z",
+   "tamanho": 30,
+   "adversario": "Воины",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/aSS0LKkJUcU8M0hfuhWKPaF3YcQ9X9RfU4A-tJx17oI.png",
+   "nossasEstrelas": 89,
+   "estrelasDeles": 51,
+   "nossaDestruicao": 100.0,
+   "destruicaoDeles": 69.9
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-09-21T06:01:02Z",
+   "tamanho": 35,
+   "adversario": "RAINBOW",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/tmFJJHDzG24Sp4rt3cHqmVq44eT8lwdqZ85tbzGiR1o.png",
+   "nossasEstrelas": 100,
+   "estrelasDeles": 85,
+   "nossaDestruicao": 98.1,
+   "destruicaoDeles": 86.1
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-09-19T04:34:00Z",
+   "tamanho": 30,
+   "adversario": "BACO TROPERS",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/MHy35mV22tV935OJgpTEMRac6KoG4ZhEeCr4Lho7eLk.png",
+   "nossasEstrelas": 90,
+   "estrelasDeles": 19,
+   "nossaDestruicao": 100.0,
+   "destruicaoDeles": 23.8
+  },
+  {
+   "resultado": "lose",
+   "fim": "2026-09-16T03:11:26Z",
+   "tamanho": 40,
+   "adversario": "rest in peace",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/zAALdH76FB_gpMjsD2bFax5-BHYJj-IzqHN3U9UIFuk.png",
+   "nossasEstrelas": 110,
+   "estrelasDeles": 119,
+   "nossaDestruicao": 96.8,
+   "destruicaoDeles": 100.0
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-09-13T21:46:39Z",
+   "tamanho": 40,
+   "adversario": "Korosh Kabir",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/hnGwyQWcwXHNuCgTqZ8rlRHouF4aGb1YmQFG8DL9GTc.png",
+   "nossasEstrelas": 114,
+   "estrelasDeles": 49,
+   "nossaDestruicao": 97.0,
+   "destruicaoDeles": 48.0
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-09-11T17:04:26Z",
+   "tamanho": 45,
+   "adversario": "BLACK SABBATH",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/t-Bfvzh2AI3-IHpQ0NQAZ9g-GbwuLMaXMRK4uonms9I.png",
+   "nossasEstrelas": 132,
+   "estrelasDeles": 96,
+   "nossaDestruicao": 99.3,
+   "destruicaoDeles": 82.5
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-09-01T12:56:16Z",
+   "tamanho": 35,
+   "adversario": "CECILIA FAMILIA",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/CW7U77goqPGOcPEc1h8jtNPZF-IXIruPpmStfpYVCdI.png",
+   "nossasEstrelas": 98,
+   "estrelasDeles": 97,
+   "nossaDestruicao": 95.3,
+   "destruicaoDeles": 97.3
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-08-30T05:33:11Z",
+   "tamanho": 40,
+   "adversario": "AnakMami",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/axPIkvyTEJPfFMi8Iq2NG9OPPW2W604qDuBqRlIHzJM.png",
+   "nossasEstrelas": 106,
+   "estrelasDeles": 66,
+   "nossaDestruicao": 94.8,
+   "destruicaoDeles": 60.3
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-08-28T03:02:21Z",
+   "tamanho": 40,
+   "adversario": "chưa đủ tuổi",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/_7vbdB45LKnolKltwMNtAK8S5TkWlgeHZwK-jyghLhA.png",
+   "nossasEstrelas": 114,
+   "estrelasDeles": 93,
+   "nossaDestruicao": 97.8,
+   "destruicaoDeles": 84.5
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-08-26T02:10:22Z",
+   "tamanho": 40,
+   "adversario": "اتحاد العرب",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/JyI_KmME5mGUE2ppQKrFcwVrklC_48mN-RfuVKXj4do.png",
+   "nossasEstrelas": 105,
+   "estrelasDeles": 88,
+   "nossaDestruicao": 95.0,
+   "destruicaoDeles": 83.9
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-08-23T04:00:14Z",
+   "tamanho": 40,
+   "adversario": "The Clashers",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/7snpZKymJvaN0dXoHzOpw_p4lYVJt30LRhlmuKKNbjM.png",
+   "nossasEstrelas": 115,
+   "estrelasDeles": 27,
+   "nossaDestruicao": 99.2,
+   "destruicaoDeles": 29.3
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-08-21T03:15:58Z",
+   "tamanho": 40,
+   "adversario": "FAMILY WAR",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/oOYL6Z-OurlOol-S65FANuJefpI7Sw1snklyo97rNvQ.png",
+   "nossasEstrelas": 100,
+   "estrelasDeles": 85,
+   "nossaDestruicao": 90.9,
+   "destruicaoDeles": 77.8
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-08-18T14:52:44Z",
+   "tamanho": 40,
+   "adversario": "LP Squad",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/bzu3xaqEahZleTTi0uLenDJTWpUY_PqPmdPJShyS3SE.png",
+   "nossasEstrelas": 108,
+   "estrelasDeles": 102,
+   "nossaDestruicao": 94.2,
+   "destruicaoDeles": 92.5
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-08-15T03:16:31Z",
+   "tamanho": 40,
+   "adversario": "Celestial",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/B49DkFszKVNioxARVMhporvQRDBMpOfatDJgq2RAQ2k.png",
+   "nossasEstrelas": 102,
+   "estrelasDeles": 99,
+   "nossaDestruicao": 94.1,
+   "destruicaoDeles": 87.5
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-08-13T02:49:36Z",
+   "tamanho": 40,
+   "adversario": "عيونك وطن .",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/3slk6MSKV8yWZ9HOtREcivQ_0lmuyH65vB8btFK1D4o.png",
+   "nossasEstrelas": 112,
+   "estrelasDeles": 58,
+   "nossaDestruicao": 97.0,
+   "destruicaoDeles": 53.8
+  },
+  {
+   "resultado": "lose",
+   "fim": "2026-07-30T18:12:45Z",
+   "tamanho": 35,
+   "adversario": "Olympus",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/8E7rPqLWmDx-dHapxWgAm9yoCegZm-HH31shQjmXdfA.png",
+   "nossasEstrelas": 98,
+   "estrelasDeles": 98,
+   "nossaDestruicao": 95.1,
+   "destruicaoDeles": 96.8
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-07-28T18:13:07Z",
+   "tamanho": 30,
+   "adversario": "✧ VALHALLA ✧",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/oTg23bB276Xe9I3w-bYzQHzemoq0PXfNjroh40LX5w0.png",
+   "nossasEstrelas": 84,
+   "estrelasDeles": 82,
+   "nossaDestruicao": 94.8,
+   "destruicaoDeles": 96.5
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-07-26T16:33:20Z",
+   "tamanho": 35,
+   "adversario": "DISCIPLINE",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/Mc2SG8R97fJGyhB2-P3SViBZXTDeWmpYRproWgXwFdc.png",
+   "nossasEstrelas": 105,
+   "estrelasDeles": 102,
+   "nossaDestruicao": 100.0,
+   "destruicaoDeles": 99.2
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-07-24T14:49:11Z",
+   "tamanho": 35,
+   "adversario": "Coho Rodeo",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/pkYjkm6SmBSm2z_KSjs4S68HoTHTqRh4O1c9hmrB_Cw.png",
+   "nossasEstrelas": 99,
+   "estrelasDeles": 98,
+   "nossaDestruicao": 96.9,
+   "destruicaoDeles": 95.9
+  },
+  {
+   "resultado": "lose",
+   "fim": "2026-07-22T06:39:22Z",
+   "tamanho": 30,
+   "adversario": "crash team",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/nOk8H0tXgzX6AqXIxjCl9vec2LHnizpcyoaZ4g2A-YM.png",
+   "nossasEstrelas": 89,
+   "estrelasDeles": 90,
+   "nossaDestruicao": 99.3,
+   "destruicaoDeles": 100.0
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-07-20T04:03:15Z",
+   "tamanho": 30,
+   "adversario": "WAY BIG",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/089uSOSBRpIeJs6_0yfqlRwlN1GgBaKWZTWEL1ov5Ec.png",
+   "nossasEstrelas": 89,
+   "estrelasDeles": 72,
+   "nossaDestruicao": 99.3,
+   "destruicaoDeles": 83.7
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-07-18T03:13:04Z",
+   "tamanho": 40,
+   "adversario": "KURD EMPAIR",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/6kFANAvpIJuBOl6eTXfnTvZkzDGBtkRv6suWDC-RMEE.png",
+   "nossasEstrelas": 120,
+   "estrelasDeles": 114,
+   "nossaDestruicao": 100.0,
+   "destruicaoDeles": 98.4
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-07-16T02:07:37Z",
+   "tamanho": 40,
+   "adversario": "hptport",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/FVqXTi1HIUJjk5AvyXTbecSkTZCcrwJP0VkYx9tId_A.png",
+   "nossasEstrelas": 115,
+   "estrelasDeles": 94,
+   "nossaDestruicao": 98.1,
+   "destruicaoDeles": 81.6
+  },
+  {
+   "resultado": "win",
+   "fim": "2026-07-14T00:28:48Z",
+   "tamanho": 35,
+   "adversario": "Navy Blue",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/VKW_VrIvj2m6NI7hU2qCdsFmeN1R9SPkMB6QWVglzpo.png",
+   "nossasEstrelas": 105,
+   "estrelasDeles": 92,
+   "nossaDestruicao": 100.0,
+   "destruicaoDeles": 95.3
   }
  ],
  "liga": null,
@@ -1008,9 +1341,9 @@
   "estado": "ongoing",
   "inicio": "2026-12-11T07:00:00Z",
   "fim": "2026-12-14T07:00:00Z",
-  "ouro": 202765,
+  "ouro": 235805,
   "raids": 2,
-  "ataques": 64,
+  "ataques": 77,
   "participantes": [
    {
     "nome": "isaac uchiha",
@@ -1067,6 +1400,18 @@
     "ouro": 16323
    },
    {
+    "nome": "rafa kk1809",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 15790
+   },
+   {
+    "nome": "philip.wak",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 14575
+   },
+   {
     "nome": "tiquin",
     "ataques": 5,
     "limite": 5,
@@ -1074,9 +1419,9 @@
    },
    {
     "nome": "Luís Novack",
-    "ataques": 2,
-    "limite": 5,
-    "ouro": 9505
+    "ataques": 3,
+    "limite": 6,
+    "ouro": 12180
    },
    {
     "nome": "Blaackeey",
@@ -1089,12 +1434,12 @@
  "destaques": {
   "doador": {
    "nome": "Hashirama",
-   "doou": 2117
+   "doou": 2205
   },
   "mvp": {
-   "nome": "alanzinho",
-   "estrelas": 5,
-   "destruicao": 195
+   "nome": "wederson",
+   "estrelas": 6,
+   "destruicao": 200
   }
  }
 }
