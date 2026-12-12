@@ -1,0 +1,35 @@
+name: Atualizar dados do clã
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes
+        run: python ferramentas/test_atualizar_dados.py
+      - name: Buscar dados
+        env:
+          COC_TOKEN: ${{ secrets.COC_TOKEN }}
+        run: python ferramentas/atualizar_dados.py
+      - name: Salvar no repositório
+        run: |
+          git config user.name "atualizador-do-cla"
+          git config user.email "actions@users.noreply.github.com"
+          git add dados.json
+          git diff --cached --quiet || git commit -m "dados: atualização automática"
+          git push
