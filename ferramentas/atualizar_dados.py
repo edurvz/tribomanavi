@@ -1,6 +1,7 @@
 """Busca os dados do clã na API do Clash of Clans e grava dados.json.
 
-Roda no GitHub Actions a cada 30 min (ver .github/workflows/dados.yml).
+Roda no GitHub Actions (ver .github/workflows/dados.yml) e na função da Vercel api/dados.py,
+que busca os dados ao vivo quando alguém abre o site.
 Só biblioteca padrão. Precisa da variável COC_TOKEN (chave da API).
 Passa pelo proxy da RoyaleAPI porque a chave fica presa a um IP fixo:
 na chave, cadastre o IP 45.79.218.79.
@@ -287,14 +288,12 @@ def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
     }
 
 
-def main():
-    token = os.environ.get("COC_TOKEN")
-    if not token:
-        sys.exit("Falta a variável COC_TOKEN.")
+def coletar(token):
+    """Busca tudo na API e devolve o dicionário do site. Usado pelo GitHub Actions e pela função da Vercel (api/dados.py)."""
     t = urllib.parse.quote(TAG)
     clan = buscar(f"/clans/{t}", token)
     if not clan:
-        sys.exit("Clã não encontrado: " + TAG)
+        raise RuntimeError("Clã não encontrado: " + TAG)
     guerra = buscar(f"/clans/{t}/currentwar", token)
     historico = buscar(f"/clans/{t}/warlog?limit=50", token)
     liga = buscar(f"/clans/{t}/currentwar/leaguegroup", token)
@@ -309,7 +308,17 @@ def main():
                     guerras_liga.append(w)  # todas as guerras do grupo: a tabela precisa delas
     raids = buscar(f"/clans/{t}/capitalraidseasons?limit=1", token)
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    dados = montar(clan, guerra, historico, liga, guerras_liga, raids, agora)
+    return montar(clan, guerra, historico, liga, guerras_liga, raids, agora)
+
+
+def main():
+    token = os.environ.get("COC_TOKEN")
+    if not token:
+        sys.exit("Falta a variável COC_TOKEN.")
+    try:
+        dados = coletar(token)
+    except RuntimeError as e:
+        sys.exit(str(e))
     # Grava num temporário e troca: se algo falhar, o dados.json antigo fica intacto.
     tmp = SAIDA.with_suffix(".tmp")
     tmp.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
