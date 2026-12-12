@@ -1,0 +1,60 @@
+# Tribo Manavi · site do clã
+
+Site estático (HTML/CSS/JS) do clã `#22R2RV022J`. Os dados do jogo se atualizam sozinhos
+a cada 30 min pelo GitHub Actions; a Vercel publica a cada atualização.
+
+Versão **crua**: o visual final entra quando o design chegar.
+
+## Páginas
+
+| Arquivo | O que tem |
+|---|---|
+| `index.html` | clã, guerra ao vivo, próximos eventos, destaques, avisos |
+| `entrar.html` | tag (copiar), abrir no jogo, requisitos, botão WhatsApp do líder |
+| `guerra.html` | guerra atual, quem falta atacar, CWL, histórico, regras |
+| `eventos.html` | Raid, CWL, Jogos do Clã, fim da temporada (contagem regressiva), último Raid |
+| `membros.html` | tabela ordenável + destaques |
+| `guias.html` | guias CV12 a CV19 (texto seu) |
+| `sobre.html` | regras, liderança (automática), FAQ, glossário |
+
+## Como funciona
+
+1. `.github/workflows/dados.yml` roda a cada 30 min nos servidores do GitHub.
+2. Ele roda `ferramentas/atualizar_dados.py`, que busca a API oficial e grava `dados.json`.
+3. O commit do `dados.json` dispara a publicação na Vercel.
+4. `js/site.js` lê o `dados.json` e preenche as páginas.
+
+Nada precisa estar instalado no seu PC.
+
+## Configurar (uma vez só)
+
+1. Em **developer.clashofclans.com**, crie a conta e uma chave (Create New Key).
+   No campo de IP coloque **45.79.218.79** (proxy da RoyaleAPI, que o script usa).
+2. No GitHub: repositório → Settings → Secrets and variables → Actions → New repository secret.
+   Nome: `COC_TOKEN`. Valor: a chave. **Nunca** cole a chave em arquivo ou chat.
+3. Aba Actions → "Atualizar dados do clã" → **Run workflow** para a primeira rodada.
+4. Conecte o repositório na Vercel (sem build, raiz do projeto).
+
+## O que preencher
+
+Procure por `[PREENCHER` nos arquivos:
+
+- `index.html`: avisos da liderança
+- `entrar.html`: outros requisitos, "por que entrar", **número do líder** no botão
+  (troque `NUMERO_DO_LIDER` por `55DDDNUMERO`, ex.: `5514999999999`)
+- `guerra.html`: regras de guerra
+- `guias.html`: ataques, ordem de upgrade e layouts de cada CV
+- `sobre.html`: regras da casa e respostas do FAQ
+
+## Testar sem a chave
+
+- `index.html?exemplo` (vale em qualquer página) usa `ferramentas/exemplo.json`, que tem dados **falsos**.
+- Testes do script: `python ferramentas/test_atualizar_dados.py`
+- Regerar o exemplo: `python ferramentas/test_atualizar_dados.py --exemplo`
+
+## Limites conhecidos
+
+- Pontos dos Jogos do Clã não existem na API: o calendário de eventos é calculado pela regra do jogo.
+- O GitHub pode atrasar a rodada agendada alguns minutos.
+- O histórico só aparece com o registro de guerra público no jogo (está público).
+- Este material não é oficial e não é endossado pela Supercell (aviso no rodapé de todas as páginas).

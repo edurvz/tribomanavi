@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tribo Manavi · Clã de guerra no Clash of Clans</title>
+  <meta name="description" content="Clã Tribo Manavi: guerra, CWL e eventos. Veja a guerra ao vivo, membros e como entrar.">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body data-pagina="index">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="index.html">Tribo Manavi</a>
+    <nav aria-label="Principal"><ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="entrar.html">Entrar</a></li>
+      <li><a href="guerra.html">Guerra</a></li>
+      <li><a href="eventos.html">Eventos</a></li>
+      <li><a href="membros.html">Membros</a></li>
+      <li><a href="guias.html">Guias</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+    </ul></nav>
+  </header>
+  <p class="status" id="status" role="status">Carregando dados do clã…</p>
+  <main id="conteudo">
+
+    <section class="hero">
+      <img id="cla-brasao" alt="" width="120" height="120" hidden>
+      <div>
+        <h1 id="cla-nome">Tribo Manavi</h1>
+        <p class="sub">Clã focado em guerra e eventos. <span data-campo="cla.local"></span></p>
+        <ul class="numeros">
+          <li><strong data-campo="cla.nivel">–</strong> nível</li>
+          <li><strong data-campo="cla.liga">–</strong> liga de guerra</li>
+          <li><strong data-campo="cla.membros">–</strong>/50 membros</li>
+          <li><strong data-campo="cla.sequencia">–</strong> vitórias seguidas</li>
+          <li><strong data-campo="cla.vitorias">–</strong> guerras vencidas</li>
+        </ul>
+        <p><a class="btn" href="entrar.html">Quero entrar</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-guerra">
+      <h2 id="t-guerra">Guerra agora</h2>
+      <div id="guerra-resumo" class="card"></div>
+      <p><a href="guerra.html">Ver guerra completa →</a></p>
+    </section>
+
+    <section aria-labelledby="t-eventos">
+      <h2 id="t-eventos">Próximos eventos</h2>
+      <ul id="eventos-proximos" class="grade"></ul>
+      <p><a href="eventos.html">Calendário completo →</a></p>
+    </section>
+
+    <section aria-labelledby="t-destaques">
+      <h2 id="t-destaques">Destaques</h2>
+      <ul id="destaques" class="grade"></ul>
+    </section>
+
+    <section aria-labelledby="t-avisos">
+      <h2 id="t-avisos">Avisos da liderança</h2>
+      <div class="card">
+        <p>[PREENCHER: avisos da liderança — data e texto]</p>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <p>Tribo Manavi · tag <code>#22R2RV022J</code> · dados atualizados automaticamente a cada 30 min.</p>
+    <p>Este material não é oficial e não é endossado pela Supercell. Para mais informações, consulte a
+      <a href="https://www.supercell.com/fan-content-policy">Política de Conteúdo dos Fãs da Supercell</a>.</p>
+  </footer>
+</body>
+</html>
