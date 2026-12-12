@@ -1,15 +1,13 @@
 # Tribo Manavi · site do clã
 
-Site estático (HTML/CSS/JS) do clã `#2R2RV022J`. Os dados do jogo se atualizam sozinhos
-a cada 30 min pelo GitHub Actions; a Vercel publica a cada atualização.
-
-Versão **crua**: o visual final entra quando o design chegar.
+Site estático (HTML/CSS/JS) do clã `#2R2RV022J`. Os dados do jogo vêm ao vivo de uma
+função da Vercel (`api/dados.py`), guardados por no máximo 30 min.
 
 ## Páginas
 
 | Arquivo | O que tem |
 |---|---|
-| `index.html` | banner do clã, guerra agora, últimas guerras, números, próximos eventos, destaques, avisos |
+| `index.html` | banner do clã, guerra agora, guerras do clã, próximos eventos, destaques, avisos |
 | `entrar.html` | tag (copiar), abrir no jogo, requisitos, botão WhatsApp do líder |
 | `guerra.html` | placar, bases inimigas que faltam 3★, quem não atacou, escalação, histórico, regras |
 | `liga.html` | CWL: tabela do grupo, nossas rodadas, regras de escalação e bônus |
@@ -19,10 +17,12 @@ Versão **crua**: o visual final entra quando o design chegar.
 
 ## Como funciona
 
-1. `.github/workflows/dados.yml` roda a cada 30 min nos servidores do GitHub.
-2. Ele roda `ferramentas/atualizar_dados.py`, que busca a API oficial e grava `dados.json`.
-3. O commit do `dados.json` dispara a publicação na Vercel.
-4. `js/site.js` lê o `dados.json` e preenche as páginas.
+1. `js/site.js` pede `api/dados`, uma função Python da Vercel (`api/dados.py`).
+2. A função roda `coletar()` de `ferramentas/atualizar_dados.py`, que busca a API oficial.
+3. A Vercel guarda a resposta por 30 min, então a API do jogo é chamada no máximo
+   uma vez a cada 30 min, não a cada visita. Precisa da variável `COC_TOKEN` no projeto da Vercel.
+4. Se a função falhar, o site usa o `dados.json` do repositório, que o
+   `.github/workflows/dados.yml` atualiza quando o GitHub roda (o agendamento dele é irregular).
 
 Nada precisa estar instalado no seu PC.
 
