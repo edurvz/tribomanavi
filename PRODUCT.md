@@ -34,7 +34,7 @@ Clan focus is war and events: regular wars, the Clan War League (CWL), Raid Week
 - Clan tag `#2R2RV022J`. Live from the API: clan level, war league, members (TH, role, trophies, donations), current war (both sides, attacks, enemy clan badge), war log, CWL group and rounds, last Raid, highlights (top donor, war MVP).
 - Not in the API: Clan Games points. Event dates are computed from game rules and labelled approximate.
 - API league names arrive in English and need translating.
-- Pages: index, entrar, guerra, eventos, membros, guias, sobre.
+- Pages: index, entrar, guerra, eventos, membros, sobre.
 
 ## Brand Commitments
 

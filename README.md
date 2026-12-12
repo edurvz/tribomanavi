@@ -15,7 +15,6 @@ Versão **crua**: o visual final entra quando o design chegar.
 | `liga.html` | CWL: tabela do grupo, nossas rodadas, regras de escalação e bônus |
 | `eventos.html` | Raid, CWL, Jogos do Clã, fim da temporada (contagem regressiva), último Raid |
 | `membros.html` | tabela ordenável com ícone do CV, liga e doações + destaques |
-| `guias.html` | guias CV12 a CV19 (texto seu) |
 | `sobre.html` | regras, liderança (automática), FAQ, glossário |
 
 ## Como funciona
@@ -43,7 +42,6 @@ Procure por `[PREENCHER` nos arquivos:
 - `index.html`: avisos da liderança
 - `entrar.html`: outros requisitos, "por que entrar"; botão WhatsApp já aponta para o líder (14) 99715-8695
 - `liga.html`: quem joga a CWL e regra das medalhas bônus
-- `guias.html`: ataques, ordem de upgrade e layouts de cada CV
 - `sobre.html`: regras da casa e respostas do FAQ
 
 ## Testar sem a chave
