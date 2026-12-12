@@ -1,0 +1,149 @@
+"""Testes do montar(). Rodar: python ferramentas/test_atualizar_dados.py
+Com --exemplo grava ferramentas/exemplo.json (dados falsos para ver o site: index.html?exemplo).
+"""
+import json
+import sys
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import atualizar_dados as A
+
+TAG = A.TAG
+
+
+def api_tempo(d):
+    return d.strftime("%Y%m%dT%H%M%S.000Z")
+
+
+AGORA = datetime.now(timezone.utc).replace(microsecond=0)
+
+
+def membro_api(i, role="member"):
+    return {"tag": f"#P{i}", "name": f"Jogador {i}", "role": role, "expLevel": 100 + i,
+            "townHallLevel": 12 + i % 6, "trophies": 3000 + i * 50,
+            "donations": i * 40, "donationsReceived": i * 10}
+
+
+CLAN = {
+    "tag": TAG, "name": "Tribo Manavi (exemplo)", "clanLevel": 15, "members": 10,
+    "warLeague": {"name": "Cristal I"}, "warWins": 120, "warLosses": 30, "warTies": 4,
+    "warWinStreak": 5, "requiredTownhallLevel": 12, "requiredTrophies": 2500,
+    "description": "Descrição de exemplo.", "location": {"name": "Brazil"},
+    "clanCapital": {"capitalHallLevel": 8},
+    "memberList": [membro_api(1, "leader"), membro_api(2, "coLeader")]
+                  + [membro_api(i) for i in range(3, 11)],
+}
+
+
+def guerra_api(state, nos_primeiro=True, eles="Clã Rival"):
+    nos = {"tag": TAG, "name": "Tribo Manavi", "stars": 14, "destructionPercentage": 71.25,
+           "attacks": 7, "members": [
+               {"tag": f"#P{i}", "name": f"Jogador {i}", "townhallLevel": 15, "mapPosition": i,
+                "attacks": [{"stars": 3 if i < 4 else 2, "destructionPercentage": 100 if i < 4 else 80}]
+                if i < 8 else []}
+               for i in range(1, 11)]}
+    rival = {"tag": "#RIVAL", "name": eles, "stars": 12, "destructionPercentage": 65.0,
+             "attacks": 8, "members": []}
+    return {"state": state, "teamSize": 10, "attacksPerMember": 2,
+            "preparationStartTime": api_tempo(AGORA - timedelta(hours=30)),
+            "startTime": api_tempo(AGORA - timedelta(hours=7)),
+            "endTime": api_tempo(AGORA + timedelta(hours=17)),
+            "clan": nos if nos_primeiro else rival,
+            "opponent": rival if nos_primeiro else nos}
+
+
+HISTORICO = {"items": [
+    {"result": "win", "endTime": api_tempo(AGORA - timedelta(days=2)), "teamSize": 15,
+     "clan": {"stars": 40, "destructionPercentage": 90.1},
+     "opponent": {"name": "Outro Clã", "stars": 35, "destructionPercentage": 80.0}},
+    {"result": None, "endTime": api_tempo(AGORA - timedelta(days=9)), "teamSize": 15,
+     "clan": {"stars": 30}, "opponent": {}},  # entrada de CWL: deve sumir
+]}
+
+RAIDS = {"items": [{"state": "ended", "startTime": api_tempo(AGORA - timedelta(days=5)),
+                    "endTime": api_tempo(AGORA - timedelta(days=2)), "capitalTotalLoot": 250000,
+                    "raidsCompleted": 4, "totalAttacks": 30,
+                    "members": [{"name": "Jogador 1", "attacks": 5, "attackLimit": 5,
+                                 "bonusAttackLimit": 1, "capitalResourcesLooted": 20000},
+                                {"name": "Jogador 2", "attacks": 6, "attackLimit": 5,
+                                 "bonusAttackLimit": 1, "capitalResourcesLooted": 30000}]}]}
+
+
+class Montar(unittest.TestCase):
+    def dados(self, **kw):
+        base = dict(clan=CLAN, guerra=guerra_api("inWar"), historico=HISTORICO,
+                    liga=None, guerras_liga=[], raids=RAIDS, agora="2026-12-12T12:00:00Z")
+        base.update(kw)
+        return A.montar(**base)
+
+    def test_tempo(self):
+        self.assertEqual(A.tempo("20261212T120000.000Z"), "2026-12-12T12:00:00Z")
+        self.assertIsNone(A.tempo(None))
+
+    def test_cla_e_membros(self):
+        d = self.dados()
+        self.assertEqual(d["cla"]["cvMinimo"], 12)
+        self.assertEqual(len(d["membros"]), 10)
+        self.assertEqual(d["membros"][0]["nome"], "Jogador 10")  # mais troféus primeiro
+        self.assertEqual(d["membros"][-1]["funcao"], "Líder")
+
+    def test_guerra_faltam_e_mvp(self):
+        g = self.dados()["guerra"]
+        self.assertEqual(g["nos"]["tag"], TAG)
+        # 2 ataques por membro: todos têm no máximo 1, então todos faltam
+        self.assertEqual(len(g["faltam"]), 10)
+        self.assertEqual(self.dados()["destaques"]["mvp"]["estrelas"], 3)
+
+    def test_guerra_invertida(self):
+        g = self.dados(guerra=guerra_api("inWar", nos_primeiro=False))["guerra"]
+        self.assertEqual(g["nos"]["tag"], TAG)
+        self.assertEqual(g["eles"]["nome"], "Clã Rival")
+
+    def test_preparacao_sem_faltam_nem_mvp(self):
+        d = self.dados(guerra=guerra_api("preparation"))
+        self.assertEqual(d["guerra"]["faltam"], [])
+        self.assertIsNone(d["destaques"]["mvp"])
+
+    def test_fora_de_guerra(self):
+        d = self.dados(guerra={"state": "notInWar"})
+        self.assertEqual(d["guerra"], {"estado": "notInWar"})
+
+    def test_historico_ignora_cwl(self):
+        h = self.dados()["historico"]
+        self.assertEqual(len(h), 1)
+        self.assertEqual(h[0]["adversario"], "Outro Clã")
+
+    def test_cwl_preenche_guerra(self):
+        liga = {"state": "inWar", "season": "2026-12",
+                "clans": [{"name": "Tribo Manavi"}, {"name": "A"}], "rounds": []}
+        acabada = guerra_api("warEnded", eles="A")
+        viva = guerra_api("inWar", nos_primeiro=False, eles="B")
+        d = self.dados(guerra={"state": "notInWar"}, liga=liga, guerras_liga=[acabada, viva])
+        self.assertEqual(d["guerra"]["tipo"], "cwl")
+        self.assertEqual(d["guerra"]["eles"]["nome"], "B")
+        self.assertEqual(d["liga"]["rodadas"][0]["resultado"], "win")
+        self.assertIsNone(d["liga"]["rodadas"][1]["resultado"])
+
+    def test_raid(self):
+        r = self.dados()["raid"]
+        self.assertEqual(r["participantes"][0]["nome"], "Jogador 2")
+        self.assertEqual(r["participantes"][0]["limite"], 6)
+        self.assertIsNone(self.dados(raids={"items": []})["raid"])
+
+
+if __name__ == "__main__":
+    if "--exemplo" in sys.argv:
+        liga = {"state": "inWar", "season": "2026-12",
+                "clans": [{"name": n} for n in ["Tribo Manavi", "A", "B", "C", "D", "E", "F", "G"]],
+                "rounds": []}
+        d = A.montar(CLAN, {"state": "notInWar"}, HISTORICO, liga,
+                     [guerra_api("warEnded", eles="A"), guerra_api("inWar", eles="B")],
+                     RAIDS, (AGORA - timedelta(minutes=12)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        d["exemplo"] = True
+        out = Path(__file__).parent / "exemplo.json"
+        out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("gravado", out)
+    else:
+        unittest.main()

@@ -1,0 +1,332 @@
+{
+ "atualizado": "2026-12-12T03:35:22Z",
+ "cla": {
+  "nome": "Tribo Manavi (exemplo)",
+  "tag": "#22R2RV022J",
+  "nivel": 15,
+  "liga": "Cristal I",
+  "descricao": "Descrição de exemplo.",
+  "membros": 10,
+  "vitorias": 120,
+  "derrotas": 30,
+  "empates": 4,
+  "sequencia": 5,
+  "cvMinimo": 12,
+  "trofeusMinimos": 2500,
+  "brasao": null,
+  "local": "Brazil",
+  "capital": 8
+ },
+ "membros": [
+  {
+   "nome": "Jogador 10",
+   "tag": "#P10",
+   "cv": 16,
+   "funcao": "Membro",
+   "trofeus": 3500,
+   "doou": 400,
+   "recebeu": 100,
+   "xp": 110
+  },
+  {
+   "nome": "Jogador 9",
+   "tag": "#P9",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 3450,
+   "doou": 360,
+   "recebeu": 90,
+   "xp": 109
+  },
+  {
+   "nome": "Jogador 8",
+   "tag": "#P8",
+   "cv": 14,
+   "funcao": "Membro",
+   "trofeus": 3400,
+   "doou": 320,
+   "recebeu": 80,
+   "xp": 108
+  },
+  {
+   "nome": "Jogador 7",
+   "tag": "#P7",
+   "cv": 13,
+   "funcao": "Membro",
+   "trofeus": 3350,
+   "doou": 280,
+   "recebeu": 70,
+   "xp": 107
+  },
+  {
+   "nome": "Jogador 6",
+   "tag": "#P6",
+   "cv": 12,
+   "funcao": "Membro",
+   "trofeus": 3300,
+   "doou": 240,
+   "recebeu": 60,
+   "xp": 106
+  },
+  {
+   "nome": "Jogador 5",
+   "tag": "#P5",
+   "cv": 17,
+   "funcao": "Membro",
+   "trofeus": 3250,
+   "doou": 200,
+   "recebeu": 50,
+   "xp": 105
+  },
+  {
+   "nome": "Jogador 4",
+   "tag": "#P4",
+   "cv": 16,
+   "funcao": "Membro",
+   "trofeus": 3200,
+   "doou": 160,
+   "recebeu": 40,
+   "xp": 104
+  },
+  {
+   "nome": "Jogador 3",
+   "tag": "#P3",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 3150,
+   "doou": 120,
+   "recebeu": 30,
+   "xp": 103
+  },
+  {
+   "nome": "Jogador 2",
+   "tag": "#P2",
+   "cv": 14,
+   "funcao": "Colíder",
+   "trofeus": 3100,
+   "doou": 80,
+   "recebeu": 20,
+   "xp": 102
+  },
+  {
+   "nome": "Jogador 1",
+   "tag": "#P1",
+   "cv": 13,
+   "funcao": "Líder",
+   "trofeus": 3050,
+   "doou": 40,
+   "recebeu": 10,
+   "xp": 101
+  }
+ ],
+ "guerra": {
+  "estado": "inWar",
+  "tipo": "cwl",
+  "tamanho": 10,
+  "ataquesPorMembro": 2,
+  "preparacao": "2026-12-10T21:47:22Z",
+  "inicio": "2026-12-11T20:47:22Z",
+  "fim": "2026-12-12T20:47:22Z",
+  "nos": {
+   "nome": "Tribo Manavi",
+   "tag": "#22R2RV022J",
+   "estrelas": 14,
+   "destruicao": 71.2,
+   "ataques": 7,
+   "brasao": null
+  },
+  "eles": {
+   "nome": "B",
+   "tag": "#RIVAL",
+   "estrelas": 12,
+   "destruicao": 65.0,
+   "ataques": 8,
+   "brasao": null
+  },
+  "faltam": [
+   "Jogador 1",
+   "Jogador 2",
+   "Jogador 3",
+   "Jogador 4",
+   "Jogador 5",
+   "Jogador 6",
+   "Jogador 7",
+   "Jogador 8",
+   "Jogador 9",
+   "Jogador 10"
+  ],
+  "jogadores": [
+   {
+    "nome": "Jogador 1",
+    "cv": 15,
+    "posicao": 1,
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
+   },
+   {
+    "nome": "Jogador 2",
+    "cv": 15,
+    "posicao": 2,
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
+   },
+   {
+    "nome": "Jogador 3",
+    "cv": 15,
+    "posicao": 3,
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
+   },
+   {
+    "nome": "Jogador 4",
+    "cv": 15,
+    "posicao": 4,
+    "ataques": [
+     {
+      "estrelas": 2,
+      "destruicao": 80
+     }
+    ]
+   },
+   {
+    "nome": "Jogador 5",
+    "cv": 15,
+    "posicao": 5,
+    "ataques": [
+     {
+      "estrelas": 2,
+      "destruicao": 80
+     }
+    ]
+   },
+   {
+    "nome": "Jogador 6",
+    "cv": 15,
+    "posicao": 6,
+    "ataques": [
+     {
+      "estrelas": 2,
+      "destruicao": 80
+     }
+    ]
+   },
+   {
+    "nome": "Jogador 7",
+    "cv": 15,
+    "posicao": 7,
+    "ataques": [
+     {
+      "estrelas": 2,
+      "destruicao": 80
+     }
+    ]
+   },
+   {
+    "nome": "Jogador 8",
+    "cv": 15,
+    "posicao": 8,
+    "ataques": []
+   },
+   {
+    "nome": "Jogador 9",
+    "cv": 15,
+    "posicao": 9,
+    "ataques": []
+   },
+   {
+    "nome": "Jogador 10",
+    "cv": 15,
+    "posicao": 10,
+    "ataques": []
+   }
+  ]
+ },
+ "historico": [
+  {
+   "resultado": "win",
+   "fim": "2026-12-10T03:47:22Z",
+   "tamanho": 15,
+   "adversario": "Outro Clã",
+   "nossasEstrelas": 40,
+   "estrelasDeles": 35,
+   "nossaDestruicao": 90.1,
+   "destruicaoDeles": 80.0
+  }
+ ],
+ "liga": {
+  "estado": "inWar",
+  "temporada": "2026-12",
+  "clas": [
+   "Tribo Manavi",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G"
+  ],
+  "rodadas": [
+   {
+    "adversario": "A",
+    "estado": "warEnded",
+    "nossasEstrelas": 14,
+    "estrelasDeles": 12,
+    "resultado": "win"
+   },
+   {
+    "adversario": "B",
+    "estado": "inWar",
+    "nossasEstrelas": 14,
+    "estrelasDeles": 12,
+    "resultado": null
+   }
+  ]
+ },
+ "raid": {
+  "estado": "ended",
+  "inicio": "2026-12-07T03:47:22Z",
+  "fim": "2026-12-10T03:47:22Z",
+  "ouro": 250000,
+  "raids": 4,
+  "ataques": 30,
+  "participantes": [
+   {
+    "nome": "Jogador 2",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 30000
+   },
+   {
+    "nome": "Jogador 1",
+    "ataques": 5,
+    "limite": 6,
+    "ouro": 20000
+   }
+  ]
+ },
+ "destaques": {
+  "doador": {
+   "nome": "Jogador 10",
+   "doou": 400
+  },
+  "mvp": {
+   "nome": "Jogador 3",
+   "estrelas": 3,
+   "destruicao": 100
+  }
+ },
+ "exemplo": true
+}
