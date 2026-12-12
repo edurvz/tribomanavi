@@ -1,4 +1,4 @@
-"""Testa a função da Vercel (api/dados.py) sem rede: sem chave dá 502, com dados dá 200 e cache de 30 min."""
+"""Testa a função da Vercel (api/dados.py) sem rede: sem chave dá 502, com dados dá 200 e cache de 5 min."""
 import importlib.util
 import json
 import os
@@ -44,7 +44,8 @@ class TesteApi(unittest.TestCase):
             api.coletar = original
             os.environ.pop("COC_TOKEN", None)
         self.assertEqual(codigo, 200)
-        self.assertIn("s-maxage=1800", cache)
+        self.assertIn("s-maxage=300", cache)
+        self.assertNotIn("stale-while-revalidate", cache)
         self.assertTrue(corpo["token_ok"])
 
 
