@@ -1,6 +1,6 @@
 # Tribo Manavi · site do clã
 
-Site estático (HTML/CSS/JS) do clã `#22R2RV022J`. Os dados do jogo se atualizam sozinhos
+Site estático (HTML/CSS/JS) do clã `#2R2RV022J`. Os dados do jogo se atualizam sozinhos
 a cada 30 min pelo GitHub Actions; a Vercel publica a cada atualização.
 
 Versão **crua**: o visual final entra quando o design chegar.
