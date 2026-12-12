@@ -269,11 +269,11 @@ summary { cursor: pointer; font-weight: 800; min-height: 32px; }
   padding: clamp(1.2rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.4rem);
   border: 4px solid var(--ouro); border-radius: 20px;
   box-shadow: inset 0 0 0 3px var(--ouro-escuro), 0 6px 0 var(--contorno), 0 18px 34px rgba(0,0,0,.4);
-  background: var(--ameixa) url("../assets/jogo/vila.jpg") center 35% / cover no-repeat;
+  background: #121212 url("../assets/jogo/forja.jpg") center 55% / cover no-repeat;
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
-/* Película escura só para o texto ficar legível sobre a arte da vila. */
-.banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(13,13,13,.94) 0%, rgba(13,13,13,.8) 50%, rgba(13,13,13,.55) 100%); }
+/* Película escura para o texto ficar legível sobre a forja; o fogo aparece atrás da máscara e à direita. */
+.banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(13,13,13,.35) 0%, rgba(13,13,13,.82) 22%, rgba(13,13,13,.82) 62%, rgba(13,13,13,.45) 100%); }
 .banner-logo { width: clamp(7rem, 12vw, 10rem); filter: drop-shadow(0 6px 0 var(--contorno)); }
 .banner h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin: .2rem 0 .3rem; }
 .banner .sub { margin-bottom: .9rem; }
@@ -402,7 +402,7 @@ tr.nos td { background: #3a1a0c; }
   .lateral nav { overflow-x: auto; scrollbar-width: none; }
   .lateral nav::-webkit-scrollbar { display: none; }
   .lateral ul { display: flex; gap: .2rem; }
-  .lateral li { flex: 1 0 4.6rem; }
+  .lateral li { flex: 1 1 0; min-width: 3.4rem; }
   .lateral nav a { flex-direction: column; justify-content: center; gap: .15rem; min-height: 60px; padding: .3rem .2rem; font-size: .74rem; border-width: 2px; }
   .lateral nav img { width: 30px; height: 30px; }
   .barra-topo { justify-content: flex-start; }
