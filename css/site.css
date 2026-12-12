@@ -1,1 +1,53 @@
+/* Estilo cru de propósito: o visual final vem do design. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #f4f4f2; }
+a { color: #0b57d0; }
+code { font-size: .95em; }
+img { max-width: 100%; height: auto; }
 
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; z-index: 10; }
+
+.topo { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .75rem 1rem; background: #fff; border-bottom: 1px solid #ddd; }
+.marca { font-weight: 700; text-decoration: none; color: inherit; }
+.topo ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: 0; padding: 0; }
+.topo a[aria-current="page"] { font-weight: 700; color: inherit; }
+
+.status { margin: 0; padding: .4rem 1rem; font-size: .875rem; background: #fff8d6; border-bottom: 1px solid #eadc94; }
+.status.ok { background: #e8f3e8; border-color: #b9d9b9; }
+
+main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
+section { margin: 2rem 0; }
+.rodape { max-width: 64rem; margin: 2rem auto; padding: 1rem; font-size: .8rem; color: #555; border-top: 1px solid #ddd; }
+
+.hero { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+.hero h1 { margin: 0; }
+.sub { margin: .25rem 0 1rem; color: #444; }
+.numeros { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; }
+.numeros strong { display: block; font-size: 1.4rem; }
+
+.card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.grade > li { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+.pilha > * + * { margin-top: 1rem; }
+.placar { font-size: 1.5rem; font-weight: 700; }
+.contador { font-variant-numeric: tabular-nums; font-weight: 700; }
+.nota { font-size: .875rem; color: #555; }
+.ativo { border-color: #2e7d32 !important; }
+
+.btn { display: inline-block; padding: .55rem 1rem; border: 0; border-radius: 6px; background: #1a1a1a; color: #fff; font: inherit; text-decoration: none; cursor: pointer; min-height: 44px; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+.tag-grande code { font-size: 1.5rem; margin-right: .75rem; }
+
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .45rem .6rem; text-align: left; border-bottom: 1px solid #e5e5e5; white-space: nowrap; }
+th button { all: unset; cursor: pointer; font-weight: 700; }
+th[aria-sort="ascending"] button::after { content: " ▲"; }
+th[aria-sort="descending"] button::after { content: " ▼"; }
+.win { color: #2e7d32; } .lose { color: #c62828; } .tie { color: #6d6d6d; }
+
+details { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: .6rem 1rem; margin: .5rem 0; }
+summary { cursor: pointer; font-weight: 600; }
+.glossario dt { font-weight: 700; margin-top: .75rem; }
+.glossario dd { margin: 0; }
