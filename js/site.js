@@ -156,15 +156,18 @@
     const ul = $("#ultimas"), h = dados.historico || [];
     if (ul) {
       const v = c.vitorias || 0, total = v + (c.derrotas || 0) + (c.empates || 0);
-      const cartao = (x) => `<li class="painel guerra-card ${x.resultado || ""}">
-          <p class="nota">${dataCurta(x.fim)} · ${x.tamanho} contra ${x.tamanho}</p>
-          <div class="frente">${brasao(c.brasao, c.nome, "mini")}<b class="placar-num">${x.nossasEstrelas}</b><span class="vs">×</span><b class="placar-num">${x.estrelasDeles}</b>${brasao(x.brasao, x.adversario, "mini")}</div>
-          <p class="adv">contra <b>${esc(x.adversario)}</b></p>
-          <p class="nota">${num(x.nossaDestruicao)}% × ${num(x.destruicaoDeles)}%</p>
+      const LETRA = { win: "V", lose: "D", tie: "E" };
+      const linha = (x) => `<li class="linha-guerra ${x.resultado || ""}">
+          <span class="lg-data">${dataCurta(x.fim)}<small>${x.tamanho}×${x.tamanho}</small></span>
+          <span class="lg-adv">${brasao(x.brasao, x.adversario, "mini")}<b>${esc(x.adversario)}</b></span>
+          <span class="lg-placar"><b>${x.nossasEstrelas}</b> × <b>${x.estrelasDeles}</b><small>${num(x.nossaDestruicao)}% × ${num(x.destruicaoDeles)}%</small></span>
           <span class="selo ${x.resultado || ""}">${RESULTADO[x.resultado] || "–"}</span></li>`;
       const resumo = total ? `<div class="painel resumo-guerras"><div><p class="resultado">${num(v)} vitórias em ${num(total)} guerras</p><p>${num(c.derrotas)} derrotas · ${num(c.empates)} empates · sequência atual: ${num(c.sequencia)}</p></div><strong class="placar-num">${Math.round((v / total) * 100)}%</strong></div>` : "";
-      ul.innerHTML = resumo + (h.length
-        ? `<ul class="ultimas">${h.map(cartao).join("")}</ul>`
+      // Faixa com o resultado de cada guerra registrada, da mais antiga para a mais recente.
+      const faixa = h.length ? `<ol class="faixa-guerras" aria-label="Resultados das últimas ${h.length} guerras, da mais antiga para a mais recente">${h.slice().reverse().map((x) => `<li class="${x.resultado || ""}" title="${dataCurta(x.fim)} contra ${esc(x.adversario)}: ${RESULTADO[x.resultado] || "–"}">${LETRA[x.resultado] || "–"}</li>`).join("")}</ol>` : "";
+      const MOSTRAR = 5;
+      ul.innerHTML = resumo + faixa + (h.length
+        ? `<div class="painel lista-guerras"><ul>${h.slice(0, MOSTRAR).map(linha).join("")}</ul>${h.length > MOSTRAR ? `<details><summary>Ver todas as ${h.length} guerras registradas</summary><ul>${h.slice(MOSTRAR).map(linha).join("")}</ul></details>` : ""}</div>`
         : `<div class="painel"><p>Sem guerras registradas ainda.</p></div>`);
     }
 
