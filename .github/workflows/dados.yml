@@ -2,8 +2,8 @@ name: Atualizar dados do clã
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
-  workflow_dispatch:
+    - cron: "7,37 * * * *"   # a cada 30 min, fora do minuto cheio (o GitHub pode atrasar)
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
 
 permissions:
   contents: write
