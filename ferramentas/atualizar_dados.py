@@ -93,6 +93,20 @@ def montar_guerra(w, tipo):
         "eles": lado(eles),
         "faltam": faltam,
         "jogadores": jogadores,
+        # Bases inimigas e a melhor estrela que cada uma já levou: o que falta para 3★.
+        "bases": sorted(
+            (
+                {
+                    "nome": m["name"],
+                    "cv": m.get("townhallLevel"),
+                    "posicao": m.get("mapPosition"),
+                    "estrelas": (m.get("bestOpponentAttack") or {}).get("stars", 0),
+                    "destruicao": (m.get("bestOpponentAttack") or {}).get("destructionPercentage", 0),
+                }
+                for m in eles.get("members", [])
+            ),
+            key=lambda b: b["posicao"] or 0,
+        ),
     }
 
 
@@ -107,6 +121,43 @@ def resultado(g):
     return "tie"
 
 
+def liga_jogador(m):
+    """Liga de troféus do membro com o ícone oficial que a própria API manda."""
+    l = m.get("leagueTier") or m.get("league") or {}
+    icones = l.get("iconUrls") or {}
+    return {"nome": l.get("name"), "icone": icones.get("small") or icones.get("tiny")} if l else None
+
+
+def tabela_cwl(liga, guerras):
+    """Classificação do grupo: estrelas + 10 por vitória (regra da CWL), desempate pela destruição."""
+    clas = {
+        c["tag"]: {"nome": c["name"], "tag": c["tag"], "brasao": (c.get("badgeUrls") or {}).get("small"),
+                   "estrelas": 0, "destruicao": 0.0, "vitorias": 0, "jogadas": 0}
+        for c in liga.get("clans", [])
+    }
+    for w in guerras:
+        if w.get("state") not in ("inWar", "warEnded"):
+            continue
+        a, b = w["clan"], w["opponent"]
+        for x in (a, b):
+            if x["tag"] in clas:
+                c = clas[x["tag"]]
+                c["estrelas"] += x.get("stars", 0)
+                c["destruicao"] += x.get("destructionPercentage", 0) * w.get("teamSize", 0)
+        if w["state"] == "warEnded":
+            for x, y in ((a, b), (b, a)):
+                if x["tag"] in clas:
+                    clas[x["tag"]]["jogadas"] += 1
+                    if (x.get("stars", 0), x.get("destructionPercentage", 0)) > (y.get("stars", 0), y.get("destructionPercentage", 0)):
+                        clas[x["tag"]]["vitorias"] += 1
+                        clas[x["tag"]]["estrelas"] += 10
+    linhas = sorted(clas.values(), key=lambda c: (-c["estrelas"], -c["destruicao"]))
+    for c in linhas:
+        c["destruicao"] = round(c["destruicao"])
+        c["nos"] = c["tag"] == TAG
+    return linhas
+
+
 def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
     """Junta tudo no dados.json. Função pura: é o que os testes exercitam."""
     membros = [
@@ -119,6 +170,7 @@ def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
             "doou": m.get("donations", 0),
             "recebeu": m.get("donationsReceived", 0),
             "xp": m.get("expLevel"),
+            "liga": liga_jogador(m),
         }
         for m in clan.get("memberList", [])
     ]
@@ -126,11 +178,15 @@ def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
     g = montar_guerra(guerra, "normal")
     rodadas = []
     if liga:
-        cwl = [montar_guerra(w, "cwl") for w in guerras_liga]
+        nossas = [w for w in guerras_liga if TAG in (w["clan"].get("tag"), w["opponent"].get("tag"))]
+        cwl = [montar_guerra(w, "cwl") for w in nossas]
         for c in cwl:
             rodadas.append({
                 "adversario": c["eles"]["nome"],
+                "brasao": c["eles"].get("brasao"),
                 "estado": c["estado"],
+                "nossaDestruicao": c["nos"]["destruicao"],
+                "destruicaoDeles": c["eles"]["destruicao"],
                 "nossasEstrelas": c["nos"]["estrelas"],
                 "estrelasDeles": c["eles"]["estrelas"],
                 "resultado": resultado(c),
@@ -147,6 +203,7 @@ def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
             "fim": tempo(h.get("endTime")),
             "tamanho": h.get("teamSize"),
             "adversario": h["opponent"].get("name"),
+            "brasao": (h["opponent"].get("badgeUrls") or {}).get("small"),
             "nossasEstrelas": h["clan"].get("stars", 0),
             "estrelasDeles": h["opponent"].get("stars", 0),
             "nossaDestruicao": round(h["clan"].get("destructionPercentage", 0), 1),
@@ -220,6 +277,7 @@ def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
             "temporada": liga.get("season"),
             "clas": [c["name"] for c in liga.get("clans", [])],
             "rodadas": rodadas,
+            "tabela": tabela_cwl(liga, guerras_liga),
         },
         "raid": raid,
         "destaques": {
@@ -247,9 +305,8 @@ def main():
                 if wt == "#0":
                     continue
                 w = buscar("/clanwarleagues/wars/" + urllib.parse.quote(wt), token)
-                if w and TAG in (w["clan"].get("tag"), w["opponent"].get("tag")):
-                    guerras_liga.append(w)
-                    break  # só uma guerra nossa por rodada
+                if w:
+                    guerras_liga.append(w)  # todas as guerras do grupo: a tabela precisa delas
     raids = buscar(f"/clans/{t}/capitalraidseasons?limit=1", token)
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dados = montar(clan, guerra, historico, liga, guerras_liga, raids, agora)

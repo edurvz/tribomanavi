@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-12T03:54:32Z",
+ "atualizado": "2026-12-12T04:24:47Z",
  "cla": {
   "nome": "Tribo Manavi (exemplo)",
   "tag": "#2R2RV022J",
@@ -26,7 +26,11 @@
    "trofeus": 3500,
    "doou": 400,
    "recebeu": 100,
-   "xp": 110
+   "xp": 110,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   },
   {
    "nome": "Jogador 9",
@@ -36,7 +40,11 @@
    "trofeus": 3450,
    "doou": 360,
    "recebeu": 90,
-   "xp": 109
+   "xp": 109,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   },
   {
    "nome": "Jogador 8",
@@ -46,7 +54,11 @@
    "trofeus": 3400,
    "doou": 320,
    "recebeu": 80,
-   "xp": 108
+   "xp": 108,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   },
   {
    "nome": "Jogador 7",
@@ -56,7 +68,11 @@
    "trofeus": 3350,
    "doou": 280,
    "recebeu": 70,
-   "xp": 107
+   "xp": 107,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   },
   {
    "nome": "Jogador 6",
@@ -66,7 +82,11 @@
    "trofeus": 3300,
    "doou": 240,
    "recebeu": 60,
-   "xp": 106
+   "xp": 106,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   },
   {
    "nome": "Jogador 5",
@@ -76,7 +96,11 @@
    "trofeus": 3250,
    "doou": 200,
    "recebeu": 50,
-   "xp": 105
+   "xp": 105,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   },
   {
    "nome": "Jogador 4",
@@ -86,7 +110,11 @@
    "trofeus": 3200,
    "doou": 160,
    "recebeu": 40,
-   "xp": 104
+   "xp": 104,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   },
   {
    "nome": "Jogador 3",
@@ -96,7 +124,11 @@
    "trofeus": 3150,
    "doou": 120,
    "recebeu": 30,
-   "xp": 103
+   "xp": 103,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   },
   {
    "nome": "Jogador 2",
@@ -106,7 +138,11 @@
    "trofeus": 3100,
    "doou": 80,
    "recebeu": 20,
-   "xp": 102
+   "xp": 102,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   },
   {
    "nome": "Jogador 1",
@@ -116,7 +152,11 @@
    "trofeus": 3050,
    "doou": 40,
    "recebeu": 10,
-   "xp": 101
+   "xp": 101,
+   "liga": {
+    "nome": "Gold League I",
+    "icone": "https://exemplo/liga.png"
+   }
   }
  ],
  "guerra": {
@@ -124,9 +164,9 @@
   "tipo": "cwl",
   "tamanho": 10,
   "ataquesPorMembro": 2,
-  "preparacao": "2026-12-10T22:06:32Z",
-  "inicio": "2026-12-11T21:06:32Z",
-  "fim": "2026-12-12T21:06:32Z",
+  "preparacao": "2026-12-10T22:36:47Z",
+  "inicio": "2026-12-11T21:36:47Z",
+  "fim": "2026-12-12T21:36:47Z",
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
@@ -137,7 +177,7 @@
   },
   "eles": {
    "nome": "B",
-   "tag": "#RIVAL",
+   "tag": "#RB",
    "estrelas": 12,
    "destruicao": 65.0,
    "ataques": 8,
@@ -251,14 +291,87 @@
     "posicao": 10,
     "ataques": []
    }
+  ],
+  "bases": [
+   {
+    "nome": "Inimigo 1",
+    "cv": 15,
+    "posicao": 1,
+    "estrelas": 3,
+    "destruicao": 100
+   },
+   {
+    "nome": "Inimigo 2",
+    "cv": 15,
+    "posicao": 2,
+    "estrelas": 3,
+    "destruicao": 100
+   },
+   {
+    "nome": "Inimigo 3",
+    "cv": 15,
+    "posicao": 3,
+    "estrelas": 3,
+    "destruicao": 100
+   },
+   {
+    "nome": "Inimigo 4",
+    "cv": 15,
+    "posicao": 4,
+    "estrelas": 2,
+    "destruicao": 80
+   },
+   {
+    "nome": "Inimigo 5",
+    "cv": 15,
+    "posicao": 5,
+    "estrelas": 2,
+    "destruicao": 80
+   },
+   {
+    "nome": "Inimigo 6",
+    "cv": 15,
+    "posicao": 6,
+    "estrelas": 2,
+    "destruicao": 80
+   },
+   {
+    "nome": "Inimigo 7",
+    "cv": 15,
+    "posicao": 7,
+    "estrelas": 2,
+    "destruicao": 80
+   },
+   {
+    "nome": "Inimigo 8",
+    "cv": 15,
+    "posicao": 8,
+    "estrelas": 0,
+    "destruicao": 0
+   },
+   {
+    "nome": "Inimigo 9",
+    "cv": 15,
+    "posicao": 9,
+    "estrelas": 0,
+    "destruicao": 0
+   },
+   {
+    "nome": "Inimigo 10",
+    "cv": 15,
+    "posicao": 10,
+    "estrelas": 0,
+    "destruicao": 0
+   }
   ]
  },
  "historico": [
   {
    "resultado": "win",
-   "fim": "2026-12-10T04:06:32Z",
+   "fim": "2026-12-10T04:36:47Z",
    "tamanho": 15,
    "adversario": "Outro Clã",
+   "brasao": null,
    "nossasEstrelas": 40,
    "estrelasDeles": 35,
    "nossaDestruicao": 90.1,
@@ -281,24 +394,112 @@
   "rodadas": [
    {
     "adversario": "A",
+    "brasao": null,
     "estado": "warEnded",
+    "nossaDestruicao": 71.2,
+    "destruicaoDeles": 65.0,
     "nossasEstrelas": 14,
     "estrelasDeles": 12,
     "resultado": "win"
    },
    {
     "adversario": "B",
+    "brasao": null,
     "estado": "inWar",
+    "nossaDestruicao": 71.2,
+    "destruicaoDeles": 65.0,
     "nossasEstrelas": 14,
     "estrelasDeles": 12,
     "resultado": null
+   }
+  ],
+  "tabela": [
+   {
+    "nome": "Tribo Manavi",
+    "tag": "#2R2RV022J",
+    "brasao": null,
+    "estrelas": 38,
+    "destruicao": 1425,
+    "vitorias": 1,
+    "jogadas": 1,
+    "nos": true
+   },
+   {
+    "nome": "A",
+    "tag": "#RA",
+    "brasao": null,
+    "estrelas": 12,
+    "destruicao": 650,
+    "vitorias": 0,
+    "jogadas": 1,
+    "nos": false
+   },
+   {
+    "nome": "B",
+    "tag": "#RB",
+    "brasao": null,
+    "estrelas": 12,
+    "destruicao": 650,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "C",
+    "tag": "#RC",
+    "brasao": null,
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "D",
+    "tag": "#RD",
+    "brasao": null,
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "E",
+    "tag": "#RE",
+    "brasao": null,
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "F",
+    "tag": "#RF",
+    "brasao": null,
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "G",
+    "tag": "#RG",
+    "brasao": null,
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
    }
   ]
  },
  "raid": {
   "estado": "ended",
-  "inicio": "2026-12-07T04:06:32Z",
-  "fim": "2026-12-10T04:06:32Z",
+  "inicio": "2026-12-07T04:36:47Z",
+  "fim": "2026-12-10T04:36:47Z",
   "ouro": 250000,
   "raids": 4,
   "ataques": 30,

@@ -23,7 +23,8 @@ AGORA = datetime.now(timezone.utc).replace(microsecond=0)
 def membro_api(i, role="member"):
     return {"tag": f"#P{i}", "name": f"Jogador {i}", "role": role, "expLevel": 100 + i,
             "townHallLevel": 12 + i % 6, "trophies": 3000 + i * 50,
-            "donations": i * 40, "donationsReceived": i * 10}
+            "donations": i * 40, "donationsReceived": i * 10,
+            "league": {"name": "Gold League I", "iconUrls": {"small": "https://exemplo/liga.png"}}}
 
 
 CLAN = {
@@ -44,8 +45,11 @@ def guerra_api(state, nos_primeiro=True, eles="Clã Rival"):
                 "attacks": [{"stars": 3 if i < 4 else 2, "destructionPercentage": 100 if i < 4 else 80}]
                 if i < 8 else []}
                for i in range(1, 11)]}
-    rival = {"tag": "#RIVAL", "name": eles, "stars": 12, "destructionPercentage": 65.0,
-             "attacks": 8, "members": []}
+    rival = {"tag": "#R" + eles[:3].upper().replace(" ", ""), "name": eles, "stars": 12, "destructionPercentage": 65.0,
+             "attacks": 8, "members": [
+                 {"tag": f"#E{i}", "name": f"Inimigo {i}", "townhallLevel": 15, "mapPosition": i,
+                  **({"bestOpponentAttack": {"stars": 3 if i < 4 else 2, "destructionPercentage": 100 if i < 4 else 80}} if i < 8 else {})}
+                 for i in range(1, 11)]}
     return {"state": state, "teamSize": 10, "attacksPerMember": 2,
             "preparationStartTime": api_tempo(AGORA - timedelta(hours=30)),
             "startTime": api_tempo(AGORA - timedelta(hours=7)),
@@ -110,6 +114,18 @@ class Montar(unittest.TestCase):
         d = self.dados(guerra={"state": "notInWar"})
         self.assertEqual(d["guerra"], {"estado": "notInWar"})
 
+    def test_bases_inimigas(self):
+        b = self.dados()["guerra"]["bases"]
+        self.assertEqual(len(b), 10)
+        self.assertEqual([x["estrelas"] for x in b[:4]], [3, 3, 3, 2])
+        self.assertEqual(b[9]["estrelas"], 0)  # nunca atacada
+
+    def test_liga_do_membro(self):
+        m = self.dados()["membros"][0]
+        self.assertEqual(m["liga"]["icone"], "https://exemplo/liga.png")
+        sem = dict(CLAN, memberList=[{k: v for k, v in membro_api(1).items() if k != "league"}])
+        self.assertIsNone(self.dados(clan=sem)["membros"][0]["liga"])
+
     def test_historico_ignora_cwl(self):
         h = self.dados()["historico"]
         self.assertEqual(len(h), 1)
@@ -120,11 +136,22 @@ class Montar(unittest.TestCase):
                 "clans": [{"name": "Tribo Manavi"}, {"name": "A"}], "rounds": []}
         acabada = guerra_api("warEnded", eles="A")
         viva = guerra_api("inWar", nos_primeiro=False, eles="B")
-        d = self.dados(guerra={"state": "notInWar"}, liga=liga, guerras_liga=[acabada, viva])
+        outra = guerra_api("warEnded", eles="C")
+        outra["clan"] = dict(outra["opponent"], tag="#D", name="D", stars=20, destructionPercentage=90)
+        liga["clans"] = [{"tag": TAG, "name": "Tribo Manavi"}, {"tag": "#RA", "name": "A"},
+                         {"tag": "#RC", "name": "C"}, {"tag": "#D", "name": "D"}]
+        d = self.dados(guerra={"state": "notInWar"}, liga=liga, guerras_liga=[acabada, outra, viva])
         self.assertEqual(d["guerra"]["tipo"], "cwl")
         self.assertEqual(d["guerra"]["eles"]["nome"], "B")
         self.assertEqual(d["liga"]["rodadas"][0]["resultado"], "win")
         self.assertIsNone(d["liga"]["rodadas"][1]["resultado"])
+        self.assertEqual(len(d["liga"]["rodadas"]), 2)  # a guerra de D contra C não é nossa
+        t = {c["nome"]: c for c in d["liga"]["tabela"]}
+        # Nós: 14 da vitória sobre A + 10 de bônus + 14 da guerra em andamento.
+        self.assertEqual(t["Tribo Manavi"]["estrelas"], 38)
+        self.assertEqual(t["D"]["estrelas"], 30)
+        self.assertEqual(d["liga"]["tabela"][0]["nome"], "Tribo Manavi")
+        self.assertTrue(d["liga"]["tabela"][0]["nos"])
 
     def test_raid(self):
         r = self.dados()["raid"]
@@ -136,7 +163,7 @@ class Montar(unittest.TestCase):
 if __name__ == "__main__":
     if "--exemplo" in sys.argv:
         liga = {"state": "inWar", "season": "2026-12",
-                "clans": [{"name": n} for n in ["Tribo Manavi", "A", "B", "C", "D", "E", "F", "G"]],
+                "clans": [{"tag": TAG, "name": "Tribo Manavi"}] + [{"tag": "#R" + n, "name": n} for n in "ABCDEFG"],
                 "rounds": []}
         d = A.montar(CLAN, {"state": "notInWar"}, HISTORICO, liga,
                      [guerra_api("warEnded", eles="A"), guerra_api("inWar", eles="B")],
