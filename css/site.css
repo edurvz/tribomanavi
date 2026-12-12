@@ -1,53 +1,430 @@
-/* Estilo cru de propósito: o visual final vem do design. */
+/* Tribo Manavi: interface no estilo do jogo, cores da identidade do clã (preto, branco, laranja fogo). */
+:root {
+  --noite: #0d0d0d;
+  --noite-2: #151515;
+  --ameixa: #1d1d1d;
+  --ameixa-2: #282828;
+  --ameixa-3: #3a3a3a;
+  --contorno: #000;
+  --ouro: #ff5a1f;
+  --ouro-claro: #ff8a57;
+  --ouro-escuro: #b8380d;
+  --magenta: #ff5a1f;
+  --violeta: #ff8a57;
+  --verde: #6fbf2e;
+  --verde-claro: #a8e35c;
+  --verde-escuro: #3f8a14;
+  --vermelho: #e8423f;
+  --vermelho-escuro: #9e1f1d;
+  --texto: #fff;
+  --texto-2: #e8e8e8;
+  --texto-3: #b5b5b5;
+  --raio: 16px;
+  --titulo: "Archivo Black", "Arial Black", sans-serif;
+  --corpo: "Nunito", system-ui, sans-serif;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1a1a1a; background: #f4f4f2; }
-a { color: #0b57d0; }
-code { font-size: .95em; }
-img { max-width: 100%; height: auto; }
+html { scrollbar-color: var(--ouro-escuro) var(--noite); }
+body {
+  margin: 0;
+  font: 600 1rem/1.55 var(--corpo);
+  color: var(--texto);
+  background: var(--noite) radial-gradient(70rem 40rem at 50% -8rem, #2a1206 0%, transparent 70%) no-repeat;
+  min-height: 100vh;
+}
+::selection { background: var(--ouro); color: var(--contorno); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--ouro-claro); text-underline-offset: .2em; }
+a:hover { color: #fff; }
+:focus-visible { outline: 3px solid var(--ouro-claro); outline-offset: 3px; border-radius: 8px; }
+code { font: inherit; }
 
 .pular { position: absolute; left: -999px; }
-.pular:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; z-index: 10; }
+.pular:focus { left: 1rem; top: 1rem; background: var(--ouro); color: var(--contorno); padding: .5rem 1rem; z-index: 50; }
 
-.topo { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .75rem 1rem; background: #fff; border-bottom: 1px solid #ddd; }
-.marca { font-weight: 700; text-decoration: none; color: inherit; }
-.topo ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: 0; padding: 0; }
-.topo a[aria-current="page"] { font-weight: 700; color: inherit; }
+/* ---------- Títulos no estilo do jogo: branco, contorno grosso e sombra ---------- */
+.jogo, h1, h2, .placar-num, .btn {
+  font-family: var(--titulo);
+  font-weight: 400;
+  letter-spacing: .01em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: .16em var(--contorno);
+  text-shadow: 0 .09em 0 var(--contorno), 0 .16em 0 var(--ouro);
+}
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; margin: 0 0 .5rem; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.05; margin: 0 0 1rem; display: flex; align-items: center; gap: .6rem; }
+h2 img { width: 2.6rem; height: 2.6rem; object-fit: contain; flex: none; }
+h3 { font: 800 1.15rem/1.25 var(--corpo); margin: 0 0 .4rem; color: var(--ouro-claro); }
+h4 { font: 800 1rem/1.3 var(--corpo); margin: 1rem 0 .3rem; color: var(--texto-2); }
+p { margin: 0 0 .8rem; }
 
-.status { margin: 0; padding: .4rem 1rem; font-size: .875rem; background: #fff8d6; border-bottom: 1px solid #eadc94; }
-.status.ok { background: #e8f3e8; border-color: #b9d9b9; }
+/* ---------- Casca: barra lateral (desktop) / barra inferior (celular) ---------- */
+.app { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); min-height: 100vh; }
+.lateral {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 30;
+  display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem .8rem;
+  background: linear-gradient(var(--ameixa-2), var(--noite-2));
+  border-right: 4px solid var(--ouro); box-shadow: 4px 0 0 var(--contorno);
+}
+.marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: #fff; padding: 0 .3rem; }
+.marca img { width: 48px; height: 64px; object-fit: contain; }
+.marca b { display: block; font-size: 1.3rem; line-height: 1.05; }
+.marca small { font: 800 .78rem/1.3 var(--corpo); color: var(--texto-3); }
+.lateral ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.lateral nav a {
+  display: flex; align-items: center; gap: .7rem; min-height: 52px; padding: .35rem .7rem .35rem .45rem;
+  border-radius: 12px; border: 3px solid transparent;
+  font: 800 1rem/1 var(--corpo); color: var(--texto-2); text-decoration: none;
+  transition: background .15s, transform .1s;
+}
+.lateral nav img { width: 40px; height: 40px; object-fit: contain; flex: none; filter: drop-shadow(0 2px 0 rgba(0,0,0,.4)); }
+.lateral nav a:hover { background: var(--ameixa-3); color: #fff; }
+.lateral nav a:active { transform: translateY(2px); }
+.lateral nav a[aria-current="page"] {
+  background: linear-gradient(var(--ouro-claro) 0 50%, var(--ouro) 50%); border-color: var(--contorno);
+  color: var(--contorno); box-shadow: inset 0 -4px 0 var(--ouro-escuro), 0 3px 0 var(--contorno);
+}
+.lateral-btn { margin-top: auto; width: 100%; }
+.area { min-width: 0; display: flex; flex-direction: column; }
+.barra-topo {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: flex-end; gap: 1rem;
+  padding: .6rem clamp(1rem, 3vw, 2.2rem);
+  background: rgba(13,13,13,.92); border-bottom: 3px solid var(--ameixa-3);
+}
+.barra-topo .btn { display: none; }
+.marca-movel { display: none; margin-right: auto; }
+.marca-movel img { width: 30px; height: 40px; object-fit: contain; }
+.status {
+  margin: 0; padding: .35rem .9rem; border-radius: 999px;
+  font: 800 .85rem/1.3 var(--corpo); color: var(--contorno); background: var(--ouro-claro);
+}
+.status.ok { background: var(--noite-2); color: var(--texto-2); border: 2px solid var(--verde-escuro); }
+.status.ok::before { content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: var(--verde-claro); margin-right: .45rem; vertical-align: .05em; }
 
-main { max-width: 64rem; margin: 0 auto; padding: 1rem; }
-section { margin: 2rem 0; }
-.rodape { max-width: 64rem; margin: 2rem auto; padding: 1rem; font-size: .8rem; color: #555; border-top: 1px solid #ddd; }
+main { width: 100%; max-width: 84rem; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.2rem) clamp(1rem, 3vw, 2.2rem) 3rem; flex: 1; }
+h1 img, h1 .icone-liga { width: 1.3em; height: 1.3em; object-fit: contain; display: inline-block; vertical-align: -.3em; margin-right: .3em; }
+section { margin: 0 0 clamp(2.5rem, 6vw, 4.5rem); }
 
-.hero { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
-.hero h1 { margin: 0; }
-.sub { margin: .25rem 0 1rem; color: #444; }
-.numeros { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; }
-.numeros strong { display: block; font-size: 1.4rem; }
+/* ---------- Painel de popup do jogo: borda dourada, face ameixa ---------- */
+.painel {
+  position: relative;
+  background: linear-gradient(var(--ameixa-2), var(--ameixa) 60%);
+  border: 4px solid var(--ouro);
+  border-radius: var(--raio);
+  box-shadow: inset 0 0 0 3px var(--ouro-escuro), inset 0 6px 0 3px rgba(255,255,255,.08), 0 6px 0 var(--contorno), 0 14px 28px rgba(0,0,0,.35);
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+}
+.painel > :last-child { margin-bottom: 0; }
 
-.card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
-.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; list-style: none; padding: 0; }
-.grade > li { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
-.pilha > * + * { margin-top: 1rem; }
-.placar { font-size: 1.5rem; font-weight: 700; }
-.contador { font-variant-numeric: tabular-nums; font-weight: 700; }
-.nota { font-size: .875rem; color: #555; }
-.ativo { border-color: #2e7d32 !important; }
+/* ---------- Botões do jogo ---------- */
+.btn {
+  --cor: var(--ouro); --claro: var(--ouro-claro); --escuro: var(--ouro-escuro);
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 52px; padding: .55rem 1.4rem;
+  font-size: 1.2rem; line-height: 1; color: #fff; text-decoration: none; cursor: pointer;
+  background: linear-gradient(var(--claro) 0 48%, var(--cor) 48%);
+  border: 3px solid var(--contorno);
+  border-radius: 14px;
+  box-shadow: inset 0 -5px 0 var(--escuro), inset 0 2px 0 rgba(255,255,255,.45), 0 4px 0 var(--contorno);
+  transition: transform .08s, box-shadow .08s, filter .15s;
+}
+.btn:hover { color: #fff; filter: brightness(1.08); }
+.btn:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 var(--escuro), inset 0 2px 0 rgba(255,255,255,.45), 0 1px 0 var(--contorno); }
+.btn-ouro { --cor: var(--ouro); --claro: var(--ouro-claro); --escuro: var(--ouro-escuro); }
+.btn-ouro, .btn-ouro:hover { color: #fff; }
+.btn-pequeno { min-height: 44px; font-size: 1rem; padding: .4rem 1rem; }
 
-.btn { display: inline-block; padding: .55rem 1rem; border: 0; border-radius: 6px; background: #1a1a1a; color: #fff; font: inherit; text-decoration: none; cursor: pointer; min-height: 44px; }
-.btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
-.tag-grande code { font-size: 1.5rem; margin-right: .75rem; }
+.sub { color: var(--texto-2); font-weight: 700; margin-bottom: 1rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
 
-.rolagem { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; background: #fff; }
-th, td { padding: .45rem .6rem; text-align: left; border-bottom: 1px solid #e5e5e5; white-space: nowrap; }
-th button { all: unset; cursor: pointer; font-weight: 700; }
+/* ---------- Placar da guerra (o momento assinatura) ---------- */
+.placar { text-align: center; }
+.placar-tipo { font: 800 .95rem/1.2 var(--corpo); color: var(--ouro-claro); margin: 0 0 .8rem; }
+.placar-lados { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5rem; }
+.lado { display: grid; justify-items: center; gap: .3rem; min-width: 0; }
+.lado img.brasao { width: clamp(4.5rem, 11vw, 7rem); height: clamp(4.5rem, 11vw, 7rem); object-fit: contain; filter: drop-shadow(0 6px 0 rgba(0,0,0,.35)); }
+.lado-nome { font: 800 1rem/1.2 var(--corpo); max-width: 100%; overflow-wrap: anywhere; }
+.estrelas { display: inline-flex; align-items: center; gap: .1rem; }
+.estrelas img { width: clamp(2rem, 4vw, 2.8rem); height: auto; margin-left: .25rem; }
+.placar-num { font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1; }
+.centro { display: grid; justify-items: center; gap: .2rem; }
+.centro img { width: clamp(3.6rem, 8vw, 5.5rem); height: auto; }
+.centro span { font-family: var(--titulo); font-size: 1.6rem; paint-order: stroke fill; -webkit-text-stroke: .16em var(--contorno); }
+.destruicao { margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.barra { background: var(--noite); border: 2px solid var(--contorno); border-radius: 999px; height: 1.3rem; overflow: hidden; position: relative; }
+.barra i { display: block; height: 100%; background: linear-gradient(var(--ouro-claro), var(--ouro)); border-radius: 999px; }
+.barra.deles i { background: linear-gradient(#ff8f8c, var(--vermelho)); margin-left: auto; }
+.barra b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 .78rem/1 var(--corpo); color: #fff; text-shadow: 0 1px 0 #000, 0 0 3px #000; }
+.tempo {
+  display: inline-block; margin-top: 1rem; padding: .45rem 1rem;
+  background: var(--noite); border: 2px solid var(--ouro-escuro); border-radius: 999px;
+  font: 800 1rem/1.2 var(--corpo); color: var(--texto-2);
+}
+.contador { color: var(--ouro-claro); font-variant-numeric: tabular-nums; font-weight: 900; }
+.placar-vazio { padding: 1.5rem .5rem; color: var(--texto-2); }
+.placar-vazio img { width: 6rem; height: auto; margin: 0 auto 1rem; }
+.resultado { font-family: var(--titulo); font-size: 1.8rem; paint-order: stroke fill; -webkit-text-stroke: .16em var(--contorno); }
+.win { color: var(--verde-claro); } .lose { color: #ff8f8c; } .tie { color: var(--texto-2); }
+
+/* ---------- Eventos ---------- */
+.eventos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.evento { display: grid; grid-template-columns: 4.5rem 1fr; gap: .9rem; align-items: center; }
+.evento .icone { width: 4.5rem; height: 4.5rem; display: grid; place-items: center; overflow: hidden; }
+.evento .icone img { width: 100%; height: 100%; object-fit: contain; }
+.evento.ativo { border-color: var(--verde-claro); box-shadow: inset 0 0 0 3px var(--verde-escuro), 0 6px 0 var(--contorno), 0 0 0 4px rgba(168,227,92,.25); }
+.evento p { margin: 0; }
+.evento .quando { font-weight: 800; }
+.nota { font: 600 .85rem/1.4 var(--corpo); color: var(--texto-3); }
+
+/* ---------- Destaques ---------- */
+.destaques { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.destaque { display: flex; gap: 1rem; align-items: center; }
+.destaque .icone { width: 3.6rem; height: 3.6rem; flex: none; overflow: hidden; display: grid; place-items: center; }
+.destaque .icone img { width: 100%; height: 100%; object-fit: contain; }
+.destaque strong { font-family: var(--titulo); font-weight: 400; font-size: 1.35rem; display: block; paint-order: stroke fill; -webkit-text-stroke: .14em var(--contorno); }
+
+/* ---------- Tabelas no estilo da lista de membros ---------- */
+.rolagem { overflow-x: auto; border-radius: 12px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0 .35rem; font-variant-numeric: tabular-nums; }
+th { font: 800 .8rem/1.2 var(--corpo); color: var(--texto-3); text-align: left; padding: .2rem .7rem; white-space: nowrap; }
+td { padding: .6rem .7rem; background: var(--ameixa); white-space: nowrap; }
+tbody tr:nth-child(even) td { background: var(--ameixa-2); }
+td:first-child { border-radius: 10px 0 0 10px; }
+td:last-child { border-radius: 0 10px 10px 0; }
+th button { all: unset; cursor: pointer; padding: .3rem 0; }
+th button:focus-visible { outline: 3px solid var(--ouro-claro); }
+th[aria-sort] button { color: var(--ouro-claro); }
 th[aria-sort="ascending"] button::after { content: " ▲"; }
 th[aria-sort="descending"] button::after { content: " ▼"; }
-.win { color: #2e7d32; } .lose { color: #c62828; } .tie { color: #6d6d6d; }
+.pos {
+  display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .3rem;
+  font-family: var(--titulo); color: #fff; background: var(--ameixa-3); border: 2px solid var(--contorno); border-radius: 8px;
+  paint-order: stroke fill; -webkit-text-stroke: .14em var(--contorno);
+}
+.cv {
+  display: inline-block; padding: .15rem .5rem; border-radius: 8px;
+  background: var(--noite); color: var(--ouro-claro); font-weight: 900; font-size: .85rem;
+}
+.funcao { color: var(--texto-3); font-size: .85rem; }
+.nome { font-weight: 800; }
+td.vazio { text-align: center; color: var(--texto-2); }
 
-details { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: .6rem 1rem; margin: .5rem 0; }
-summary { cursor: pointer; font-weight: 600; }
-.glossario dt { font-weight: 700; margin-top: .75rem; }
-.glossario dd { margin: 0; }
+/* ---------- Conteúdo de texto ---------- */
+.lista-req { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.lista-req li { background: var(--noite-2); border-radius: 10px; padding: .6rem .9rem; }
+.tag-grande { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+.tag-grande code { font-family: var(--titulo); font-size: clamp(1.8rem, 5vw, 2.6rem); paint-order: stroke fill; -webkit-text-stroke: .14em var(--contorno); color: var(--ouro-claro); }
+.passos { margin: 0 0 1.2rem; padding-left: 1.3rem; }
+.passos li { margin-bottom: .4rem; }
+.preencher { color: var(--texto-3); font-style: italic; }
+.duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.25rem; align-items: start; }
+
+.guias-indice { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.pilha { display: grid; gap: 1.25rem; }
+
+details { background: var(--ameixa); border: 3px solid var(--ameixa-3); border-radius: 12px; padding: .7rem 1rem; margin: 0 0 .6rem; }
+details[open] { border-color: var(--ouro-escuro); }
+summary { cursor: pointer; font-weight: 800; min-height: 32px; }
+.glossario { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.2rem; margin: 0; }
+.glossario dt { font-family: var(--titulo); color: var(--ouro-claro); }
+.glossario dd { margin: 0; color: var(--texto-2); }
+.lideranca { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.lideranca li { display: flex; gap: .8rem; align-items: center; background: var(--noite-2); border-radius: 10px; padding: .6rem .9rem; }
+
+/* ---------- Chamada final e rodapé ---------- */
+.chamada { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center; }
+.chamada img { width: clamp(6rem, 14vw, 9rem); }
+.rodape {
+  border-top: 4px solid var(--ouro); background: var(--noite-2);
+  padding: 2rem clamp(1rem, 3vw, 2rem); text-align: center;
+  font: 600 .82rem/1.5 var(--corpo); color: var(--texto-3);
+}
+.rodape img { width: 54px; margin: 0 auto .6rem; }
+.rodape p { max-width: 46rem; margin: 0 auto .4rem; }
+
+@media (max-width: 760px) {
+  .chamada { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .glossario { grid-template-columns: 1fr; }
+  .glossario dd { margin-bottom: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+.depois-duas { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+#raid-resumo { margin-bottom: 1rem; }
+/* A arte da logo vem com fundo próprio: as bordas se dissolvem no fundo da página. */
+.lado img.brasao { width: clamp(5.5rem, 10vw, 9rem); height: clamp(5.5rem, 10vw, 9rem); }
+.placar-num { font-size: clamp(2.6rem, 5.5vw, 4.2rem); }
+.estrelas img { width: clamp(2.2rem, 4.2vw, 3.4rem); }
+.centro img { width: clamp(4rem, 8vw, 6.5rem); }
+.lado-nome { font-size: clamp(.95rem, 1.5vw, 1.15rem); }
+.placar { padding-block: clamp(1.2rem, 3vw, 2.2rem); }
+
+/* ---------- Banner do clã (início) ---------- */
+.banner {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(1rem, 2.5vw, 2rem); align-items: center;
+  padding: clamp(1.2rem, 3vw, 2.2rem) clamp(1.2rem, 3vw, 2.4rem);
+  border: 4px solid var(--ouro); border-radius: 20px;
+  box-shadow: inset 0 0 0 3px var(--ouro-escuro), 0 6px 0 var(--contorno), 0 18px 34px rgba(0,0,0,.4);
+  background: var(--ameixa) url("../assets/jogo/vila.jpg") center 35% / cover no-repeat;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+/* Película escura só para o texto ficar legível sobre a arte da vila. */
+.banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(13,13,13,.94) 0%, rgba(13,13,13,.8) 50%, rgba(13,13,13,.55) 100%); }
+.banner-logo { width: clamp(7rem, 12vw, 10rem); filter: drop-shadow(0 6px 0 var(--contorno)); }
+.banner h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); margin: .2rem 0 .3rem; }
+.banner .sub { margin-bottom: .9rem; }
+.aovivo {
+  display: inline-block; margin: 0;
+  padding: .3rem .8rem; border-radius: 999px; background: rgba(0,0,0,.45); border: 2px solid var(--verde-escuro);
+  font: 800 .88rem/1.3 var(--corpo);
+}
+.aovivo::before { content: ""; display: inline-block; margin-right: .5rem; vertical-align: .05em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--vermelho); box-shadow: 0 0 0 3px rgba(232,66,63,.3); }
+.chips { list-style: none; padding: 0; margin: 0 0 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; min-height: 38px;
+  background: rgba(13,13,13,.85); border: 2px solid var(--ameixa-3); border-radius: 10px;
+  font: 800 .88rem/1.2 var(--corpo); color: var(--texto-2);
+}
+.chips b { color: #fff; }
+.chips img { width: 28px; height: 28px; object-fit: contain; }
+.btn-azul { --cor: #3a3a3a; --claro: #5a5a5a; --escuro: #1d1d1d; }
+.trofeus {
+  display: grid; justify-items: center; text-align: center; gap: .1rem; min-width: 11rem;
+  padding: 1rem 1.2rem; border-radius: 16px;
+  background: rgba(13,13,13,.88); border: 3px solid var(--ouro); box-shadow: inset 0 0 0 2px var(--ouro-escuro), 0 4px 0 var(--contorno);
+}
+.trofeus img { width: 5.5rem; height: auto; margin-bottom: .2rem; }
+.trofeus span { font: 800 .9rem/1.2 var(--corpo); color: var(--ouro-claro); }
+.trofeus small { font: 700 .8rem/1.3 var(--corpo); color: var(--texto-3); }
+
+/* ---------- Duas colunas: conteúdo + trilho lateral ---------- */
+.colunas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem); gap: clamp(1.25rem, 2.5vw, 2rem); align-items: start; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.coluna-principal > section:last-child, .coluna-lado > section:last-child { margin-bottom: 0; }
+.coluna-lado > section { margin-bottom: 1.5rem; }
+.coluna-lado h2 { font-size: 1.5rem; }
+.eventos.compactos { grid-template-columns: 1fr; gap: .6rem; }
+.compactos .evento { grid-template-columns: 3.2rem 1fr; gap: .7rem; padding: .7rem .8rem; border-width: 3px; box-shadow: inset 0 0 0 2px var(--ouro-escuro), 0 4px 0 var(--contorno); }
+.compactos .evento .icone { width: 3.2rem; height: 3.2rem; }
+.compactos .evento h3 { font-size: 1rem; margin-bottom: .1rem; }
+.compactos .quando { font-size: .88rem; }
+.coluna-lado .destaques { grid-template-columns: 1fr; }
+.mais { margin: .8rem 0 0; font-weight: 800; }
+
+/* ---------- Últimas guerras ---------- */
+.resumo-guerras { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; border-color: var(--ouro); }
+.resumo-guerras p { margin: 0; }
+.resumo-guerras .resultado { color: var(--ouro-claro); }
+.ultimas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; }
+.guerra-card { display: grid; justify-items: center; text-align: center; gap: .35rem; padding: 1rem; }
+.guerra-card p { margin: 0; }
+.guerra-card.win { border-color: var(--verde-claro); box-shadow: inset 0 0 0 3px var(--verde-escuro), 0 6px 0 var(--contorno); }
+.guerra-card.lose { border-color: #ff8f8c; box-shadow: inset 0 0 0 3px var(--vermelho-escuro), 0 6px 0 var(--contorno); }
+.frente { display: flex; align-items: center; gap: .4rem; }
+.frente .placar-num { font-size: 2rem; }
+.vs { font-family: var(--titulo); color: var(--texto-3); }
+img.mini { width: 2.6rem; height: 2.6rem; object-fit: contain; flex: none; }
+img.sem-brasao { opacity: .85; }
+.adv { font-size: .92rem; color: var(--texto-2); overflow-wrap: anywhere; }
+.selo {
+  display: inline-block; padding: .25rem .8rem; border-radius: 999px; border: 2px solid var(--contorno);
+  font: 400 .95rem/1.2 var(--titulo); color: #fff; paint-order: stroke fill; -webkit-text-stroke: .14em var(--contorno);
+  background: var(--ameixa-3);
+}
+.selo.win { background: linear-gradient(var(--verde-claro) 0 50%, var(--verde) 50%); color: #fff; }
+.selo.lose { background: linear-gradient(#ff8f8c 0 50%, var(--vermelho) 50%); color: #fff; }
+.selo.tie { background: var(--ameixa-3); }
+
+/* ---------- O clã em números ---------- */
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .8rem; list-style: none; padding: 0; margin: 0; width: auto; }
+.numeros li.numero { display: flex; align-items: center; gap: .6rem; padding: .8rem; font: inherit; color: inherit; }
+.numero img { width: 2.8rem; height: 2.8rem; object-fit: contain; flex: none; }
+.numero strong { display: block; font-size: 1.7rem; }
+.numero .rotulo { display: block; font: 800 .9rem/1.2 var(--corpo); color: var(--ouro-claro); }
+.numero .nota { display: block; }
+
+/* ---------- Guerra ao vivo: bases inimigas ---------- */
+.bases { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .8rem; }
+.base { display: grid; justify-items: center; text-align: center; gap: .3rem; padding: .8rem .6rem; border-color: var(--ouro-claro); box-shadow: inset 0 0 0 3px var(--ouro-escuro), 0 5px 0 var(--contorno); }
+.base .pos { position: absolute; top: .4rem; left: .4rem; }
+.base .cv-img { width: 4.2rem; height: 4.2rem; }
+.base-nome { font-weight: 800; font-size: .9rem; max-width: 100%; overflow-wrap: anywhere; }
+.base.feita { border-color: var(--ameixa-3); box-shadow: inset 0 0 0 3px var(--ameixa), 0 5px 0 var(--contorno); opacity: .62; }
+.tres { display: inline-flex; gap: .1rem; align-items: center; vertical-align: middle; }
+.tres img, .tres .vazia { width: 1.4rem; height: 1.4rem; }
+.tres .vazia { display: inline-block; border-radius: 50%; background: var(--noite); border: 2px solid var(--ameixa-3); transform: scale(.8); }
+.faltam { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.faltam li { display: flex; align-items: center; gap: .6rem; background: var(--noite-2); border-radius: 10px; padding: .45rem .7rem; }
+.faltam .cv-img { width: 2.2rem; height: 2.2rem; }
+.faltam .restam { margin-left: auto; font: 800 .8rem/1.2 var(--corpo); color: var(--ouro-claro); white-space: nowrap; }
+.liga-atalho { display: flex; gap: 1rem; align-items: center; }
+.liga-atalho img { width: 5rem; height: 5rem; object-fit: contain; flex: none; }
+.liga-atalho h2 { margin-bottom: .3rem; }
+td.ataques span { display: inline-flex; align-items: center; gap: .3rem; margin-right: .8rem; }
+
+/* ---------- Ícones dentro das tabelas ---------- */
+.cv-cel, .cel-icone, .cla-cel, .cel-estrela { display: inline-flex; align-items: center; gap: .5rem; }
+.cv-img { width: 2.6rem; height: 2.6rem; object-fit: contain; flex: none; filter: drop-shadow(0 2px 0 rgba(0,0,0,.35)); }
+.liga-img { width: 2.1rem; height: 2.1rem; object-fit: contain; flex: none; }
+.cel-icone img { width: 2rem; height: 2rem; object-fit: contain; flex: none; }
+.cel-icone b { font-weight: 900; }
+.trofeu-img { width: 1.5rem; height: 1.5rem; object-fit: contain; flex: none; margin-right: -.2rem; }
+.lateral nav a[href="index.html"] img { object-fit: contain; }
+.cel-estrela img { width: 1.5rem; height: 1.5rem; }
+.tabela-membros td { padding-block: .45rem; }
+tr.nos td { background: #3a1a0c; }
+
+/* ---------- Liga: rodadas ---------- */
+.rodadas { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.rodada { display: grid; grid-template-columns: 6.5rem auto minmax(0, 1fr) auto auto; gap: .8rem; align-items: center; padding: .7rem 1rem; border-width: 3px; }
+.rodada-num { font: 800 .85rem/1.2 var(--corpo); color: var(--ouro-claro); }
+.placar-curto .placar-num { font-size: 1.5rem; }
+.rodada.viva { border-color: var(--verde-claro); }
+
+@media (max-width: 1100px) {
+  .colunas { grid-template-columns: 1fr; }
+  .banner { grid-template-columns: auto minmax(0, 1fr); }
+  .trofeus { grid-column: 1 / -1; grid-template-columns: auto auto 1fr; justify-items: start; text-align: left; align-items: center; column-gap: .8rem; }
+  .trofeus img { grid-row: span 3; width: 4rem; margin: 0; }
+}
+@media (max-width: 900px) {
+  .app { display: block; }
+  body { padding-bottom: 5.4rem; }
+  .lateral {
+    position: fixed; inset: auto 0 0 0; height: auto; padding: .3rem .4rem calc(.3rem + env(safe-area-inset-bottom));
+    border-right: 0; border-top: 4px solid var(--ouro); box-shadow: 0 -4px 0 var(--contorno);
+    background: linear-gradient(var(--ameixa-2), var(--noite-2));
+  }
+  .lateral .marca, .lateral-btn { display: none; }
+  .lateral nav { overflow-x: auto; scrollbar-width: none; }
+  .lateral nav::-webkit-scrollbar { display: none; }
+  .lateral ul { display: flex; gap: .2rem; }
+  .lateral li { flex: 1 0 4.6rem; }
+  .lateral nav a { flex-direction: column; justify-content: center; gap: .15rem; min-height: 60px; padding: .3rem .2rem; font-size: .74rem; border-width: 2px; }
+  .lateral nav img { width: 30px; height: 30px; }
+  .barra-topo { justify-content: flex-start; }
+  .marca-movel { display: block; }
+  .barra-topo .btn { display: inline-flex; margin-left: auto; }
+  .status { font-size: .78rem; }
+}
+@media (max-width: 640px) {
+  .banner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .banner::before { background: rgba(13,13,13,.86); }
+  .banner-logo { width: 8.5rem; }
+  .chips, .banner .acoes { justify-content: center; }
+  .trofeus { grid-template-columns: auto 1fr; width: 100%; }
+  .resumo-guerras { flex-direction: column; text-align: center; }
+  .rodada { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .rodada-num { grid-column: 1 / -1; }
+  .rodada .selo { grid-column: 1 / -1; justify-self: start; }
+  .barra-topo .btn { min-height: 40px; padding: .3rem .7rem; font-size: .9rem; }
+}
+
+/* ---------- Regras de guerra ---------- */
+.regras { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.regras .painel { margin: 0; }
+.aviso-regra { margin-top: 1rem; padding: .8rem 1rem; border-radius: var(--raio); background: #3a1a0c; border: 3px solid var(--ouro); }
+.aviso-regra b { color: var(--ouro-claro); }
