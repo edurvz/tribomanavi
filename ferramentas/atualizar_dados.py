@@ -296,7 +296,7 @@ def main():
     if not clan:
         sys.exit("Clã não encontrado: " + TAG)
     guerra = buscar(f"/clans/{t}/currentwar", token)
-    historico = buscar(f"/clans/{t}/warlog?limit=20", token)
+    historico = buscar(f"/clans/{t}/warlog?limit=50", token)
     liga = buscar(f"/clans/{t}/currentwar/leaguegroup", token)
     guerras_liga = []
     if liga:
