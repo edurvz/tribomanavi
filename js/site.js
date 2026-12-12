@@ -155,30 +155,19 @@
 
     const ul = $("#ultimas"), h = dados.historico || [];
     if (ul) {
-      const dez = h.slice(0, 10), v = dez.filter((x) => x.resultado === "win").length;
+      const v = c.vitorias || 0, total = v + (c.derrotas || 0) + (c.empates || 0);
       const cartao = (x) => `<li class="painel guerra-card ${x.resultado || ""}">
           <p class="nota">${dataCurta(x.fim)} · ${x.tamanho} contra ${x.tamanho}</p>
           <div class="frente">${brasao(c.brasao, c.nome, "mini")}<b class="placar-num">${x.nossasEstrelas}</b><span class="vs">×</span><b class="placar-num">${x.estrelasDeles}</b>${brasao(x.brasao, x.adversario, "mini")}</div>
           <p class="adv">contra <b>${esc(x.adversario)}</b></p>
           <p class="nota">${num(x.nossaDestruicao)}% × ${num(x.destruicaoDeles)}%</p>
           <span class="selo ${x.resultado || ""}">${RESULTADO[x.resultado] || "–"}</span></li>`;
-      ul.innerHTML = dez.length ? `<div class="painel resumo-guerras"><div><p class="resultado">${v} de ${dez.length} vencidas</p><p>nas últimas guerras registradas · sequência atual: ${num(c.sequencia)}</p></div><strong class="placar-num">${Math.round((v / dez.length) * 100)}%</strong></div>
-        <ul class="ultimas">${h.slice(0, 3).map(cartao).join("")}</ul><p class="nota mais"><a href="guerra.html#t-hist">Histórico completo</a></p>`
-        : `<div class="painel"><p>Sem guerras registradas ainda.</p></div>`;
+      const resumo = total ? `<div class="painel resumo-guerras"><div><p class="resultado">${num(v)} vitórias em ${num(total)} guerras</p><p>${num(c.derrotas)} derrotas · ${num(c.empates)} empates · sequência atual: ${num(c.sequencia)}</p></div><strong class="placar-num">${Math.round((v / total) * 100)}%</strong></div>` : "";
+      ul.innerHTML = resumo + (h.length
+        ? `<ul class="ultimas">${h.map(cartao).join("")}</ul>`
+        : `<div class="painel"><p>Sem guerras registradas ainda.</p></div>`);
     }
 
-    const nz = $("#numeros"), m = dados.membros || [];
-    if (nz && m.length) {
-      const cvs = m.map((x) => x.cv || 0), media = cvs.reduce((a, b) => a + b, 0) / cvs.length, max = Math.max(...cvs);
-      const jogos = (c.vitorias || 0) + (c.derrotas || 0) + (c.empates || 0);
-      const tile = (icone, valor, rotulo, nota) => `<li class="painel numero"><img src="${icone}" alt="" width="64" height="64"><div><strong class="placar-num">${valor}</strong><span class="rotulo">${rotulo}</span><span class="nota">${nota}</span></div></li>`;
-      nz.innerHTML = [
-        tile(`${ICONE}membros.png`, num(m.length), "membros", `de 50 vagas`),
-        tile(`${ICONE}cv/${Math.min(18, Math.max(2, Math.round(media)))}.png`, media.toLocaleString("pt-BR", { maximumFractionDigits: 1 }), "CV médio", `${cvs.filter((x) => x === max).length} no CV ${max}`),
-        tile(`${ICONE}taca.png`, jogos ? Math.round(((c.vitorias || 0) / jogos) * 100) + "%" : "–", "de vitórias", `${num(c.vitorias)} V · ${num(c.derrotas)} D · ${num(c.empates)} E`),
-        tile(`${ICONE}batalha.png`, num(m.reduce((a, x) => a + (x.doou || 0), 0)), "tropas doadas", "nesta temporada"),
-      ].join("");
-    }
   }
 
   // ---------- Guerra ao vivo: bases que faltam e quem não atacou ----------
