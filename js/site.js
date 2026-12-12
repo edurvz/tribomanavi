@@ -1,4 +1,4 @@
-// Lê dados.json (gerado pelo GitHub Actions) e preenche a página.
+// Lê os dados do clã (api/dados ao vivo, ou dados.json de reserva) e preenche a página.
 // ?exemplo na URL usa dados falsos de ferramentas/exemplo.json, para testar o visual.
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -338,10 +338,12 @@
     });
   }
 
-  const url = new URLSearchParams(location.search).has("exemplo") ? "ferramentas/exemplo.json" : "dados.json";
-  fetch(url, { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null)
+  // Primeiro os dados ao vivo da função da Vercel; se falhar, o dados.json do repositório.
+  const pegar = (url, opcoes) => fetch(url, opcoes).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const carregar = new URLSearchParams(location.search).has("exemplo")
+    ? pegar("ferramentas/exemplo.json", { cache: "no-store" })
+    : pegar("api/dados").then((d) => (d?.atualizado ? d : pegar("dados.json", { cache: "no-store" })));
+  carregar
     .then((dados) => {
       status(dados);
       if (dados?.atualizado) preencher(dados);
