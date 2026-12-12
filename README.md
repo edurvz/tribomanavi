@@ -1,7 +1,7 @@
 # Tribo Manavi · site do clã
 
 Site estático (HTML/CSS/JS) do clã `#2R2RV022J`. Os dados do jogo vêm ao vivo de uma
-função da Vercel (`api/dados.py`), guardados por no máximo 30 min.
+função da Vercel (`api/dados.py`), guardados por no máximo 5 min.
 
 ## Páginas
 
@@ -19,8 +19,8 @@ função da Vercel (`api/dados.py`), guardados por no máximo 30 min.
 
 1. `js/site.js` pede `api/dados`, uma função Python da Vercel (`api/dados.py`).
 2. A função roda `coletar()` de `ferramentas/atualizar_dados.py`, que busca a API oficial.
-3. A Vercel guarda a resposta por 30 min, então a API do jogo é chamada no máximo
-   uma vez a cada 30 min, não a cada visita. Precisa da variável `COC_TOKEN` no projeto da Vercel.
+3. A Vercel guarda a resposta por 5 min, então a API do jogo é chamada no máximo
+   uma vez a cada 5 min, não a cada visita. Precisa da variável `COC_TOKEN` no projeto da Vercel.
 4. Se a função falhar, o site usa o `dados.json` do repositório, que o
    `.github/workflows/dados.yml` atualiza quando o GitHub roda (o agendamento dele é irregular).
 
