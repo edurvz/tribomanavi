@@ -428,3 +428,27 @@ tr.nos td { background: #3a1a0c; }
 .regras .painel { margin: 0; }
 .aviso-regra { margin-top: 1rem; padding: .8rem 1rem; border-radius: var(--raio); background: #3a1a0c; border: 3px solid var(--ouro); }
 .aviso-regra b { color: var(--ouro-claro); }
+
+/* ---------- Guerras do clã: faixa de resultados + lista compacta ---------- */
+.faixa-guerras { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+.faixa-guerras li { width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 6px; border: 2px solid var(--contorno); font: 900 .8rem/1 var(--corpo); color: #fff; background: var(--ameixa-3); }
+.faixa-guerras .win { background: var(--verde); }
+.faixa-guerras .lose { background: var(--vermelho); }
+.lista-guerras { padding: .4rem 1rem; }
+.lista-guerras ul { list-style: none; margin: 0; padding: 0; }
+.linha-guerra { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) auto 5.6rem; align-items: center; gap: .8rem; padding: .6rem 0; }
+.linha-guerra + .linha-guerra, .lista-guerras details ul .linha-guerra:first-child { border-top: 2px solid var(--ameixa-2); }
+.linha-guerra small { display: block; font: 700 .75rem/1.2 var(--corpo); color: var(--texto-3); }
+.lg-data { font: 800 .85rem/1.2 var(--corpo); }
+.lg-adv { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.lg-adv b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-placar { text-align: right; font: 900 1.05rem/1.1 var(--corpo); }
+.linha-guerra.win .lg-placar b:first-child { color: var(--verde-claro); }
+.linha-guerra.lose .lg-placar b:last-child { color: #ff8f8c; }
+.linha-guerra .selo { justify-self: end; }
+.lista-guerras summary { cursor: pointer; padding: .7rem 0; font-weight: 800; color: var(--ouro-claro); border-top: 2px solid var(--ameixa-2); }
+.lista-guerras details[open] summary { color: var(--texto-2); }
+@media (max-width: 640px) {
+  .linha-guerra { grid-template-columns: 3.6rem minmax(0, 1fr) auto; }
+  .linha-guerra .selo { display: none; }
+}
