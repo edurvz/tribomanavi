@@ -1,8 +1,8 @@
 {
- "atualizado": "2026-12-12T03:35:22Z",
+ "atualizado": "2026-12-12T03:54:32Z",
  "cla": {
   "nome": "Tribo Manavi (exemplo)",
-  "tag": "#22R2RV022J",
+  "tag": "#2R2RV022J",
   "nivel": 15,
   "liga": "Cristal I",
   "descricao": "Descrição de exemplo.",
@@ -124,12 +124,12 @@
   "tipo": "cwl",
   "tamanho": 10,
   "ataquesPorMembro": 2,
-  "preparacao": "2026-12-10T21:47:22Z",
-  "inicio": "2026-12-11T20:47:22Z",
-  "fim": "2026-12-12T20:47:22Z",
+  "preparacao": "2026-12-10T22:06:32Z",
+  "inicio": "2026-12-11T21:06:32Z",
+  "fim": "2026-12-12T21:06:32Z",
   "nos": {
    "nome": "Tribo Manavi",
-   "tag": "#22R2RV022J",
+   "tag": "#2R2RV022J",
    "estrelas": 14,
    "destruicao": 71.2,
    "ataques": 7,
@@ -256,7 +256,7 @@
  "historico": [
   {
    "resultado": "win",
-   "fim": "2026-12-10T03:47:22Z",
+   "fim": "2026-12-10T04:06:32Z",
    "tamanho": 15,
    "adversario": "Outro Clã",
    "nossasEstrelas": 40,
@@ -297,8 +297,8 @@
  },
  "raid": {
   "estado": "ended",
-  "inicio": "2026-12-07T03:47:22Z",
-  "fim": "2026-12-10T03:47:22Z",
+  "inicio": "2026-12-07T04:06:32Z",
+  "fim": "2026-12-10T04:06:32Z",
   "ouro": 250000,
   "raids": 4,
   "ataques": 30,

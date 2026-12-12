@@ -14,7 +14,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-TAG = "#22R2RV022J"
+TAG = "#2R2RV022J"
 BASE = os.environ.get("COC_API_BASE", "https://cocproxy.royaleapi.dev/v1")
 SAIDA = Path(__file__).resolve().parent.parent / "dados.json"
 
