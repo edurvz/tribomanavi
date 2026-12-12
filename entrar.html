@@ -5,64 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entrar no clã · Tribo Manavi</title>
   <meta name="description" content="Como entrar na Tribo Manavi: requisitos, tag do clã e contato com a liderança.">
-  <link rel="stylesheet" href="css/site.css">
-  <script src="js/site.js" defer></script>
+  <meta name="theme-color" content="#0d0d0d">
+  <meta property="og:title" content="Entrar no clã · Tribo Manavi">
+  <meta property="og:description" content="Como entrar na Tribo Manavi: requisitos, tag do clã e contato com a liderança.">
+  <meta property="og:image" content="https://tribomanavi.vercel.app/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
+  <link rel="stylesheet" href="css/site.css?v=10">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/site.js?v=10" defer></script>
 </head>
 <body data-pagina="entrar">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <header class="topo">
-    <a class="marca" href="index.html">Tribo Manavi</a>
+<div class="app">
+  <aside class="lateral">
+    <a class="marca" href="index.html"><img src="assets/mascara-512.webp" alt="" width="48" height="64"><span><b class="jogo">Tribo Manavi</b><small>#2R2RV022J</small></span></a>
     <nav aria-label="Principal"><ul>
-      <li><a href="index.html">Início</a></li>
-      <li><a href="entrar.html">Entrar</a></li>
-      <li><a href="guerra.html">Guerra</a></li>
-      <li><a href="eventos.html">Eventos</a></li>
-      <li><a href="membros.html">Membros</a></li>
-      <li><a href="guias.html">Guias</a></li>
-      <li><a href="sobre.html">Sobre</a></li>
+      <li><a href="index.html"><img src="assets/mascara-512.webp" alt="" width="40" height="40"><span>Início</span></a></li>
+      <li><a href="guerra.html"><img src="assets/jogo/guerra.png" alt="" width="40" height="40"><span>Guerra</span></a></li>
+      <li><a href="liga.html"><img class="icone-liga" src="assets/jogo/cwl/cristal-3.png" alt="" width="40" height="40"><span>Liga</span></a></li>
+      <li><a href="eventos.html"><img src="assets/jogo/eventos.png" alt="" width="40" height="40"><span>Eventos</span></a></li>
+      <li><a href="membros.html"><img src="assets/jogo/membros.png" alt="" width="40" height="40"><span>Membros</span></a></li>
+      <li><a href="guias.html"><img src="assets/jogo/estrela.png" alt="" width="40" height="40"><span>Guias</span></a></li>
+      <li><a href="sobre.html"><img src="assets/jogo/batalha.png" alt="" width="40" height="40"><span>Sobre</span></a></li>
     </ul></nav>
-  </header>
-  <p class="status" id="status" role="status">Carregando dados do clã…</p>
+    <a class="btn lateral-btn" href="entrar.html">Quero entrar</a>
+  </aside>
+  <div class="area">
+  <div class="barra-topo">
+    <a class="marca-movel" href="index.html"><img src="assets/mascara-512.webp" alt="Tribo Manavi, início" width="30" height="40"></a>
+    <p class="status" id="status" role="status">Carregando dados do clã…</p>
+    <a class="btn btn-pequeno" href="entrar.html">Quero entrar</a>
+  </div>
   <main id="conteudo">
 
     <h1>Entrar no clã</h1>
+    <p class="sub">Três passos: ache o clã no jogo, fale com a liderança, espere a aprovação.</p>
 
-    <section aria-labelledby="t-tag">
-      <h2 id="t-tag">Tag do clã</h2>
-      <p class="tag-grande"><code id="tag">#2R2RV022J</code>
-        <button type="button" class="btn" id="copiar-tag">Copiar tag</button></p>
-      <p><a class="btn" href="https://link.clashofclans.com/pt?action=OpenClanProfile&amp;tag=%232R2RV022J">Abrir o clã no jogo</a></p>
+    <div class="duas">
+      <section class="painel" aria-labelledby="t-tag">
+        <h2 id="t-tag">Tag do clã</h2>
+        <div class="tag-grande"><code id="tag">#2R2RV022J</code>
+          <button type="button" class="btn btn-ouro btn-pequeno" id="copiar-tag">Copiar tag</button></div>
+        <a class="btn" href="https://link.clashofclans.com/pt?action=OpenClanProfile&amp;tag=%232R2RV022J">Abrir o clã no jogo</a>
+      </section>
+
+      <section class="painel" aria-labelledby="t-req">
+        <h2 id="t-req">Requisitos</h2>
+        <ul class="lista-req">
+          <li>Centro de Vila mínimo: <strong data-campo="cla.cvMinimo">–</strong></li>
+          <li>Troféus mínimos: <strong data-campo="cla.trofeusMinimos">–</strong></li>
+          <li class="preencher">[PREENCHER: outros requisitos, por exemplo atacar nas guerras e doar tropas]</li>
+        </ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="t-porque" class="depois-duas">
+      <h2 id="t-porque"><img src="assets/jogo/guerra.png" alt="" width="42" height="42">Por que entrar</h2>
+      <div class="painel"><p class="preencher">[PREENCHER: o que o clã oferece: foco em guerra e eventos, horários, clima do grupo]</p></div>
     </section>
 
-    <section aria-labelledby="t-req">
-      <h2 id="t-req">Requisitos</h2>
-      <ul>
-        <li>Centro de Vila mínimo: <strong data-campo="cla.cvMinimo">–</strong></li>
-        <li>Troféus mínimos: <strong data-campo="cla.trofeusMinimos">–</strong></li>
-        <li>[PREENCHER: outros requisitos — ex.: atacar nas guerras, doar tropas]</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="t-porque">
-      <h2 id="t-porque">Por que entrar</h2>
-      <p>[PREENCHER: o que o clã oferece — foco em guerra e eventos, horários, clima]</p>
-    </section>
-
-    <section aria-labelledby="t-como">
+    <section class="painel" aria-labelledby="t-como">
       <h2 id="t-como">Como funciona</h2>
-      <ol>
-        <li>Abra o clã no jogo pelo botão acima, ou busque pela tag.</li>
-        <li>Mande uma mensagem para a liderança pelo WhatsApp, com seu nome no jogo e seu CV.</li>
-        <li>A liderança aprova a entrada no clã e no grupo de WhatsApp.</li>
+      <ol class="passos">
+        <li>Abra o clã no jogo pelo botão acima ou busque pela tag.</li>
+        <li>Mande uma mensagem para a liderança pelo WhatsApp com seu nome no jogo e seu CV.</li>
+        <li>A liderança aprova sua entrada no clã e no grupo do WhatsApp.</li>
       </ol>
-      <p><a class="btn" id="btn-whats" href="https://wa.me/NUMERO_DO_LIDER?text=Ol%C3%A1!%20Quero%20entrar%20na%20Tribo%20Manavi.%20Meu%20nome%20no%20jogo%3A%20%20%7C%20CV%3A%20">Falar com a liderança no WhatsApp</a>
-        <span id="whats-aviso" class="nota" hidden>(número em breve)</span></p>
+      <a class="btn" id="btn-whats" href="https://wa.me/5514997158695?text=Ol%C3%A1!%20Quero%20entrar%20na%20Tribo%20Manavi.%20Meu%20nome%20no%20jogo%3A%20%20%7C%20CV%3A%20">Falar com a liderança no WhatsApp</a>
     </section>
   </main>
   <footer class="rodape">
-    <p>Tribo Manavi · tag <code>#2R2RV022J</code> · dados atualizados automaticamente a cada 30 min.</p>
+    <img src="assets/mascara-512.webp" alt="" width="54" height="72">
+    <p>Tribo Manavi · tag #2R2RV022J · dados do jogo atualizados automaticamente a cada 30 min.</p>
     <p>Este material não é oficial e não é endossado pela Supercell. Para mais informações, consulte a
       <a href="https://www.supercell.com/fan-content-policy">Política de Conteúdo dos Fãs da Supercell</a>.</p>
   </footer>
+  </div>
+</div>
 </body>
 </html>

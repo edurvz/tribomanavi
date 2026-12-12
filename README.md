@@ -9,11 +9,12 @@ Versão **crua**: o visual final entra quando o design chegar.
 
 | Arquivo | O que tem |
 |---|---|
-| `index.html` | clã, guerra ao vivo, próximos eventos, destaques, avisos |
+| `index.html` | banner do clã, guerra agora, últimas guerras, números, próximos eventos, destaques, avisos |
 | `entrar.html` | tag (copiar), abrir no jogo, requisitos, botão WhatsApp do líder |
-| `guerra.html` | guerra atual, quem falta atacar, CWL, histórico, regras |
+| `guerra.html` | placar, bases inimigas que faltam 3★, quem não atacou, escalação, histórico, regras |
+| `liga.html` | CWL: tabela do grupo, nossas rodadas, regras de escalação e bônus |
 | `eventos.html` | Raid, CWL, Jogos do Clã, fim da temporada (contagem regressiva), último Raid |
-| `membros.html` | tabela ordenável + destaques |
+| `membros.html` | tabela ordenável com ícone do CV, liga e doações + destaques |
 | `guias.html` | guias CV12 a CV19 (texto seu) |
 | `sobre.html` | regras, liderança (automática), FAQ, glossário |
 
@@ -40,9 +41,8 @@ Nada precisa estar instalado no seu PC.
 Procure por `[PREENCHER` nos arquivos:
 
 - `index.html`: avisos da liderança
-- `entrar.html`: outros requisitos, "por que entrar", **número do líder** no botão
-  (troque `NUMERO_DO_LIDER` por `55DDDNUMERO`, ex.: `5514999999999`)
-- `guerra.html`: regras de guerra
+- `entrar.html`: outros requisitos, "por que entrar"; botão WhatsApp já aponta para o líder (14) 99715-8695
+- `liga.html`: quem joga a CWL e regra das medalhas bônus
 - `guias.html`: ataques, ordem de upgrade e layouts de cada CV
 - `sobre.html`: regras da casa e respostas do FAQ
 
