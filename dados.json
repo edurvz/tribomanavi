@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-16T17:13:38Z",
+ "atualizado": "2026-12-16T23:33:28Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -24,7 +24,7 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 407,
-   "doou": 296,
+   "doou": 349,
    "recebeu": 1328,
    "xp": 148,
    "liga": {
@@ -61,6 +61,34 @@
    }
   },
   {
+   "nome": "patrik",
+   "tag": "#P89LC2GRV",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 310,
+   "doou": 83,
+   "recebeu": 299,
+   "xp": 184,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+   }
+  },
+  {
+   "nome": "Luís Novack",
+   "tag": "#20R88V82G",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 271,
+   "doou": 0,
+   "recebeu": 0,
+   "xp": 156,
+   "liga": {
+    "nome": "P.E.K.K.A League 22",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+   }
+  },
+  {
    "nome": "alanzinho",
    "tag": "#9QLPLGPCP",
    "cv": 15,
@@ -75,17 +103,31 @@
    }
   },
   {
-   "nome": "Luís Novack",
-   "tag": "#20R88V82G",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 251,
-   "doou": 0,
-   "recebeu": 0,
-   "xp": 156,
+   "nome": "shanks",
+   "tag": "#GQRGV8V22",
+   "cv": 13,
+   "funcao": "Membro",
+   "trofeus": 259,
+   "doou": 552,
+   "recebeu": 419,
+   "xp": 135,
    "liga": {
-    "nome": "P.E.K.K.A League 22",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+    "nome": "Witch League 18",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
+   }
+  },
+  {
+   "nome": "wederson",
+   "tag": "#2JV0UC2JP",
+   "cv": 18,
+   "funcao": "Ancião",
+   "trofeus": 212,
+   "doou": 1358,
+   "recebeu": 911,
+   "xp": 239,
+   "liga": {
+    "nome": "Electro League 32",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iX8uNhG6jBcQATWFS8a0gtidGy9O1PRYtXZZMTtUK3U.png"
    }
   },
   {
@@ -93,7 +135,7 @@
    "tag": "#GUCJRRRU9",
    "cv": 14,
    "funcao": "Ancião",
-   "trofeus": 181,
+   "trofeus": 198,
    "doou": 134,
    "recebeu": 650,
    "xp": 135,
@@ -114,20 +156,6 @@
    "liga": {
     "nome": "Golem League 19",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yS8XBv_a_SNtCpcofsWMFaojRNwO504Py7HyDCBCjYU.png"
-   }
-  },
-  {
-   "nome": "shanks",
-   "tag": "#GQRGV8V22",
-   "cv": 13,
-   "funcao": "Membro",
-   "trofeus": 142,
-   "doou": 522,
-   "recebeu": 419,
-   "xp": 135,
-   "liga": {
-    "nome": "Witch League 18",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
    }
   },
   {
@@ -173,17 +201,17 @@
    }
   },
   {
-   "nome": "wederson",
-   "tag": "#2JV0UC2JP",
-   "cv": 18,
-   "funcao": "Ancião",
-   "trofeus": 132,
-   "doou": 1340,
-   "recebeu": 856,
-   "xp": 239,
+   "nome": "Natsu",
+   "tag": "#GU0VC8PRU",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 104,
+   "doou": 154,
+   "recebeu": 50,
+   "xp": 133,
    "liga": {
-    "nome": "Electro League 32",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iX8uNhG6jBcQATWFS8a0gtidGy9O1PRYtXZZMTtUK3U.png"
+    "nome": "Witch League 18",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
    }
   },
   {
@@ -191,7 +219,7 @@
    "tag": "#LL8JGCRVC",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 80,
+   "trofeus": 96,
    "doou": 899,
    "recebeu": 791,
    "xp": 132,
@@ -215,17 +243,17 @@
    }
   },
   {
-   "nome": "Natsu",
-   "tag": "#GU0VC8PRU",
+   "nome": "rafa kk1809",
+   "tag": "#R8QJPY28U",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 72,
-   "doou": 154,
-   "recebeu": 50,
-   "xp": 133,
+   "trofeus": 67,
+   "doou": 498,
+   "recebeu": 838,
+   "xp": 127,
    "liga": {
-    "nome": "Witch League 18",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
+    "nome": "P.E.K.K.A League 22",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
    }
   },
   {
@@ -234,8 +262,8 @@
    "cv": 16,
    "funcao": "Ancião",
    "trofeus": 51,
-   "doou": 665,
-   "recebeu": 551,
+   "doou": 681,
+   "recebeu": 604,
    "xp": 152,
    "liga": {
     "nome": "Dragon League 29",
@@ -251,20 +279,6 @@
    "doou": 107,
    "recebeu": 504,
    "xp": 141,
-   "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
-   }
-  },
-  {
-   "nome": "patrik",
-   "tag": "#P89LC2GRV",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 43,
-   "doou": 83,
-   "recebeu": 216,
-   "xp": 183,
    "liga": {
     "nome": "Golem League 21",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
@@ -299,14 +313,14 @@
    }
   },
   {
-   "nome": "rafa kk1809",
-   "tag": "#R8QJPY28U",
+   "nome": "STF.TDJ edu",
+   "tag": "#20UVCP8UY",
    "cv": 15,
-   "funcao": "Membro",
-   "trofeus": 27,
-   "doou": 498,
-   "recebeu": 785,
-   "xp": 127,
+   "funcao": "Colíder",
+   "trofeus": 25,
+   "doou": 491,
+   "recebeu": 254,
+   "xp": 160,
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
@@ -317,7 +331,7 @@
    "tag": "#GL2JPVRRC",
    "cv": 14,
    "funcao": "Membro",
-   "trofeus": 9,
+   "trofeus": 22,
    "doou": 193,
    "recebeu": 0,
    "xp": 126,
@@ -360,23 +374,9 @@
    "cv": 14,
    "funcao": "Membro",
    "trofeus": 0,
-   "doou": 255,
-   "recebeu": 309,
+   "doou": 412,
+   "recebeu": 339,
    "xp": 130,
-   "liga": {
-    "nome": "P.E.K.K.A League 22",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
-   }
-  },
-  {
-   "nome": "STF.TDJ edu",
-   "tag": "#20UVCP8UY",
-   "cv": 15,
-   "funcao": "Colíder",
-   "trofeus": 0,
-   "doou": 491,
-   "recebeu": 254,
-   "xp": 160,
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
@@ -618,17 +618,17 @@
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
-   "estrelas": 27,
-   "destruicao": 60.0,
-   "ataques": 9,
+   "estrelas": 45,
+   "destruicao": 100.0,
+   "ataques": 15,
    "brasao": "https://api-assets.clashofclans.com/badges/200/BrvUcvNCRsdIA8dvzE5BiV7C8Axe10UhZpMPCh2nIyk.png"
   },
   "eles": {
    "nome": "KURTLAR VADİSİ",
    "tag": "#2C920RGLQ",
-   "estrelas": 7,
-   "destruicao": 16.3,
-   "ataques": 3,
+   "estrelas": 34,
+   "destruicao": 88.8,
+   "ataques": 18,
    "brasao": "https://api-assets.clashofclans.com/badges/200/pqJHIvQaiwCrYr6XnWpT6zYVi3vMsYf6UC2W7W9w4OE.png"
   },
   "faltam": [
@@ -638,13 +638,10 @@
    "H1R05H1",
    "alanzinho",
    "Blaackeey",
-   "NAN UCHIHA",
    "speed palm",
-   "Jericó",
    "rafa kk1809",
    "ya",
-   "isaac uchiha",
-   "Lone Wolf"
+   "isaac uchiha"
   ],
   "jogadores": [
    {
@@ -688,7 +685,12 @@
     "nome": "patrik",
     "cv": 15,
     "posicao": 4,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
    },
    {
     "nome": "H1R05H1",
@@ -732,7 +734,16 @@
     "nome": "NAN UCHIHA",
     "cv": 15,
     "posicao": 9,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
    },
    {
     "nome": "speed palm",
@@ -744,7 +755,16 @@
     "nome": "Jericó",
     "cv": 15,
     "posicao": 11,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
    },
    {
     "nome": "rafa kk1809",
@@ -774,6 +794,10 @@
     "cv": 14,
     "posicao": 15,
     "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
      {
       "estrelas": 3,
       "destruicao": 100
@@ -821,8 +845,8 @@
     "nome": "kadirhan",
     "cv": 15,
     "posicao": 6,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "BEŞİKTAŞ JK",
@@ -842,22 +866,22 @@
     "nome": "Serhan",
     "cv": 15,
     "posicao": 9,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Farabi",
     "cv": 15,
     "posicao": 10,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "AGA",
     "cv": 15,
     "posicao": 11,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "#<fatihyige>#",
@@ -870,15 +894,15 @@
     "nome": "AYHAN (DAYIIII)",
     "cv": 15,
     "posicao": 13,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "meram42",
     "cv": 16,
     "posicao": 14,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Claos",
@@ -1535,7 +1559,7 @@
    "doou": 3099
   },
   "mvp": {
-   "nome": "Hashirama",
+   "nome": "NAN UCHIHA",
    "estrelas": 6,
    "destruicao": 200
   }
