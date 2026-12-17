@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T03:31:43Z",
+ "atualizado": "2026-12-17T10:30:11Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -23,7 +23,7 @@
    "tag": "#LYY2PYL0C",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 411,
+   "trofeus": 451,
    "doou": 433,
    "recebeu": 482,
    "xp": 161,
@@ -47,6 +47,20 @@
    }
   },
   {
+   "nome": "isaac uchiha",
+   "tag": "#V888QU8U",
+   "cv": 14,
+   "funcao": "Ancião",
+   "trofeus": 344,
+   "doou": 107,
+   "recebeu": 77,
+   "xp": 182,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+   }
+  },
+  {
    "nome": "Hashirama",
    "tag": "#R02VULYCR",
    "cv": 16,
@@ -58,20 +72,6 @@
    "liga": {
     "nome": "Titan League 26",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yIfqSgrhiYRcuMbAPCoeCj1FTmfylCLxnrAljEZc8K0.png"
-   }
-  },
-  {
-   "nome": "isaac uchiha",
-   "tag": "#V888QU8U",
-   "cv": 14,
-   "funcao": "Ancião",
-   "trofeus": 318,
-   "doou": 107,
-   "recebeu": 77,
-   "xp": 182,
-   "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
    }
   },
   {
@@ -138,7 +138,7 @@
    "trofeus": 271,
    "doou": 0,
    "recebeu": 0,
-   "xp": 156,
+   "xp": 157,
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
@@ -191,7 +191,7 @@
    "tag": "#G90JQJ2JL",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 134,
+   "trofeus": 143,
    "doou": 83,
    "recebeu": 136,
    "xp": 138,
@@ -243,6 +243,20 @@
    }
   },
   {
+   "nome": "rafa kk1809",
+   "tag": "#R8QJPY28U",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 77,
+   "doou": 504,
+   "recebeu": 891,
+   "xp": 128,
+   "liga": {
+    "nome": "P.E.K.K.A League 22",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+   }
+  },
+  {
    "nome": "tiquin",
    "tag": "#QVYUJ8J2G",
    "cv": 16,
@@ -257,26 +271,12 @@
    }
   },
   {
-   "nome": "rafa kk1809",
-   "tag": "#R8QJPY28U",
-   "cv": 15,
-   "funcao": "Membro",
-   "trofeus": 67,
-   "doou": 498,
-   "recebeu": 838,
-   "xp": 127,
-   "liga": {
-    "nome": "P.E.K.K.A League 22",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
-   }
-  },
-  {
    "nome": "NAN UCHIHA",
    "tag": "#9RRVJRY0R",
    "cv": 15,
    "funcao": "Ancião",
    "trofeus": 61,
-   "doou": 441,
+   "doou": 502,
    "recebeu": 219,
    "xp": 166,
    "liga": {
@@ -319,7 +319,7 @@
    "funcao": "Colíder",
    "trofeus": 25,
    "doou": 491,
-   "recebeu": 254,
+   "recebeu": 268,
    "xp": 160,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -620,22 +620,20 @@
    "tag": "#2R2RV022J",
    "estrelas": 45,
    "destruicao": 100.0,
-   "ataques": 25,
+   "ataques": 27,
    "brasao": "https://api-assets.clashofclans.com/badges/200/BrvUcvNCRsdIA8dvzE5BiV7C8Axe10UhZpMPCh2nIyk.png"
   },
   "eles": {
    "nome": "KURTLAR VADİSİ",
    "tag": "#2C920RGLQ",
-   "estrelas": 34,
-   "destruicao": 88.8,
-   "ataques": 20,
+   "estrelas": 36,
+   "destruicao": 89.5,
+   "ataques": 21,
    "brasao": "https://api-assets.clashofclans.com/badges/200/pqJHIvQaiwCrYr6XnWpT6zYVi3vMsYf6UC2W7W9w4OE.png"
   },
   "faltam": [
-   "patrik",
    "H1R05H1",
-   "Blaackeey",
-   "rafa kk1809"
+   "Blaackeey"
   ],
   "jogadores": [
    {
@@ -688,6 +686,10 @@
     "cv": 15,
     "posicao": 4,
     "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
      {
       "estrelas": 3,
       "destruicao": 100
@@ -794,6 +796,10 @@
      {
       "estrelas": 3,
       "destruicao": 100
+     },
+     {
+      "estrelas": 2,
+      "destruicao": 73
      }
     ]
    },
