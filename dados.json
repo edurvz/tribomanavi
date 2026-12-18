@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18T06:30:36Z",
+ "atualizado": "2026-12-18T13:20:34Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -23,7 +23,7 @@
    "tag": "#2JV0UC2JP",
    "cv": 18,
    "funcao": "Ancião",
-   "trofeus": 458,
+   "trofeus": 475,
    "doou": 1423,
    "recebeu": 911,
    "xp": 239,
@@ -37,7 +37,7 @@
    "tag": "#LYY2PYL0C",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 451,
+   "trofeus": 463,
    "doou": 436,
    "recebeu": 565,
    "xp": 161,
@@ -82,7 +82,7 @@
    "trofeus": 342,
    "doou": 3186,
    "recebeu": 8062,
-   "xp": 160,
+   "xp": 161,
    "liga": {
     "nome": "Titan League 26",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yIfqSgrhiYRcuMbAPCoeCj1FTmfylCLxnrAljEZc8K0.png"
@@ -94,8 +94,8 @@
    "cv": 14,
    "funcao": "Membro",
    "trofeus": 342,
-   "doou": 462,
-   "recebeu": 1323,
+   "doou": 0,
+   "recebeu": 0,
    "xp": 130,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -205,13 +205,27 @@
    "tag": "#GUCJRRRU9",
    "cv": 14,
    "funcao": "Ancião",
-   "trofeus": 226,
+   "trofeus": 252,
    "doou": 134,
    "recebeu": 650,
    "xp": 136,
    "liga": {
     "nome": "Golem League 20",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
+   }
+  },
+  {
+   "nome": "NIX9",
+   "tag": "#QLVLULUYY",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 205,
+   "doou": 107,
+   "recebeu": 504,
+   "xp": 141,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
    }
   },
   {
@@ -257,6 +271,20 @@
    }
   },
   {
+   "nome": "tiquin",
+   "tag": "#QVYUJ8J2G",
+   "cv": 16,
+   "funcao": "Ancião",
+   "trofeus": 133,
+   "doou": 218,
+   "recebeu": 1047,
+   "xp": 136,
+   "liga": {
+    "nome": "P.E.K.K.A League 24",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
+   }
+  },
+  {
    "nome": "Natsu",
    "tag": "#GU0VC8PRU",
    "cv": 15,
@@ -268,20 +296,6 @@
    "liga": {
     "nome": "Witch League 18",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
-   }
-  },
-  {
-   "nome": "tiquin",
-   "tag": "#QVYUJ8J2G",
-   "cv": 16,
-   "funcao": "Ancião",
-   "trofeus": 123,
-   "doou": 218,
-   "recebeu": 1047,
-   "xp": 136,
-   "liga": {
-    "nome": "P.E.K.K.A League 24",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
    }
   },
   {
@@ -313,17 +327,17 @@
    }
   },
   {
-   "nome": "NIX9",
-   "tag": "#QLVLULUYY",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 67,
-   "doou": 107,
-   "recebeu": 504,
-   "xp": 141,
+   "nome": "Atreus",
+   "tag": "#QUGRQCQCP",
+   "cv": 18,
+   "funcao": "Membro",
+   "trofeus": 65,
+   "doou": 78,
+   "recebeu": 0,
+   "xp": 228,
    "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+    "nome": "Legend League III",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/BvEu_UE53UzADvTRiU9AdyOrlvb1RqvBmMau_uX6xm0.png"
    }
   },
   {
@@ -338,20 +352,6 @@
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
-   }
-  },
-  {
-   "nome": "Atreus",
-   "tag": "#QUGRQCQCP",
-   "cv": 18,
-   "funcao": "Membro",
-   "trofeus": 54,
-   "doou": 78,
-   "recebeu": 0,
-   "xp": 228,
-   "liga": {
-    "nome": "Legend League III",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/BvEu_UE53UzADvTRiU9AdyOrlvb1RqvBmMau_uX6xm0.png"
    }
   },
   {
@@ -594,7 +594,7 @@
   }
  ],
  "guerra": {
-  "estado": "preparation",
+  "estado": "inWar",
   "tipo": "normal",
   "tamanho": 20,
   "ataquesPorMembro": 2,
@@ -617,7 +617,28 @@
    "ataques": 0,
    "brasao": "https://api-assets.clashofclans.com/badges/200/x8-sjclGPxAyqQPqog1JeCRnZZ1kK403jXgfCyWkvfw.png"
   },
-  "faltam": [],
+  "faltam": [
+   "wederson",
+   "Ainz Ooal Gown",
+   "Lous",
+   "Hashirama",
+   "João pedro",
+   "H1R05H1",
+   "tiquin",
+   "alanzinho",
+   "Alienware",
+   "Blaackeey",
+   "Jericó",
+   "Luís Novack",
+   "wederson 4",
+   "rafa kk1809",
+   "LUAN",
+   "isaac uchiha",
+   "Lone Wolf",
+   "philip.wak",
+   "Govas",
+   "Velhiinho"
+  ],
   "jogadores": [
    {
     "nome": "wederson",
@@ -1382,144 +1403,30 @@
  ],
  "liga": null,
  "raid": {
-  "estado": "ended",
-  "inicio": "2026-12-11T07:00:00Z",
-  "fim": "2026-12-14T07:00:00Z",
-  "ouro": 400824,
-  "raids": 5,
-  "ataques": 129,
+  "estado": "ongoing",
+  "inicio": "2026-12-18T07:00:00Z",
+  "fim": "2026-12-21T07:00:00Z",
+  "ouro": 47000,
+  "raids": 0,
+  "ataques": 13,
   "participantes": [
-   {
-    "nome": "LUAN",
-    "ataques": 5,
-    "limite": 5,
-    "ouro": 25460
-   },
-   {
-    "nome": "isaac uchiha",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 24163
-   },
-   {
-    "nome": "STF.TDJ edu",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 23610
-   },
-   {
-    "nome": "MarcosGabrielP",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 21377
-   },
-   {
-    "nome": "Lous",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 20414
-   },
-   {
-    "nome": "Luís Novack",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 20045
-   },
    {
     "nome": "Hashirama",
     "ataques": 6,
     "limite": 6,
-    "ouro": 19468
-   },
-   {
-    "nome": "H1R05H1",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 19238
-   },
-   {
-    "nome": "Natsu",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 19131
-   },
-   {
-    "nome": "mano da zuera",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18947
-   },
-   {
-    "nome": "wederson",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18485
-   },
-   {
-    "nome": "speed palm",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18404
-   },
-   {
-    "nome": "alanzinho",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 17636
-   },
-   {
-    "nome": "shanks",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 17286
-   },
-   {
-    "nome": "Govas",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 16323
-   },
-   {
-    "nome": "rafa kk1809",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 15790
-   },
-   {
-    "nome": "Skyrim",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 15414
-   },
-   {
-    "nome": "NAN UCHIHA",
-    "ataques": 5,
-    "limite": 5,
-    "ouro": 14755
-   },
-   {
-    "nome": "ya",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 14740
+    "ouro": 21699
    },
    {
     "nome": "philip.wak",
     "ataques": 6,
     "limite": 6,
-    "ouro": 14575
+    "ouro": 20878
    },
    {
-    "nome": "tiquin",
-    "ataques": 5,
-    "limite": 5,
-    "ouro": 12795
-   },
-   {
-    "nome": "Blaackeey",
-    "ataques": 6,
+    "nome": "Luís Novack",
+    "ataques": 1,
     "limite": 6,
-    "ouro": 12768
+    "ouro": 4423
    }
   ]
  },
