@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-18T00:59:09Z",
+ "atualizado": "2026-12-18T06:30:36Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
   "nivel": 13,
   "liga": "Crystal League III",
   "descricao": "fundado 13/01/2026 -",
-  "membros": 43,
+  "membros": 41,
   "vitorias": 69,
   "derrotas": 27,
   "empates": 5,
@@ -89,6 +89,20 @@
    }
   },
   {
+   "nome": "Lone Wolf",
+   "tag": "#GCGJV8YVR",
+   "cv": 14,
+   "funcao": "Membro",
+   "trofeus": 342,
+   "doou": 462,
+   "recebeu": 1323,
+   "xp": 130,
+   "liga": {
+    "nome": "P.E.K.K.A League 22",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+   }
+  },
+  {
    "nome": "patrik",
    "tag": "#P89LC2GRV",
    "cv": 15,
@@ -103,14 +117,28 @@
    }
   },
   {
-   "nome": "Lone Wolf",
-   "tag": "#GCGJV8YVR",
-   "cv": 14,
+   "nome": "shanks",
+   "tag": "#GQRGV8V22",
+   "cv": 13,
    "funcao": "Membro",
-   "trofeus": 318,
-   "doou": 412,
-   "recebeu": 1245,
-   "xp": 130,
+   "trofeus": 317,
+   "doou": 552,
+   "recebeu": 419,
+   "xp": 135,
+   "liga": {
+    "nome": "Witch League 18",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
+   }
+  },
+  {
+   "nome": "Jericó",
+   "tag": "#QR8U2U2QL",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 311,
+   "doou": 265,
+   "recebeu": 136,
+   "xp": 161,
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
@@ -131,14 +159,14 @@
    }
   },
   {
-   "nome": "Jericó",
-   "tag": "#QR8U2U2QL",
+   "nome": "alanzinho",
+   "tag": "#9QLPLGPCP",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 293,
-   "doou": 265,
-   "recebeu": 136,
-   "xp": 161,
+   "trofeus": 299,
+   "doou": 749,
+   "recebeu": 48,
+   "xp": 186,
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
@@ -156,34 +184,6 @@
    "liga": {
     "nome": "Dragon League 29",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/DIMeRH3N4lrNObA3zAmk_eUin8nvNeLR89qYznnA--s.png"
-   }
-  },
-  {
-   "nome": "alanzinho",
-   "tag": "#9QLPLGPCP",
-   "cv": 15,
-   "funcao": "Membro",
-   "trofeus": 277,
-   "doou": 749,
-   "recebeu": 48,
-   "xp": 186,
-   "liga": {
-    "nome": "P.E.K.K.A League 22",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
-   }
-  },
-  {
-   "nome": "shanks",
-   "tag": "#GQRGV8V22",
-   "cv": 13,
-   "funcao": "Membro",
-   "trofeus": 277,
-   "doou": 552,
-   "recebeu": 419,
-   "xp": 135,
-   "liga": {
-    "nome": "Witch League 18",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
    }
   },
   {
@@ -249,7 +249,7 @@
    "funcao": "Membro",
    "trofeus": 146,
    "doou": 504,
-   "recebeu": 997,
+   "recebeu": 1047,
    "xp": 128,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -313,6 +313,20 @@
    }
   },
   {
+   "nome": "NIX9",
+   "tag": "#QLVLULUYY",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 67,
+   "doou": 107,
+   "recebeu": 504,
+   "xp": 141,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+   }
+  },
+  {
    "nome": "STF.TDJ edu",
    "tag": "#20UVCP8UY",
    "cv": 15,
@@ -332,7 +346,7 @@
    "cv": 18,
    "funcao": "Membro",
    "trofeus": 54,
-   "doou": 866,
+   "doou": 78,
    "recebeu": 0,
    "xp": 228,
    "liga": {
@@ -341,17 +355,17 @@
    }
   },
   {
-   "nome": "NIX9",
-   "tag": "#QLVLULUYY",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 51,
-   "doou": 107,
-   "recebeu": 504,
-   "xp": 141,
+   "nome": "zzzzzzz",
+   "tag": "#GL2JPVRRC",
+   "cv": 14,
+   "funcao": "Membro",
+   "trofeus": 35,
+   "doou": 246,
+   "recebeu": 0,
+   "xp": 127,
    "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+    "nome": "Witch League 18",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
    }
   },
   {
@@ -366,20 +380,6 @@
    "liga": {
     "nome": "Dragon League 30",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/g7m9aF8YoYj9b0olPsyT4eUIxyYEmkqr53wYxWmzpE4.png"
-   }
-  },
-  {
-   "nome": "zzzzzzz",
-   "tag": "#GL2JPVRRC",
-   "cv": 14,
-   "funcao": "Membro",
-   "trofeus": 22,
-   "doou": 246,
-   "recebeu": 0,
-   "xp": 127,
-   "liga": {
-    "nome": "Witch League 18",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
    }
   },
   {
@@ -467,20 +467,6 @@
    }
   },
   {
-   "nome": "KING_BLACK$$",
-   "tag": "#YRL99V02",
-   "cv": 14,
-   "funcao": "Ancião",
-   "trofeus": 0,
-   "doou": 0,
-   "recebeu": 0,
-   "xp": 164,
-   "liga": {
-    "nome": "Witch League 18",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
-   }
-  },
-  {
    "nome": "João pedro",
    "tag": "#2LCV2Q2LR",
    "cv": 15,
@@ -548,20 +534,6 @@
    "liga": {
     "nome": "Wizard League 11",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/XazuJHG2wjBq39KEA4g4hh1nKJQwVO0fRoVDPHvWwAY.png"
-   }
-  },
-  {
-   "nome": "kim",
-   "tag": "#R208RLP2P",
-   "cv": 8,
-   "funcao": "Ancião",
-   "trofeus": 0,
-   "doou": 0,
-   "recebeu": 0,
-   "xp": 21,
-   "liga": {
-    "nome": "Skeleton League 2",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/CmM-Tihn6ojPGJstmTK_HC-QairrpYLyRhdKhQjkacQ.png"
    }
   },
   {
