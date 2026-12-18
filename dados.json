@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-17T21:10:28Z",
+ "atualizado": "2026-12-18T00:59:09Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -18,6 +18,20 @@
   "capital": 9
  },
  "membros": [
+  {
+   "nome": "wederson",
+   "tag": "#2JV0UC2JP",
+   "cv": 18,
+   "funcao": "Ancião",
+   "trofeus": 458,
+   "doou": 1423,
+   "recebeu": 911,
+   "xp": 239,
+   "liga": {
+    "nome": "Electro League 32",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iX8uNhG6jBcQATWFS8a0gtidGy9O1PRYtXZZMTtUK3U.png"
+   }
+  },
   {
    "nome": "Blaackeey",
    "tag": "#LYY2PYL0C",
@@ -53,7 +67,7 @@
    "funcao": "Ancião",
    "trofeus": 344,
    "doou": 107,
-   "recebeu": 77,
+   "recebeu": 154,
    "xp": 183,
    "liga": {
     "nome": "Golem League 21",
@@ -66,7 +80,7 @@
    "cv": 16,
    "funcao": "Colíder",
    "trofeus": 342,
-   "doou": 3139,
+   "doou": 3186,
    "recebeu": 8062,
    "xp": 160,
    "liga": {
@@ -117,17 +131,17 @@
    }
   },
   {
-   "nome": "wederson",
-   "tag": "#2JV0UC2JP",
-   "cv": 18,
-   "funcao": "Ancião",
-   "trofeus": 298,
-   "doou": 1393,
-   "recebeu": 911,
-   "xp": 239,
+   "nome": "Jericó",
+   "tag": "#QR8U2U2QL",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 293,
+   "doou": 265,
+   "recebeu": 136,
+   "xp": 161,
    "liga": {
-    "nome": "Electro League 32",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iX8uNhG6jBcQATWFS8a0gtidGy9O1PRYtXZZMTtUK3U.png"
+    "nome": "P.E.K.K.A League 22",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
    }
   },
   {
@@ -142,20 +156,6 @@
    "liga": {
     "nome": "Dragon League 29",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/DIMeRH3N4lrNObA3zAmk_eUin8nvNeLR89qYznnA--s.png"
-   }
-  },
-  {
-   "nome": "Jericó",
-   "tag": "#QR8U2U2QL",
-   "cv": 15,
-   "funcao": "Membro",
-   "trofeus": 278,
-   "doou": 265,
-   "recebeu": 136,
-   "xp": 161,
-   "liga": {
-    "nome": "P.E.K.K.A League 22",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
    }
   },
   {
@@ -233,7 +233,7 @@
    "tag": "#R0PPCUVQQ",
    "cv": 15,
    "funcao": "Colíder",
-   "trofeus": 154,
+   "trofeus": 166,
    "doou": 578,
    "recebeu": 956,
    "xp": 149,
@@ -249,7 +249,7 @@
    "funcao": "Membro",
    "trofeus": 146,
    "doou": 504,
-   "recebeu": 944,
+   "recebeu": 997,
    "xp": 128,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -303,13 +303,41 @@
    "tag": "#9RRVJRY0R",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 61,
+   "trofeus": 81,
    "doou": 502,
    "recebeu": 219,
    "xp": 166,
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+   }
+  },
+  {
+   "nome": "STF.TDJ edu",
+   "tag": "#20UVCP8UY",
+   "cv": 15,
+   "funcao": "Colíder",
+   "trofeus": 61,
+   "doou": 491,
+   "recebeu": 337,
+   "xp": 160,
+   "liga": {
+    "nome": "P.E.K.K.A League 22",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+   }
+  },
+  {
+   "nome": "Atreus",
+   "tag": "#QUGRQCQCP",
+   "cv": 18,
+   "funcao": "Membro",
+   "trofeus": 54,
+   "doou": 866,
+   "recebeu": 0,
+   "xp": 228,
+   "liga": {
+    "nome": "Legend League III",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/BvEu_UE53UzADvTRiU9AdyOrlvb1RqvBmMau_uX6xm0.png"
    }
   },
   {
@@ -324,34 +352,6 @@
    "liga": {
     "nome": "Golem League 21",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
-   }
-  },
-  {
-   "nome": "Atreus",
-   "tag": "#QUGRQCQCP",
-   "cv": 18,
-   "funcao": "Membro",
-   "trofeus": 45,
-   "doou": 866,
-   "recebeu": 0,
-   "xp": 228,
-   "liga": {
-    "nome": "Legend League III",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/BvEu_UE53UzADvTRiU9AdyOrlvb1RqvBmMau_uX6xm0.png"
-   }
-  },
-  {
-   "nome": "STF.TDJ edu",
-   "tag": "#20UVCP8UY",
-   "cv": 15,
-   "funcao": "Colíder",
-   "trofeus": 34,
-   "doou": 491,
-   "recebeu": 337,
-   "xp": 160,
-   "liga": {
-    "nome": "P.E.K.K.A League 22",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
    }
   },
   {
@@ -374,9 +374,9 @@
    "cv": 14,
    "funcao": "Membro",
    "trofeus": 22,
-   "doou": 193,
+   "doou": 246,
    "recebeu": 0,
-   "xp": 126,
+   "xp": 127,
    "liga": {
     "nome": "Witch League 18",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
@@ -1554,7 +1554,7 @@
  "destaques": {
   "doador": {
    "nome": "Hashirama",
-   "doou": 3139
+   "doou": 3186
   },
   "mvp": null
  }
