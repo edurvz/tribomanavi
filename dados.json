@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T07:48:34Z",
+ "atualizado": "2026-12-19T14:04:13Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -8,9 +8,9 @@
   "descricao": "fundado 13/01/2026 -",
   "membros": 39,
   "vitorias": 69,
-  "derrotas": 27,
+  "derrotas": 28,
   "empates": 5,
-  "sequencia": 3,
+  "sequencia": 0,
   "cvMinimo": 14,
   "trofeusMinimos": 0,
   "brasao": "https://api-assets.clashofclans.com/badges/200/BrvUcvNCRsdIA8dvzE5BiV7C8Axe10UhZpMPCh2nIyk.png",
@@ -23,13 +23,27 @@
    "tag": "#2JV0UC2JP",
    "cv": 18,
    "funcao": "Ancião",
-   "trofeus": 484,
-   "doou": 1423,
+   "trofeus": 493,
+   "doou": 1426,
    "recebeu": 911,
-   "xp": 239,
+   "xp": 240,
    "liga": {
     "nome": "Electro League 32",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iX8uNhG6jBcQATWFS8a0gtidGy9O1PRYtXZZMTtUK3U.png"
+   }
+  },
+  {
+   "nome": "Luís Novack",
+   "tag": "#20R88V82G",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 471,
+   "doou": 0,
+   "recebeu": 0,
+   "xp": 157,
+   "liga": {
+    "nome": "P.E.K.K.A League 22",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
    }
   },
   {
@@ -75,20 +89,6 @@
    }
   },
   {
-   "nome": "Luís Novack",
-   "tag": "#20R88V82G",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 391,
-   "doou": 0,
-   "recebeu": 0,
-   "xp": 157,
-   "liga": {
-    "nome": "P.E.K.K.A League 22",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
-   }
-  },
-  {
    "nome": "rafa kk1809",
    "tag": "#R8QJPY28U",
    "cv": 15,
@@ -121,7 +121,7 @@
    "tag": "#P89LC2GRV",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 347,
+   "trofeus": 364,
    "doou": 83,
    "recebeu": 299,
    "xp": 184,
@@ -165,7 +165,7 @@
    "funcao": "Membro",
    "trofeus": 342,
    "doou": 53,
-   "recebeu": 153,
+   "recebeu": 156,
    "xp": 131,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -229,6 +229,20 @@
    }
   },
   {
+   "nome": "philip.wak",
+   "tag": "#QJRGQ9RRP",
+   "cv": 14,
+   "funcao": "Membro",
+   "trofeus": 261,
+   "doou": 745,
+   "recebeu": 0,
+   "xp": 126,
+   "liga": {
+    "nome": "Golem League 19",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yS8XBv_a_SNtCpcofsWMFaojRNwO504Py7HyDCBCjYU.png"
+   }
+  },
+  {
    "nome": "Govas",
    "tag": "#GUCJRRRU9",
    "cv": 14,
@@ -240,20 +254,6 @@
    "liga": {
     "nome": "Golem League 20",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
-   }
-  },
-  {
-   "nome": "philip.wak",
-   "tag": "#QJRGQ9RRP",
-   "cv": 14,
-   "funcao": "Membro",
-   "trofeus": 221,
-   "doou": 745,
-   "recebeu": 0,
-   "xp": 126,
-   "liga": {
-    "nome": "Golem League 19",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yS8XBv_a_SNtCpcofsWMFaojRNwO504Py7HyDCBCjYU.png"
    }
   },
   {
@@ -275,7 +275,7 @@
    "tag": "#R0PPCUVQQ",
    "cv": 15,
    "funcao": "Colíder",
-   "trofeus": 166,
+   "trofeus": 188,
    "doou": 578,
    "recebeu": 956,
    "xp": 149,
@@ -317,7 +317,7 @@
    "tag": "#20UVCP8UY",
    "cv": 15,
    "funcao": "Colíder",
-   "trofeus": 89,
+   "trofeus": 117,
    "doou": 491,
    "recebeu": 337,
    "xp": 160,
@@ -345,7 +345,7 @@
    "tag": "#YVCPGCGQ",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 28,
+   "trofeus": 48,
    "doou": 838,
    "recebeu": 0,
    "xp": 188,
@@ -566,7 +566,7 @@
   }
  ],
  "guerra": {
-  "estado": "inWar",
+  "estado": "warEnded",
   "tipo": "normal",
   "tamanho": 20,
   "ataquesPorMembro": 2,
@@ -576,26 +576,23 @@
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
-   "estrelas": 50,
-   "destruicao": 87.5,
-   "ataques": 28,
+   "estrelas": 58,
+   "destruicao": 98.0,
+   "ataques": 32,
    "brasao": "https://api-assets.clashofclans.com/badges/200/BrvUcvNCRsdIA8dvzE5BiV7C8Axe10UhZpMPCh2nIyk.png"
   },
   "eles": {
    "nome": "Soul Slayer",
    "tag": "#2JLGLVV99",
-   "estrelas": 20,
-   "destruicao": 38.8,
-   "ataques": 8,
+   "estrelas": 60,
+   "destruicao": 100.0,
+   "ataques": 29,
    "brasao": "https://api-assets.clashofclans.com/badges/200/x8-sjclGPxAyqQPqog1JeCRnZZ1kK403jXgfCyWkvfw.png"
   },
   "faltam": [
-   "wederson",
    "Ainz Ooal Gown",
-   "Lous",
    "Alienware",
    "rafa kk1809",
-   "philip.wak",
    "Govas",
    "Velhiinho"
   ],
@@ -604,7 +601,16 @@
     "nome": "wederson",
     "cv": 18,
     "posicao": 1,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
    },
    {
     "nome": "Ainz Ooal Gown",
@@ -617,6 +623,10 @@
     "cv": 16,
     "posicao": 3,
     "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
      {
       "estrelas": 3,
       "destruicao": 100
@@ -828,6 +838,10 @@
      {
       "estrelas": 3,
       "destruicao": 100
+     },
+     {
+      "estrelas": 1,
+      "destruicao": 96
      }
     ]
    },
@@ -854,15 +868,15 @@
     "nome": "Kudo Shinichi",
     "cv": 18,
     "posicao": 1,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Haibara Ai",
     "cv": 17,
     "posicao": 2,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Edogawa Conan",
@@ -903,8 +917,8 @@
     "nome": "✓✓✓✓✓✓",
     "cv": 15,
     "posicao": 8,
-    "estrelas": 1,
-    "destruicao": 90
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Bagito",
@@ -993,6 +1007,17 @@
   ]
  },
  "historico": [
+  {
+   "resultado": "lose",
+   "fim": "2026-12-19T12:58:45Z",
+   "tamanho": 20,
+   "adversario": "Soul Slayer",
+   "brasao": "https://api-assets.clashofclans.com/badges/70/x8-sjclGPxAyqQPqog1JeCRnZZ1kK403jXgfCyWkvfw.png",
+   "nossasEstrelas": 58,
+   "estrelasDeles": 60,
+   "nossaDestruicao": 98.0,
+   "destruicaoDeles": 100.0
+  },
   {
    "resultado": "win",
    "fim": "2026-12-17T11:12:42Z",
@@ -1476,17 +1501,6 @@
    "estrelasDeles": 90,
    "nossaDestruicao": 99.3,
    "destruicaoDeles": 100.0
-  },
-  {
-   "resultado": "win",
-   "fim": "2026-07-20T04:03:15Z",
-   "tamanho": 30,
-   "adversario": "WAY BIG",
-   "brasao": "https://api-assets.clashofclans.com/badges/70/089uSOSBRpIeJs6_0yfqlRwlN1GgBaKWZTWEL1ov5Ec.png",
-   "nossasEstrelas": 89,
-   "estrelasDeles": 72,
-   "nossaDestruicao": 99.3,
-   "destruicaoDeles": 83.7
   }
  ],
  "liga": null,
@@ -1494,9 +1508,9 @@
   "estado": "ongoing",
   "inicio": "2026-12-18T07:00:00Z",
   "fim": "2026-12-21T07:00:00Z",
-  "ouro": 236716,
-  "raids": 3,
-  "ataques": 70,
+  "ouro": 276541,
+  "raids": 4,
+  "ataques": 82,
   "participantes": [
    {
     "nome": "Blaackeey",
@@ -1523,6 +1537,12 @@
     "ouro": 21699
    },
    {
+    "nome": "speed palm",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 21111
+   },
+   {
     "nome": "philip.wak",
     "ataques": 6,
     "limite": 6,
@@ -1533,6 +1553,12 @@
     "ataques": 6,
     "limite": 6,
     "ouro": 19982
+   },
+   {
+    "nome": "shanks",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 18714
    },
    {
     "nome": "mano da zuera",
