@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T01:40:06Z",
+ "atualizado": "2026-12-19T07:48:34Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -23,7 +23,7 @@
    "tag": "#2JV0UC2JP",
    "cv": 18,
    "funcao": "Ancião",
-   "trofeus": 475,
+   "trofeus": 484,
    "doou": 1423,
    "recebeu": 911,
    "xp": 239,
@@ -65,7 +65,7 @@
    "tag": "#GYUUURG0Y",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 407,
+   "trofeus": 420,
    "doou": 349,
    "recebeu": 1328,
    "xp": 148,
@@ -305,7 +305,7 @@
    "funcao": "Ancião",
    "trofeus": 121,
    "doou": 502,
-   "recebeu": 219,
+   "recebeu": 272,
    "xp": 166,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -444,7 +444,7 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 0,
-   "doou": 702,
+   "doou": 755,
    "recebeu": 0,
    "xp": 189,
    "liga": {
@@ -576,9 +576,9 @@
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
-   "estrelas": 49,
-   "destruicao": 86.3,
-   "ataques": 26,
+   "estrelas": 50,
+   "destruicao": 87.5,
+   "ataques": 28,
    "brasao": "https://api-assets.clashofclans.com/badges/200/BrvUcvNCRsdIA8dvzE5BiV7C8Axe10UhZpMPCh2nIyk.png"
   },
   "eles": {
@@ -593,10 +593,8 @@
    "wederson",
    "Ainz Ooal Gown",
    "Lous",
-   "João pedro",
    "Alienware",
    "rafa kk1809",
-   "isaac uchiha",
    "philip.wak",
    "Govas",
    "Velhiinho"
@@ -648,6 +646,10 @@
      {
       "estrelas": 3,
       "destruicao": 100
+     },
+     {
+      "estrelas": 1,
+      "destruicao": 74
      }
     ]
    },
@@ -793,6 +795,10 @@
     "cv": 14,
     "posicao": 16,
     "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
      {
       "estrelas": 3,
       "destruicao": 100
@@ -946,8 +952,8 @@
     "nome": "~{M24}~",
     "cv": 14,
     "posicao": 15,
-    "estrelas": 2,
-    "destruicao": 76
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "~{AWM}~ ™",
@@ -1488,9 +1494,9 @@
   "estado": "ongoing",
   "inicio": "2026-12-18T07:00:00Z",
   "fim": "2026-12-21T07:00:00Z",
-  "ouro": 223856,
-  "raids": 2,
-  "ataques": 64,
+  "ouro": 236716,
+  "raids": 3,
+  "ataques": 70,
   "participantes": [
    {
     "nome": "Blaackeey",
@@ -1551,6 +1557,12 @@
     "ataques": 6,
     "limite": 6,
     "ouro": 17484
+   },
+   {
+    "nome": "ya",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 12860
    },
    {
     "nome": "Zeus",
