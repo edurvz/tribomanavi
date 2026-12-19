@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T14:04:13Z",
+ "atualizado": "2026-12-19T18:21:44Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -108,12 +108,26 @@
    "cv": 16,
    "funcao": "Ancião",
    "trofeus": 374,
-   "doou": 788,
+   "doou": 871,
    "recebeu": 604,
    "xp": 153,
    "liga": {
     "nome": "Dragon League 29",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/DIMeRH3N4lrNObA3zAmk_eUin8nvNeLR89qYznnA--s.png"
+   }
+  },
+  {
+   "nome": "Hashirama",
+   "tag": "#R02VULYCR",
+   "cv": 16,
+   "funcao": "Colíder",
+   "trofeus": 370,
+   "doou": 3239,
+   "recebeu": 8228,
+   "xp": 161,
+   "liga": {
+    "nome": "Titan League 26",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yIfqSgrhiYRcuMbAPCoeCj1FTmfylCLxnrAljEZc8K0.png"
    }
   },
   {
@@ -142,20 +156,6 @@
    "liga": {
     "nome": "Golem League 21",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
-   }
-  },
-  {
-   "nome": "Hashirama",
-   "tag": "#R02VULYCR",
-   "cv": 16,
-   "funcao": "Colíder",
-   "trofeus": 342,
-   "doou": 3239,
-   "recebeu": 8062,
-   "xp": 161,
-   "liga": {
-    "nome": "Titan League 26",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yIfqSgrhiYRcuMbAPCoeCj1FTmfylCLxnrAljEZc8K0.png"
    }
   },
   {
@@ -304,7 +304,7 @@
    "cv": 15,
    "funcao": "Ancião",
    "trofeus": 121,
-   "doou": 502,
+   "doou": 585,
    "recebeu": 272,
    "xp": 166,
    "liga": {
@@ -324,6 +324,20 @@
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+   }
+  },
+  {
+   "nome": "ya",
+   "tag": "#R0VG0PCC8",
+   "cv": 16,
+   "funcao": "Membro",
+   "trofeus": 103,
+   "doou": 18,
+   "recebeu": 0,
+   "xp": 105,
+   "liga": {
+    "nome": "Golem League 20",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
    }
   },
   {
@@ -394,20 +408,6 @@
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
-   }
-  },
-  {
-   "nome": "ya",
-   "tag": "#R0VG0PCC8",
-   "cv": 16,
-   "funcao": "Membro",
-   "trofeus": 0,
-   "doou": 18,
-   "recebeu": 0,
-   "xp": 105,
-   "liga": {
-    "nome": "Golem League 20",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
    }
   },
   {
@@ -1508,15 +1508,21 @@
   "estado": "ongoing",
   "inicio": "2026-12-18T07:00:00Z",
   "fim": "2026-12-21T07:00:00Z",
-  "ouro": 276541,
+  "ouro": 302782,
   "raids": 4,
-  "ataques": 82,
+  "ataques": 88,
   "participantes": [
    {
     "nome": "Blaackeey",
     "ataques": 6,
     "limite": 6,
     "ouro": 28141
+   },
+   {
+    "nome": "wederson",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 26241
    },
    {
     "nome": "Lous",
