@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20T00:53:15Z",
+ "atualizado": "2026-12-20T06:13:03Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -23,7 +23,7 @@
    "tag": "#2JV0UC2JP",
    "cv": 18,
    "funcao": "Ancião",
-   "trofeus": 493,
+   "trofeus": 504,
    "doou": 1426,
    "recebeu": 911,
    "xp": 240,
@@ -187,6 +187,20 @@
    }
   },
   {
+   "nome": "ya",
+   "tag": "#R0VG0PCC8",
+   "cv": 16,
+   "funcao": "Membro",
+   "trofeus": 332,
+   "doou": 18,
+   "recebeu": 0,
+   "xp": 106,
+   "liga": {
+    "nome": "Golem League 20",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
+   }
+  },
+  {
    "nome": "shanks",
    "tag": "#GQRGV8V22",
    "cv": 13,
@@ -324,20 +338,6 @@
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
-   }
-  },
-  {
-   "nome": "ya",
-   "tag": "#R0VG0PCC8",
-   "cv": 16,
-   "funcao": "Membro",
-   "trofeus": 103,
-   "doou": 18,
-   "recebeu": 0,
-   "xp": 105,
-   "liga": {
-    "nome": "Golem League 20",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
    }
   },
   {
@@ -1292,9 +1292,9 @@
   "estado": "ongoing",
   "inicio": "2026-12-18T07:00:00Z",
   "fim": "2026-12-21T07:00:00Z",
-  "ouro": 353307,
+  "ouro": 377726,
   "raids": 5,
-  "ataques": 103,
+  "ataques": 111,
   "participantes": [
    {
     "nome": "Blaackeey",
@@ -1387,6 +1387,18 @@
     "ouro": 16363
    },
    {
+    "nome": "alanzinho",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 16273
+   },
+   {
+    "nome": "Zeus",
+    "ataques": 4,
+    "limite": 6,
+    "ouro": 15966
+   },
+   {
     "nome": "isaac uchiha",
     "ataques": 5,
     "limite": 6,
@@ -1397,12 +1409,6 @@
     "ataques": 6,
     "limite": 6,
     "ouro": 12860
-   },
-   {
-    "nome": "Zeus",
-    "ataques": 2,
-    "limite": 5,
-    "ouro": 7820
    }
   ]
  },
