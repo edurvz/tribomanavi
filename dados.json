@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-20T06:13:03Z",
+ "atualizado": "2026-12-20T12:50:46Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
   "nivel": 13,
   "liga": "Crystal League III",
   "descricao": "fundado 13/01/2026 -",
-  "membros": 39,
+  "membros": 40,
   "vitorias": 69,
   "derrotas": 28,
   "empates": 5,
@@ -18,6 +18,20 @@
   "capital": 9
  },
  "membros": [
+  {
+   "nome": "Atreus",
+   "tag": "#QUGRQCQCP",
+   "cv": 18,
+   "funcao": "Membro",
+   "trofeus": 830,
+   "doou": 156,
+   "recebeu": 0,
+   "xp": 229,
+   "liga": {
+    "nome": "Legend League III",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/BvEu_UE53UzADvTRiU9AdyOrlvb1RqvBmMau_uX6xm0.png"
+   }
+  },
   {
    "nome": "wederson",
    "tag": "#2JV0UC2JP",
@@ -65,7 +79,7 @@
    "tag": "#LL8JGCRVC",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 427,
+   "trofeus": 455,
    "doou": 929,
    "recebeu": 793,
    "xp": 133,
@@ -93,7 +107,7 @@
    "tag": "#R8QJPY28U",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 385,
+   "trofeus": 396,
    "doou": 504,
    "recebeu": 1153,
    "xp": 128,
@@ -179,7 +193,7 @@
    "funcao": "Membro",
    "trofeus": 342,
    "doou": 53,
-   "recebeu": 156,
+   "recebeu": 312,
    "xp": 131,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -299,6 +313,20 @@
    }
   },
   {
+   "nome": "Natsu",
+   "tag": "#GU0VC8PRU",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 156,
+   "doou": 154,
+   "recebeu": 50,
+   "xp": 133,
+   "liga": {
+    "nome": "Witch League 18",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
+   }
+  },
+  {
    "nome": "STF.TDJ edu",
    "tag": "#20UVCP8UY",
    "cv": 15,
@@ -306,24 +334,10 @@
    "trofeus": 145,
    "doou": 491,
    "recebeu": 337,
-   "xp": 160,
+   "xp": 161,
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
-   }
-  },
-  {
-   "nome": "Natsu",
-   "tag": "#GU0VC8PRU",
-   "cv": 15,
-   "funcao": "Membro",
-   "trofeus": 143,
-   "doou": 154,
-   "recebeu": 50,
-   "xp": 133,
-   "liga": {
-    "nome": "Witch League 18",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
    }
   },
   {
@@ -373,7 +387,7 @@
    "tag": "#UJ88LGPR",
    "cv": 14,
    "funcao": "Membro",
-   "trofeus": 18,
+   "trofeus": 45,
    "doou": 638,
    "recebeu": 0,
    "xp": 178,
@@ -404,7 +418,7 @@
    "trofeus": 0,
    "doou": 588,
    "recebeu": 83,
-   "xp": 176,
+   "xp": 177,
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
