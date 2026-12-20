@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19T21:40:48Z",
+ "atualizado": "2026-12-20T00:53:15Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -80,8 +80,8 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 420,
-   "doou": 349,
-   "recebeu": 1328,
+   "doou": 568,
+   "recebeu": 1411,
    "xp": 148,
    "liga": {
     "nome": "Titan League 27",
@@ -122,9 +122,9 @@
    "cv": 16,
    "funcao": "Colíder",
    "trofeus": 370,
-   "doou": 3239,
-   "recebeu": 8311,
-   "xp": 161,
+   "doou": 3322,
+   "recebeu": 8696,
+   "xp": 162,
    "liga": {
     "nome": "Titan League 26",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yIfqSgrhiYRcuMbAPCoeCj1FTmfylCLxnrAljEZc8K0.png"
@@ -234,7 +234,7 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 299,
-   "doou": 751,
+   "doou": 834,
    "recebeu": 48,
    "xp": 186,
    "liga": {
@@ -247,7 +247,7 @@
    "tag": "#QJRGQ9RRP",
    "cv": 14,
    "funcao": "Membro",
-   "trofeus": 261,
+   "trofeus": 271,
    "doou": 745,
    "recebeu": 0,
    "xp": 126,
@@ -432,7 +432,7 @@
    "trofeus": 0,
    "doou": 219,
    "recebeu": 0,
-   "xp": 167,
+   "xp": 168,
    "liga": {
     "nome": "Witch League 18",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
@@ -500,7 +500,7 @@
    "cv": 13,
    "funcao": "Membro",
    "trofeus": 0,
-   "doou": 181,
+   "doou": 264,
    "recebeu": 0,
    "xp": 132,
    "liga": {
@@ -1409,7 +1409,7 @@
  "destaques": {
   "doador": {
    "nome": "Hashirama",
-   "doou": 3239
+   "doou": 3322
   },
   "mvp": null
  }
