@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-20T12:50:46Z",
+ "atualizado": "2026-12-20T17:43:52Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
   "nivel": 13,
   "liga": "Crystal League III",
   "descricao": "fundado 13/01/2026 -",
-  "membros": 40,
+  "membros": 41,
   "vitorias": 69,
   "derrotas": 28,
   "empates": 5,
@@ -37,9 +37,9 @@
    "tag": "#2JV0UC2JP",
    "cv": 18,
    "funcao": "Ancião",
-   "trofeus": 504,
+   "trofeus": 613,
    "doou": 1426,
-   "recebeu": 911,
+   "recebeu": 996,
    "xp": 240,
    "liga": {
     "nome": "Electro League 32",
@@ -89,6 +89,20 @@
    }
   },
   {
+   "nome": "Lous",
+   "tag": "#Q0YJG92U2",
+   "cv": 16,
+   "funcao": "Ancião",
+   "trofeus": 429,
+   "doou": 956,
+   "recebeu": 604,
+   "xp": 153,
+   "liga": {
+    "nome": "Dragon League 29",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/DIMeRH3N4lrNObA3zAmk_eUin8nvNeLR89qYznnA--s.png"
+   }
+  },
+  {
    "nome": "Alienware",
    "tag": "#GYUUURG0Y",
    "cv": 15,
@@ -109,7 +123,7 @@
    "funcao": "Membro",
    "trofeus": 396,
    "doou": 504,
-   "recebeu": 1153,
+   "recebeu": 1256,
    "xp": 128,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -117,17 +131,17 @@
    }
   },
   {
-   "nome": "Lous",
-   "tag": "#Q0YJG92U2",
-   "cv": 16,
-   "funcao": "Ancião",
-   "trofeus": 374,
-   "doou": 871,
-   "recebeu": 604,
-   "xp": 153,
+   "nome": "wederson 4",
+   "tag": "#G90JQJ2JL",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 393,
+   "doou": 83,
+   "recebeu": 136,
+   "xp": 139,
    "liga": {
-    "nome": "Dragon League 29",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/DIMeRH3N4lrNObA3zAmk_eUin8nvNeLR89qYznnA--s.png"
+    "nome": "Golem League 19",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yS8XBv_a_SNtCpcofsWMFaojRNwO504Py7HyDCBCjYU.png"
    }
   },
   {
@@ -136,12 +150,26 @@
    "cv": 16,
    "funcao": "Colíder",
    "trofeus": 370,
-   "doou": 3322,
+   "doou": 3425,
    "recebeu": 8696,
    "xp": 162,
    "liga": {
     "nome": "Titan League 26",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yIfqSgrhiYRcuMbAPCoeCj1FTmfylCLxnrAljEZc8K0.png"
+   }
+  },
+  {
+   "nome": "isaac uchiha",
+   "tag": "#V888QU8U",
+   "cv": 14,
+   "funcao": "Ancião",
+   "trofeus": 368,
+   "doou": 107,
+   "recebeu": 154,
+   "xp": 183,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
    }
   },
   {
@@ -170,20 +198,6 @@
    "liga": {
     "nome": "Golem League 20",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
-   }
-  },
-  {
-   "nome": "isaac uchiha",
-   "tag": "#V888QU8U",
-   "cv": 14,
-   "funcao": "Ancião",
-   "trofeus": 344,
-   "doou": 107,
-   "recebeu": 154,
-   "xp": 183,
-   "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
    }
   },
   {
@@ -229,14 +243,14 @@
    }
   },
   {
-   "nome": "wederson 4",
-   "tag": "#G90JQJ2JL",
-   "cv": 15,
+   "nome": "philip.wak",
+   "tag": "#QJRGQ9RRP",
+   "cv": 14,
    "funcao": "Membro",
-   "trofeus": 313,
-   "doou": 83,
-   "recebeu": 136,
-   "xp": 138,
+   "trofeus": 311,
+   "doou": 745,
+   "recebeu": 0,
+   "xp": 126,
    "liga": {
     "nome": "Golem League 19",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yS8XBv_a_SNtCpcofsWMFaojRNwO504Py7HyDCBCjYU.png"
@@ -268,20 +282,6 @@
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
-   }
-  },
-  {
-   "nome": "philip.wak",
-   "tag": "#QJRGQ9RRP",
-   "cv": 14,
-   "funcao": "Membro",
-   "trofeus": 271,
-   "doou": 745,
-   "recebeu": 0,
-   "xp": 126,
-   "liga": {
-    "nome": "Golem League 19",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yS8XBv_a_SNtCpcofsWMFaojRNwO504Py7HyDCBCjYU.png"
    }
   },
   {
@@ -352,6 +352,20 @@
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+   }
+  },
+  {
+   "nome": "Killer Pig",
+   "tag": "#8RG9Y2GC",
+   "cv": 18,
+   "funcao": "Membro",
+   "trofeus": 75,
+   "doou": 0,
+   "recebeu": 0,
+   "xp": 254,
+   "liga": {
+    "nome": "Legend League III",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/BvEu_UE53UzADvTRiU9AdyOrlvb1RqvBmMau_uX6xm0.png"
    }
   },
   {
@@ -1306,9 +1320,9 @@
   "estado": "ongoing",
   "inicio": "2026-12-18T07:00:00Z",
   "fim": "2026-12-21T07:00:00Z",
-  "ouro": 377726,
+  "ouro": 393820,
   "raids": 5,
-  "ataques": 111,
+  "ataques": 117,
   "participantes": [
    {
     "nome": "Blaackeey",
@@ -1407,6 +1421,12 @@
     "ouro": 16273
    },
    {
+    "nome": "rafa kk1809",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 16094
+   },
+   {
     "nome": "Zeus",
     "ataques": 4,
     "limite": 6,
@@ -1429,7 +1449,7 @@
  "destaques": {
   "doador": {
    "nome": "Hashirama",
-   "doou": 3322
+   "doou": 3425
   },
   "mvp": null
  }
