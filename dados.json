@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T06:37:37Z",
+ "atualizado": "2026-12-22T14:56:45Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -37,7 +37,7 @@
    "tag": "#20R88V82G",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 112,
+   "trofeus": 137,
    "doou": 0,
    "recebeu": 0,
    "xp": 157,
@@ -61,6 +61,34 @@
    }
   },
   {
+   "nome": "João pedro",
+   "tag": "#2LCV2Q2LR",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 58,
+   "doou": 808,
+   "recebeu": 0,
+   "xp": 189,
+   "liga": {
+    "nome": "Witch League 18",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
+   }
+  },
+  {
+   "nome": "tiquin",
+   "tag": "#QVYUJ8J2G",
+   "cv": 16,
+   "funcao": "Ancião",
+   "trofeus": 56,
+   "doou": 218,
+   "recebeu": 1206,
+   "xp": 136,
+   "liga": {
+    "nome": "P.E.K.K.A League 24",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
+   }
+  },
+  {
    "nome": "speed palm",
    "tag": "#R0PPCUVQQ",
    "cv": 15,
@@ -75,17 +103,17 @@
    }
   },
   {
-   "nome": "tiquin",
-   "tag": "#QVYUJ8J2G",
-   "cv": 16,
-   "funcao": "Ancião",
-   "trofeus": 40,
-   "doou": 218,
-   "recebeu": 1206,
-   "xp": 136,
+   "nome": "Atreus",
+   "tag": "#QUGRQCQCP",
+   "cv": 18,
+   "funcao": "Membro",
+   "trofeus": 41,
+   "doou": 473,
+   "recebeu": 0,
+   "xp": 229,
    "liga": {
-    "nome": "P.E.K.K.A League 24",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
+    "nome": "Legend League III",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/BvEu_UE53UzADvTRiU9AdyOrlvb1RqvBmMau_uX6xm0.png"
    }
   },
   {
@@ -103,20 +131,6 @@
    }
   },
   {
-   "nome": "João pedro",
-   "tag": "#2LCV2Q2LR",
-   "cv": 15,
-   "funcao": "Membro",
-   "trofeus": 29,
-   "doou": 755,
-   "recebeu": 0,
-   "xp": 189,
-   "liga": {
-    "nome": "Witch League 18",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
-   }
-  },
-  {
    "nome": "NIX9",
    "tag": "#QLVLULUYY",
    "cv": 15,
@@ -128,20 +142,6 @@
    "liga": {
     "nome": "Golem League 21",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
-   }
-  },
-  {
-   "nome": "Atreus",
-   "tag": "#QUGRQCQCP",
-   "cv": 18,
-   "funcao": "Membro",
-   "trofeus": 15,
-   "doou": 473,
-   "recebeu": 0,
-   "xp": 229,
-   "liga": {
-    "nome": "Legend League III",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/BvEu_UE53UzADvTRiU9AdyOrlvb1RqvBmMau_uX6xm0.png"
    }
   },
   {
@@ -170,6 +170,20 @@
    "liga": {
     "nome": "Golem League 21",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+   }
+  },
+  {
+   "nome": "zzzzzzz",
+   "tag": "#GL2JPVRRC",
+   "cv": 14,
+   "funcao": "Membro",
+   "trofeus": 10,
+   "doou": 246,
+   "recebeu": 78,
+   "xp": 127,
+   "liga": {
+    "nome": "Witch League 17",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/3mEMvpajLceJ3EKu7u_JIh_cOEsT7wyh701zum9hqCY.png"
    }
   },
   {
@@ -235,7 +249,7 @@
    "funcao": "Colíder",
    "trofeus": 0,
    "doou": 3631,
-   "recebeu": 9496,
+   "recebeu": 9546,
    "xp": 162,
    "liga": {
     "nome": "Titan League 27",
@@ -304,7 +318,7 @@
    "cv": 15,
    "funcao": "Ancião",
    "trofeus": 0,
-   "doou": 588,
+   "doou": 638,
    "recebeu": 83,
    "xp": 177,
    "liga": {
@@ -319,7 +333,7 @@
    "funcao": "Membro",
    "trofeus": 0,
    "doou": 587,
-   "recebeu": 1362,
+   "recebeu": 1415,
    "xp": 128,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -450,20 +464,6 @@
    "liga": {
     "nome": "Witch League 18",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
-   }
-  },
-  {
-   "nome": "zzzzzzz",
-   "tag": "#GL2JPVRRC",
-   "cv": 14,
-   "funcao": "Membro",
-   "trofeus": 0,
-   "doou": 246,
-   "recebeu": 78,
-   "xp": 127,
-   "liga": {
-    "nome": "Witch League 17",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/3mEMvpajLceJ3EKu7u_JIh_cOEsT7wyh701zum9hqCY.png"
    }
   },
   {
