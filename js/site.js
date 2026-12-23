@@ -22,7 +22,7 @@
     return m && ARQ[m[1]] ? `${ICONE}cwl/${ARQ[m[1]]}-${m[2].length}.png` : `${ICONE}guerra.png`;
   }
   // Arte oficial do Centro de Vila (existe do 2 ao 18 em assets/jogo/cv/).
-  const cvImg = (cv) => cv >= 2 && cv <= 18 ? `<img class="cv-img" src="${ICONE}cv/${cv}.png" alt="" width="48" height="48" loading="lazy">` : "";
+  const cvImg = (cv) => cv >= 2 && cv <= 18 ? `<img class="cv-img" src="${ICONE}cv/${cv}.png" alt="" width="48" height="48">` : "";
   const cvCelula = (cv) => `<span class="cv-cel">${cvImg(cv)}<span class="cv">CV ${cv ?? "–"}</span></span>`;
   // Três estrelas como no fim de ataque: cheias as conquistadas, vazias as que faltam.
   const tres = (n) => `<span class="tres" role="img" aria-label="${n} de 3 estrelas">${[0, 1, 2].map((i) => i < n ? estrela : `<i class="vazia"></i>`).join("")}</span>`;
@@ -170,29 +170,17 @@
 
   }
 
-  // ---------- Guerra ao vivo: bases que faltam e quem não atacou ----------
+  // ---------- Guerra ao vivo: quem não atacou, quem atacou quem, quem quer guerra ----------
   function guerra(dados) {
     const g = dados.guerra, emGuerra = g && g.estado !== "notInWar";
-    const bz = $("#bases");
-    if (bz) {
-      const bases = g?.bases;
-      if (!emGuerra) { bz.innerHTML = ""; $("#bases-resumo").textContent = "Sem guerra agora."; }
-      else if (!bases) { bz.innerHTML = ""; $("#bases-resumo").textContent = "As bases inimigas aparecem a partir da próxima atualização automática."; }
-      else {
-        const faltam = bases.filter((b) => b.estrelas < 3).length;
-        $("#bases-resumo").textContent = g.estado === "preparation" ? `${bases.length} bases inimigas. A batalha ainda não começou.`
-          : faltam ? `${faltam} de ${bases.length} bases ainda sem 3 estrelas.` : `Todas as ${bases.length} bases levaram 3 estrelas!`;
-        bz.innerHTML = bases.map((b) => `<li class="painel base${b.estrelas === 3 ? " feita" : ""}">
-          <span class="pos">${b.posicao}</span>${cvImg(b.cv) || `<span class="cv">CV ${b.cv}</span>`}
-          <span class="base-nome">${esc(b.nome)}</span>${tres(b.estrelas)}<span class="nota">${b.estrelas || b.destruicao ? num(b.destruicao) + "%" : "intacta"}</span></li>`).join("");
-      }
-    }
     const fz = $("#guerra-faltam");
     if (fz) {
       const quem = (g?.jogadores || []).filter((j) => j.ataques.length < g.ataquesPorMembro);
-      fz.innerHTML = !emGuerra ? "<li>Sem guerra agora.</li>" : g.estado === "preparation" ? "<li>A batalha ainda não começou.</li>"
-        : quem.length ? quem.map((j) => `<li>${cvImg(j.cv)}<span class="nome">${esc(j.nome)}</span><span class="restam">${g.ataquesPorMembro - j.ataques.length} ataque${g.ataquesPorMembro - j.ataques.length > 1 ? "s" : ""}</span></li>`).join("")
-        : "<li>Todo mundo já atacou.</li>";
+      const item = (j) => { const n = g.ataquesPorMembro - j.ataques.length; return `<li>${cvImg(j.cv)}<span class="nome">${esc(j.nome)}</span><span class="restam">${n} ataque${n > 1 ? "s" : ""}</span></li>`; };
+      const ul = (l) => `<ul class="faltam">${l.map(item).join("")}</ul>`, MOSTRAR = 6;
+      fz.innerHTML = !emGuerra ? "<p>Sem guerra agora.</p>" : g.estado === "preparation" ? "<p>A batalha ainda não começou.</p>"
+        : !quem.length ? "<p>Todo mundo já atacou.</p>"
+        : ul(quem.slice(0, MOSTRAR)) + (quem.length > MOSTRAR ? `<details><summary>Ver todos os ${quem.length}</summary>${ul(quem.slice(MOSTRAR))}</details>` : "");
     }
     // Cada ataque com o alvo; "espelho" só vem preenchido no 1º ataque da guerra normal.
     const ataque = (a) => `<div class="ataque">${tres(a.estrelas)}<b>${num(a.destruicao)}%</b>${a.alvo ? `<span>na <span class="pos">${a.alvo.posicao}</span> ${esc(a.alvo.nome)}</span>` : ""}${
@@ -215,9 +203,20 @@
     const c = dados.cla || {};
     if ($("#historico-total")) $("#historico-total").textContent =
       `${num(c.vitorias)} vitórias · ${num(c.derrotas)} derrotas · ${num(c.empates)} empates · sequência atual: ${num(c.sequencia)}`;
+    const mais = $("#historico-mais"), MOSTRAR_GUERRAS = 8;
+    if (mais && (dados.historico || []).length > MOSTRAR_GUERRAS) {
+      const tabela = $("#historico");
+      tabela.classList.add("curta"); mais.hidden = false;
+      mais.onclick = () => {
+        const curta = tabela.classList.toggle("curta");
+        mais.setAttribute("aria-expanded", String(!curta));
+        mais.textContent = curta ? "Ver todas as guerras" : "Mostrar só as últimas";
+        if (curta) $("#t-hist").scrollIntoView({ block: "center" });
+      };
+    }
     const th = $("#historico tbody");
     if (th) th.innerHTML = (dados.historico || []).map((h) =>
-      `<tr><td>${dataCurta(h.fim)}</td><td><span class="cla-cel">${brasao(h.brasao, h.adversario, "mini")}<span class="nome">${esc(h.adversario)}</span></span></td><td>${h.tamanho} × ${h.tamanho}</td><td>${h.nossasEstrelas}★ × ${h.estrelasDeles}★</td><td>${num(h.nossaDestruicao)}% × ${num(h.destruicaoDeles)}%</td><td><span class="selo ${h.resultado}">${RESULTADO[h.resultado] || "–"}</span></td></tr>`
+      `<tr><td>${dataCurta(h.fim)}</td><td><span class="cla-cel">${brasao(h.brasao, h.adversario, "mini")}<span class="nome">${esc(h.adversario)}</span></span></td><td>${h.tamanho} × ${h.tamanho}</td><td>${h.nossasEstrelas} × ${h.estrelasDeles}</td><td>${num(h.nossaDestruicao)}% × ${num(h.destruicaoDeles)}%</td><td><span class="selo ${h.resultado}">${RESULTADO[h.resultado] || "–"}</span></td></tr>`
     ).join("") || `<tr><td class="vazio" colspan="6">Sem guerras registradas.</td></tr>`;
   }
 
@@ -258,6 +257,7 @@
     inicio(dados);
     guerra(dados);
     ligaPagina(dados);
+    Interativo.montar(dados, { esc, num, tres, cvImg, contador, estrela, tick, ICONE });
 
     const r = dados.raid;
     if ($("#raid-resumo")) $("#raid-resumo").innerHTML = r
@@ -270,14 +270,14 @@
 
     const ra = $("#raids-anteriores tbody");
     if (ra) ra.innerHTML = (dados.raidsAnteriores || []).map((x) =>
-      `<tr><td>${dataCurta(x.inicio)} a ${dataCurta(x.fim)}</td><td><b>${num(x.ouro)}</b></td><td>${x.raids}</td><td>${num(x.ataques)}</td><td>${x.participantes}</td></tr>`).join("")
-      || `<tr><td class="vazio" colspan="5">Sem Raids anteriores registrados.</td></tr>`;
+      `<tr><td>${dataCurta(x.inicio)} a ${dataCurta(x.fim)}</td><td><b>${num(x.ouro)}</b></td><td>${x.raids}</td><td>${num(x.ataques)}</td></tr>`).join("")
+      || `<tr><td class="vazio" colspan="4">Sem Raids anteriores registrados.</td></tr>`;
     const pr = $("#raid-participacao"), part = dados.participacaoRaids;
     if (pr) {
       const linhas = (lista) => `<ul>${lista.map((m) => `<li>${cvImg(m.cv)}<span class="nome">${esc(m.nome)}</span><span class="nota">${num(m.ouro)} de ouro</span><b class="vezes">${m.raids} de ${part.total}</b></li>`).join("")}</ul>`;
       const m = part?.membros || [], MOSTRAR = 10;
       pr.innerHTML = m.length ? linhas(m.slice(0, MOSTRAR)) + (m.length > MOSTRAR ? `<details><summary>Ver todos os ${m.length} membros</summary>${linhas(m.slice(MOSTRAR))}</details>` : "")
-        : "<p>Sem Raids encerrados registrados.</p>";
+        : "<p>A conta começa no próximo Raid que terminar. O jogo não guarda quem participou dos antigos.</p>";
     }
 
     const vg = $("#vagas"), cl = dados.cla || {};
@@ -303,25 +303,6 @@
     tabelaMembros(dados.membros || []);
   }
 
-  // ---------- Perfil do jogador, aberto pelo nome na tabela ----------
-  const HEROIS = { "Barbarian King": "Rei Bárbaro", "Archer Queen": "Rainha Arqueira", "Grand Warden": "Grande Guardião", "Royal Champion": "Campeã Real", "Minion Prince": "Príncipe Servo" };
-  function abrirPerfil(m) {
-    const dlg = $("#perfil"), p = m.perfil;
-    const dado = (rotulo, valor) => `<div><dt>${rotulo}</dt><dd>${valor}</dd></div>`;
-    dlg.innerHTML = `<form method="dialog"><button class="btn btn-azul btn-pequeno" aria-label="Fechar perfil">Fechar</button></form>
-      <header>${cvImg(m.cv)}<div><h2 id="perfil-nome">${esc(m.nome)}</h2><p class="nota">${esc(m.funcao)} · CV ${m.cv} · ${esc(m.tag)}</p></div></header>
-      ${p ? `${typeof p.querGuerra === "boolean" ? `<p class="disp-selo ${p.querGuerra ? "dentro" : "fora"}">${p.querGuerra ? "Dentro da guerra" : "Fora da guerra"}</p>` : ""}
-      <dl>${dado("Estrelas de guerra", num(p.estrelasGuerra))}${dado("Ataques vencidos", num(p.ataquesVencidos))}${dado("Defesas vencidas", num(p.defesasVencidas))}
-        ${dado("Troféus agora", num(m.trofeus))}${dado("Recorde de troféus", num(p.recordeTrofeus))}${dado("Tropas doadas", num(m.doou))}</dl>
-      <h3>Heróis</h3>
-      <ul class="herois">${p.herois.map((h) => `<li><span class="nome">${esc(HEROIS[h.nome] || h.nome)}</span><b>${h.nivel}<small> de ${h.maximo}</small></b></li>`).join("") || "<li>Nenhum herói ainda.</li>"}</ul>`
-      : `<p>O jogo não devolveu os detalhes deste jogador agora. Tente de novo em alguns minutos.</p>`}
-      <a class="btn btn-pequeno" href="https://link.clashofclans.com/pt?action=OpenPlayerProfile&amp;tag=${encodeURIComponent(m.tag)}">Abrir no jogo</a>`;
-    dlg.showModal();
-    if (window.gsap && matchMedia("(prefers-reduced-motion: no-preference)").matches)
-      gsap.fromTo(dlg, { y: 24, scale: .96 }, { y: 0, scale: 1, duration: .25, ease: "back.out(1.6)", clearProps: "transform", overwrite: true });
-  }
-
   function tabelaMembros(membros) {
     const t = $("#membros");
     if (!t) return;
@@ -336,7 +317,7 @@
         return desc ? -r : r;
       });
       t.querySelector("tbody").innerHTML = lista.map((m, i) =>
-        `<tr><td><span class="pos">${i + 1}</span></td><td><button type="button" class="nome abre-perfil" data-tag="${esc(m.tag)}" aria-haspopup="dialog">${esc(m.nome)}</button><span class="funcao">${esc(m.funcao)}</span></td><td>${cvCelula(m.cv)}</td><td><span class="cel-icone">${trofeu(m)}<b>${num(m.trofeus)}</b></span></td><td><b>${num(m.doou)}</b></td><td>${num(m.recebeu)}</td></tr>`).join("");
+        `<tr${Interativo.souEu(m.tag) ? ' class="nos"' : ""}><td><span class="pos">${i + 1}</span></td><td><button type="button" class="nome abre-perfil" data-tag="${esc(m.tag)}" aria-haspopup="dialog">${esc(m.nome)}</button><span class="funcao">${esc(m.funcao)}</span></td><td>${cvCelula(m.cv)}</td><td><span class="cel-icone">${trofeu(m)}<b>${num(m.trofeus)}</b></span></td><td><b>${num(m.doou)}</b></td><td>${num(m.recebeu)}</td></tr>`).join("");
       t.querySelectorAll("th").forEach((th) => {
         const b = th.querySelector("button");
         if (b?.dataset.chave === chave) th.setAttribute("aria-sort", desc ? "descending" : "ascending");
@@ -345,10 +326,8 @@
     };
     t.querySelector("tbody").addEventListener("click", (e) => {
       const b = e.target.closest(".abre-perfil");
-      if (b) abrirPerfil(membros.find((m) => m.tag === b.dataset.tag));
+      if (b) Interativo.perfil(membros.find((m) => m.tag === b.dataset.tag));
     });
-    // Clique fora do cartão (no fundo escuro) também fecha.
-    $("#perfil").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
     t.querySelectorAll("th button").forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.chave === chave) desc = !desc;
       else { chave = b.dataset.chave; desc = typeof membros[0]?.[chave] === "number"; }
