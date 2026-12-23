@@ -112,6 +112,17 @@ select:hover, input:hover { border-color: var(--ouro-escuro); }
 .rk-nome small { display: block; font: 700 .82rem/1.35 var(--corpo); color: var(--texto-3); }
 .lista-rank .cel-estrela b { font: 400 1.4rem/1 var(--titulo); }
 .lista-rank details { margin: .4rem 0 0; padding: 0; background: none; border: 0; }
+/* Bônus da Liga: a linha inteira abre o extrato de pontos. */
+.lista-bonus li > details { margin: 0; }
+.lista-bonus ol > li { display: block; padding: 0; }
+.lista-bonus ol summary { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: .7rem; min-height: 48px; padding: .5rem 0; }
+.lista-bonus em { font-style: normal; color: var(--verde-claro); }
+.lista-bonus .ganha .pos { background: var(--ouro); }
+.bonus-total { text-align: right; }
+.bonus-total b { display: block; font: 400 1.4rem/1 var(--titulo); }
+.bonus-total small, .lista-bonus .pontos small { font: 700 .82rem/1.35 var(--corpo); color: var(--texto-3); }
+.lista-bonus .pontos { margin: 0 0 .8rem; padding: .2rem .9rem; background: var(--noite-2); border-radius: 10px; }
+.lista-bonus .pontos li { display: flex; padding: .5rem 0; }
 .conquistas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; align-items: start; }
 .medalha { margin: 0; }
 .medalha summary { display: flex; align-items: center; gap: .7rem; min-height: 48px; }
