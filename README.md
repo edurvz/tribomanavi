@@ -8,12 +8,12 @@ função da Vercel (`api/dados.py`), guardados por no máximo 5 min.
 | Arquivo | O que tem |
 |---|---|
 | `index.html` | banner do clã, guerra agora, guerras do clã, próximos eventos, destaques, avisos |
-| `entrar.html` | tag (copiar), abrir no jogo, requisitos, botão WhatsApp do líder |
-| `guerra.html` | placar, bases inimigas que faltam 3★, quem não atacou, escalação, histórico, regras |
+| `entrar.html` | tag (copiar), abrir no jogo, requisitos, vagas abertas, por que entrar, botão WhatsApp do líder |
+| `guerra.html` | placar, bases inimigas que faltam 3★, quem não atacou, quem atacou quem (com espelho), quem está dentro da guerra, histórico, regras |
 | `liga.html` | CWL: tabela do grupo, nossas rodadas, regras de escalação e bônus |
-| `eventos.html` | Raid, CWL, Jogos do Clã, fim da temporada (contagem regressiva), último Raid |
-| `membros.html` | tabela ordenável com ícone do CV, liga e doações + destaques |
-| `sobre.html` | regras, liderança (automática), FAQ, glossário |
+| `eventos.html` | Raid, CWL, Jogos do Clã, fim da temporada (contagem regressiva), último Raid, Raids anteriores e participação |
+| `membros.html` | tabela ordenável com ícone do CV, liga e doações + destaques; toque no nome abre o perfil |
+| `sobre.html` | história do clã, regras, liderança (automática), FAQ, glossário |
 
 ## Como funciona
 
@@ -40,7 +40,7 @@ Nada precisa estar instalado no seu PC.
 Procure por `[PREENCHER` nos arquivos:
 
 - `index.html`: avisos da liderança
-- `entrar.html`: outros requisitos, "por que entrar"; botão WhatsApp já aponta para o líder (14) 99715-8695
+- `entrar.html`: outros requisitos; botão WhatsApp já aponta para o líder (14) 99715-8695
 - `liga.html`: quem joga a CWL e regra das medalhas bônus
 - `sobre.html`: regras da casa e respostas do FAQ
 

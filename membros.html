@@ -17,10 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="css/site.css?v=18">
+  <link rel="stylesheet" href="css/site.css?v=19">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/site.js?v=18" defer></script>
+  <script src="js/site.js?v=19" defer></script>
 </head>
 <body data-pagina="membros">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -51,7 +51,7 @@
     </section>
     <section aria-labelledby="t-lista">
       <h2 id="t-lista">Lista do clã</h2>
-      <p class="nota">Toque no título de uma coluna para ordenar.</p>
+      <p class="nota">Toque no nome para ver o perfil, ou no título de uma coluna para ordenar.</p>
       <div class="rolagem"><table id="membros" class="tabela-membros">
         <thead><tr>
           <th scope="col">Pos.</th>
@@ -64,10 +64,11 @@
         <tbody></tbody>
       </table></div>
     </section>
+    <dialog id="perfil" class="painel perfil" aria-labelledby="perfil-nome"></dialog>
   </main>
   <footer class="rodape">
     <img src="assets/mascara-512.webp" alt="" width="54" height="72">
-    <p>Tribo Manavi · tag #2R2RV022J · dados do jogo atualizados automaticamente a cada 30 min.</p>
+    <p>Tribo Manavi · tag #2R2RV022J · dados do jogo atualizados automaticamente a cada 5 min.</p>
     <p>Este material não é oficial e não é endossado pela Supercell. Para mais informações, consulte a
       <a href="https://www.supercell.com/fan-content-policy">Política de Conteúdo dos Fãs da Supercell</a>.</p>
   </footer>

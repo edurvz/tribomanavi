@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS on Vercel (repo github.com/edurvz/tribomanavi, uploaded through GitHub web). Live data comes from `dados.json`, written every 30 min by GitHub Actions (`ferramentas/atualizar_dados.py`, Python stdlib, official Clash of Clans API via the RoyaleAPI proxy). No build step. GSAP allowed.
+Static HTML/CSS/JS on Vercel (repo github.com/edurvz/tribomanavi, uploaded through GitHub web). Live data comes from the Vercel function `api/dados.py` (5 min cache), with `dados.json` from GitHub Actions as fallback (`ferramentas/atualizar_dados.py`, Python stdlib, official Clash of Clans API via the RoyaleAPI proxy). No build step. GSAP allowed.
 
 ## Users
 

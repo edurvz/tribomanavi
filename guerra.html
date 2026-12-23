@@ -17,10 +17,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="css/site.css?v=18">
+  <link rel="stylesheet" href="css/site.css?v=19">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/site.js?v=18" defer></script>
+  <script src="js/site.js?v=19" defer></script>
 </head>
 <body data-pagina="guerra">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -74,11 +74,18 @@
     </div>
 
     <section aria-labelledby="t-escalacao">
-      <h2 id="t-escalacao">Escalação e ataques</h2>
+      <h2 id="t-escalacao">Quem atacou quem</h2>
+      <p class="sub" id="nota-espelho" hidden>O 1º ataque deve ser no espelho. O jogo não informa a hora de cada ataque, então "fora do espelho" pode ser um ataque livre das últimas 12 horas.</p>
       <div class="rolagem"><table id="guerra-jogadores">
         <thead><tr><th scope="col">Base</th><th scope="col">Jogador</th><th scope="col">CV</th><th scope="col">Ataques</th><th scope="col">Resultado</th></tr></thead>
         <tbody></tbody>
       </table></div>
+    </section>
+
+    <section aria-labelledby="t-disp">
+      <h2 id="t-disp">Quem está dentro da guerra</h2>
+      <p class="sub">É a preferência que cada um marcou no próprio perfil do jogo.</p>
+      <div id="disponiveis" class="disponiveis"></div>
     </section>
 
     <section aria-labelledby="t-hist">
@@ -112,7 +119,7 @@
   </main>
   <footer class="rodape">
     <img src="assets/mascara-512.webp" alt="" width="54" height="72">
-    <p>Tribo Manavi · tag #2R2RV022J · dados do jogo atualizados automaticamente a cada 30 min.</p>
+    <p>Tribo Manavi · tag #2R2RV022J · dados do jogo atualizados automaticamente a cada 5 min.</p>
     <p>Este material não é oficial e não é endossado pela Supercell. Para mais informações, consulte a
       <a href="https://www.supercell.com/fan-content-policy">Política de Conteúdo dos Fãs da Supercell</a>.</p>
   </footer>
