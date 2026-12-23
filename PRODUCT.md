@@ -34,11 +34,13 @@ Clan focus is war and events: regular wars, the Clan War League (CWL), Raid Week
 - Clan tag `#2R2RV022J`. Live from the API: clan level, war league, members (TH, role, trophies, donations), current war (both sides, attacks, enemy clan badge), war log, CWL group and rounds, last Raid, highlights (top donor, war MVP).
 - Not in the API: Clan Games points. Event dates are computed from game rules and labelled approximate.
 - API league names arrive in English and need translating.
-- Pages: index, entrar, guerra, eventos, membros, sobre.
+- Also not in the API: time of each attack, per-player past wars, participants of older Raids. These are recorded by us in the database (Upstash Redis) from the day it is connected.
+- Interactive: "Quem é você?", war map, score simulator, target reservation (members only, proven by the in-game API token), player card, monthly ranking, achievements.
+- Pages: index, entrar, guerra, liga, eventos, membros, sobre.
 
 ## Brand Commitments
 
-- Clan logo: tribal warrior with crystal staff and coin bag, gold shield frame, purple background (`assets/logo-*.webp`). Colors from the logo: deep purple, gold, magenta, violet glow.
+- Clan logo: tribal mask with feather headdress (`assets/mascara-*`). Colors: black #0D0D0D, white #FFFFFF, orange #FF5A1F. Titles in Lilita One, one colour, no duplicated shadow text.
 - The user's binding direction: everything should feel like Clash of Clans itself: buttons, fonts, panels, icons.
 - Official Supercell art is allowed under the Supercell Fan Content Policy: non-commercial, art not altered or recolored, disclaimer on every page footer, no game name in the domain. Icons come from fankit.supercell.com.
 

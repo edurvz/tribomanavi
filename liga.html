@@ -17,10 +17,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="css/site.css?v=19">
+  <link rel="stylesheet" href="css/site.css?v=20">
+  <link rel="stylesheet" href="css/interativo.css?v=20">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/site.js?v=19" defer></script>
+  <script src="js/interativo.js?v=20" defer></script>
+  <script src="js/site.js?v=20" defer></script>
 </head>
 <body data-pagina="liga">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -64,10 +66,37 @@
 
     <section aria-labelledby="t-bonus">
       <h2 id="t-bonus">Regras da Liga e bônus</h2>
-      <div class="duas">
-        <div class="painel"><h3>Quem joga a CWL</h3><p class="preencher">[PREENCHER: como a liderança escolhe quem entra na escalação da Liga]</p></div>
-        <div class="painel"><h3>Quem leva as medalhas bônus</h3><p class="preencher">[PREENCHER: regra de pontuação do clã para dividir as medalhas bônus]</p></div>
+      <p>As medalhas bônus são divididas por pontos, contados por guerra da Liga.</p>
+      <div class="regras">
+        <div class="painel">
+          <h3>Ataque</h3>
+          <ul class="pontos">
+            <li><span>3 estrelas no espelho com CV superior</span> <b>+5<small> pontos</small></b></li>
+            <li><span>3 estrelas em CV igual, ou 2 estrelas em CV superior</span> <b>+4<small> pontos</small></b></li>
+            <li><span>2 estrelas no espelho com CV igual</span> <b>+2<small> pontos</small></b></li>
+            <li class="perde"><span>Atacar CV acima do seu espelho sem autorização da liderança</span> <b>−2<small> pontos</small></b></li>
+            <li class="perde"><span>Ataque perdido (ou saída da fila de bônus)</span> <b>−5<small> pontos</small></b></li>
+          </ul>
+        </div>
+        <div class="painel">
+          <h3>Defesa</h3>
+          <ul class="pontos">
+            <li><span>Defesa perfeita: 3 estrelas pretas</span> <b>+6<small> pontos</small></b></li>
+            <li><span>Ótima defesa: 2 estrelas pretas</span> <b>+4<small> pontos</small></b></li>
+            <li><span>Boa defesa: 1 estrela preta</span> <b>+2<small> pontos</small></b></li>
+          </ul>
+        </div>
+        <div class="painel">
+          <h3>Participação</h3>
+          <ul class="pontos">
+            <li><span>Estar no grupo do WhatsApp</span> <b>+3<small> pontos</small></b></li>
+            <li><span>Doar nos castelos de defesa, por dia que doou</span> <b>+2<small> pontos</small></b></li>
+            <li><span>Cobrar no chat e no grupo do WhatsApp quem não atacou, por dia</span> <b>+1<small> ponto</small></b></li>
+          </ul>
+        </div>
       </div>
+      <h3>Quem joga a CWL</h3>
+      <p class="preencher">[PREENCHER: como a liderança escolhe quem entra na escalação da Liga]</p>
     </section>
   </main>
   <footer class="rodape">

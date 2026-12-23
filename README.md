@@ -26,6 +26,16 @@ função da Vercel (`api/dados.py`), guardados por no máximo 5 min.
 
 Nada precisa estar instalado no seu PC.
 
+## Partes interativas
+
+- `js/interativo.js` e `css/interativo.css`: "Quem é você?", mapa da guerra, simulador, reserva de alvo,
+  perfil, cartão do jogador, ranking do mês e conquistas.
+- `api/alvos.py`: reserva de alvo. O membro confirma quem é com o código temporário do próprio jogo.
+- `ferramentas/mes.py`: ranking e conquistas. **As regras (1000 doações, 3 guerras seguidas etc.) ficam no topo do arquivo.**
+- `ferramentas/banco.py`: conversa com o banco. Sem banco, a reserva não aparece e o ranking fica esperando; o resto funciona.
+- Testar tudo no PC, com dados falsos: `python ferramentas/servidor_teste.py` e abrir http://localhost:6291
+  (código do jogo no teste: `teste123`).
+
 ## Configurar (uma vez só)
 
 1. Em **developer.clashofclans.com**, crie a conta e uma chave (Create New Key).
@@ -34,6 +44,8 @@ Nada precisa estar instalado no seu PC.
    Nome: `COC_TOKEN`. Valor: a chave. **Nunca** cole a chave em arquivo ou chat.
 3. Aba Actions → "Atualizar dados do clã" → **Run workflow** para a primeira rodada.
 4. Conecte o repositório na Vercel (sem build, raiz do projeto).
+5. Banco: na Vercel, projeto → **Storage** → Create Database → **Upstash for Redis** (plano grátis) → conectar ao projeto.
+   As variáveis entram sozinhas. Depois: Deployments → último → **Redeploy**.
 
 ## O que preencher
 
@@ -41,7 +53,7 @@ Procure por `[PREENCHER` nos arquivos:
 
 - `index.html`: avisos da liderança
 - `entrar.html`: outros requisitos; botão WhatsApp já aponta para o líder (14) 99715-8695
-- `liga.html`: quem joga a CWL e regra das medalhas bônus
+- `liga.html`: quem joga a CWL (a tabela de pontos do bônus já está lá)
 - `sobre.html`: regras da casa e respostas do FAQ
 
 ## Testar sem a chave

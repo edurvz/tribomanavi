@@ -1,5 +1,7 @@
 {
   "functions": {
-    "api/dados.py": { "maxDuration": 60 }
-  }
+    "api/dados.py": { "maxDuration": 60 },
+    "api/alvos.py": { "maxDuration": 30 }
+  },
+  "crons": [{ "path": "/api/dados", "schedule": "0 9 * * *" }]
 }
