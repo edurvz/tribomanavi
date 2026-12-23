@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T04:53:12Z",
+ "atualizado": "2026-12-23T05:05:56Z",
  "cla": {
   "nome": "Tribo Manavi (exemplo)",
   "tag": "#2R2RV022J",
@@ -50,8 +50,6 @@
    "perfil": {
     "querGuerra": false,
     "estrelasGuerra": 999,
-    "ataquesVencidos": 9,
-    "defesasVencidas": 1,
     "recordeTrofeus": 5009,
     "herois": [
      {
@@ -83,8 +81,6 @@
    "perfil": {
     "querGuerra": true,
     "estrelasGuerra": 888,
-    "ataquesVencidos": 8,
-    "defesasVencidas": 1,
     "recordeTrofeus": 5008,
     "herois": [
      {
@@ -116,8 +112,6 @@
    "perfil": {
     "querGuerra": true,
     "estrelasGuerra": 777,
-    "ataquesVencidos": 7,
-    "defesasVencidas": 1,
     "recordeTrofeus": 5007,
     "herois": [
      {
@@ -149,8 +143,6 @@
    "perfil": {
     "querGuerra": false,
     "estrelasGuerra": 666,
-    "ataquesVencidos": 6,
-    "defesasVencidas": 1,
     "recordeTrofeus": 5006,
     "herois": [
      {
@@ -182,8 +174,6 @@
    "perfil": {
     "querGuerra": true,
     "estrelasGuerra": 555,
-    "ataquesVencidos": 5,
-    "defesasVencidas": 1,
     "recordeTrofeus": 5005,
     "herois": [
      {
@@ -215,8 +205,6 @@
    "perfil": {
     "querGuerra": true,
     "estrelasGuerra": 444,
-    "ataquesVencidos": 4,
-    "defesasVencidas": 1,
     "recordeTrofeus": 5004,
     "herois": [
      {
@@ -248,8 +236,6 @@
    "perfil": {
     "querGuerra": false,
     "estrelasGuerra": 333,
-    "ataquesVencidos": 3,
-    "defesasVencidas": 1,
     "recordeTrofeus": 5003,
     "herois": [
      {
@@ -281,8 +267,6 @@
    "perfil": {
     "querGuerra": true,
     "estrelasGuerra": 222,
-    "ataquesVencidos": 2,
-    "defesasVencidas": 1,
     "recordeTrofeus": 5002,
     "herois": [
      {
@@ -314,8 +298,6 @@
    "perfil": {
     "querGuerra": true,
     "estrelasGuerra": 111,
-    "ataquesVencidos": 1,
-    "defesasVencidas": 1,
     "recordeTrofeus": 5001,
     "herois": [
      {
@@ -333,31 +315,31 @@
   }
  ],
  "guerra": {
+  "id": "#RCL:2026-12-21T23:17:56Z",
   "estado": "inWar",
   "tipo": "normal",
   "tamanho": 10,
   "ataquesPorMembro": 2,
-  "preparacao": "2026-12-21T23:05:12Z",
-  "inicio": "2026-12-22T22:05:12Z",
-  "fim": "2026-12-23T22:05:12Z",
+  "preparacao": "2026-12-21T23:17:56Z",
+  "inicio": "2026-12-22T22:17:56Z",
+  "fim": "2026-12-23T22:17:56Z",
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
-   "estrelas": 14,
+   "estrelas": 15,
    "destruicao": 71.2,
-   "ataques": 7,
+   "ataques": 8,
    "brasao": null
   },
   "eles": {
    "nome": "Clã Rival",
-   "tag": "#RCLÃ",
-   "estrelas": 12,
+   "tag": "#RCL",
+   "estrelas": 14,
    "destruicao": 65.0,
-   "ataques": 8,
+   "ataques": 6,
    "brasao": null
   },
   "faltam": [
-   "Jogador 1",
    "Jogador 2",
    "Jogador 3",
    "Jogador 4",
@@ -370,6 +352,7 @@
   ],
   "jogadores": [
    {
+    "tag": "#P1",
     "nome": "Jogador 1",
     "cv": 15,
     "posicao": 1,
@@ -382,10 +365,22 @@
        "posicao": 1
       },
       "espelho": true
+     },
+     {
+      "estrelas": 2,
+      "destruicao": 90,
+      "alvo": {
+       "nome": "Inimigo 6",
+       "posicao": 6
+      },
+      "espelho": null
      }
-    ]
+    ],
+    "sofreu": 3,
+    "sofreuDestruicao": 100
    },
    {
+    "tag": "#P2",
     "nome": "Jogador 2",
     "cv": 15,
     "posicao": 2,
@@ -399,9 +394,12 @@
       },
       "espelho": true
      }
-    ]
+    ],
+    "sofreu": 2,
+    "sofreuDestruicao": 74
    },
    {
+    "tag": "#P3",
     "nome": "Jogador 3",
     "cv": 15,
     "posicao": 3,
@@ -415,9 +413,12 @@
       },
       "espelho": true
      }
-    ]
+    ],
+    "sofreu": 1,
+    "sofreuDestruicao": 55
    },
    {
+    "tag": "#P4",
     "nome": "Jogador 4",
     "cv": 15,
     "posicao": 4,
@@ -431,9 +432,12 @@
       },
       "espelho": true
      }
-    ]
+    ],
+    "sofreu": 3,
+    "sofreuDestruicao": 100
    },
    {
+    "tag": "#P5",
     "nome": "Jogador 5",
     "cv": 15,
     "posicao": 5,
@@ -447,9 +451,12 @@
       },
       "espelho": false
      }
-    ]
+    ],
+    "sofreu": 3,
+    "sofreuDestruicao": 100
    },
    {
+    "tag": "#P6",
     "nome": "Jogador 6",
     "cv": 15,
     "posicao": 6,
@@ -463,9 +470,12 @@
       },
       "espelho": true
      }
-    ]
+    ],
+    "sofreu": 2,
+    "sofreuDestruicao": 81
    },
    {
+    "tag": "#P7",
     "nome": "Jogador 7",
     "cv": 15,
     "posicao": 7,
@@ -479,25 +489,36 @@
       },
       "espelho": true
      }
-    ]
+    ],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
+    "tag": "#P8",
     "nome": "Jogador 8",
     "cv": 15,
     "posicao": 8,
-    "ataques": []
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
+    "tag": "#P9",
     "nome": "Jogador 9",
     "cv": 15,
     "posicao": 9,
-    "ataques": []
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
+    "tag": "#P10",
     "nome": "Jogador 10",
     "cv": 15,
     "posicao": 10,
-    "ataques": []
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    }
   ],
   "bases": [
@@ -506,77 +527,147 @@
     "cv": 15,
     "posicao": 1,
     "estrelas": 3,
-    "destruicao": 100
+    "destruicao": 100,
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100,
+      "alvo": {
+       "nome": "Jogador 1",
+       "posicao": 1
+      },
+      "espelho": null
+     }
+    ]
    },
    {
     "nome": "Inimigo 2",
     "cv": 15,
     "posicao": 2,
     "estrelas": 3,
-    "destruicao": 100
+    "destruicao": 100,
+    "ataques": [
+     {
+      "estrelas": 2,
+      "destruicao": 74,
+      "alvo": {
+       "nome": "Jogador 2",
+       "posicao": 2
+      },
+      "espelho": null
+     }
+    ]
    },
    {
     "nome": "Inimigo 3",
     "cv": 15,
     "posicao": 3,
     "estrelas": 3,
-    "destruicao": 100
+    "destruicao": 100,
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100,
+      "alvo": {
+       "nome": "Jogador 4",
+       "posicao": 4
+      },
+      "espelho": null
+     }
+    ]
    },
    {
     "nome": "Inimigo 4",
     "cv": 15,
     "posicao": 4,
     "estrelas": 2,
-    "destruicao": 80
+    "destruicao": 80,
+    "ataques": [
+     {
+      "estrelas": 1,
+      "destruicao": 55,
+      "alvo": {
+       "nome": "Jogador 3",
+       "posicao": 3
+      },
+      "espelho": null
+     }
+    ]
    },
    {
     "nome": "Inimigo 5",
     "cv": 15,
     "posicao": 5,
     "estrelas": 2,
-    "destruicao": 80
+    "destruicao": 80,
+    "ataques": [
+     {
+      "estrelas": 2,
+      "destruicao": 81,
+      "alvo": {
+       "nome": "Jogador 6",
+       "posicao": 6
+      },
+      "espelho": null
+     }
+    ]
    },
    {
     "nome": "Inimigo 6",
     "cv": 15,
     "posicao": 6,
     "estrelas": 2,
-    "destruicao": 80
+    "destruicao": 80,
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100,
+      "alvo": {
+       "nome": "Jogador 5",
+       "posicao": 5
+      },
+      "espelho": null
+     }
+    ]
    },
    {
     "nome": "Inimigo 7",
     "cv": 15,
     "posicao": 7,
     "estrelas": 2,
-    "destruicao": 80
+    "destruicao": 80,
+    "ataques": []
    },
    {
     "nome": "Inimigo 8",
     "cv": 15,
     "posicao": 8,
     "estrelas": 0,
-    "destruicao": 0
+    "destruicao": 0,
+    "ataques": []
    },
    {
     "nome": "Inimigo 9",
     "cv": 15,
     "posicao": 9,
     "estrelas": 0,
-    "destruicao": 0
+    "destruicao": 0,
+    "ataques": []
    },
    {
     "nome": "Inimigo 10",
     "cv": 15,
     "posicao": 10,
     "estrelas": 0,
-    "destruicao": 0
+    "destruicao": 0,
+    "ataques": []
    }
   ]
  },
  "historico": [
   {
    "resultado": "win",
-   "fim": "2026-12-21T05:05:12Z",
+   "fim": "2026-12-21T05:17:56Z",
    "tamanho": 15,
    "adversario": "Outro Clã",
    "brasao": null,
@@ -706,19 +797,21 @@
  },
  "raid": {
   "estado": "ended",
-  "inicio": "2026-12-18T05:05:12Z",
-  "fim": "2026-12-21T05:05:12Z",
+  "inicio": "2026-12-18T05:17:56Z",
+  "fim": "2026-12-21T05:17:56Z",
   "ouro": 250000,
   "raids": 4,
   "ataques": 30,
   "participantes": [
    {
+    "tag": "#P2",
     "nome": "Jogador 2",
     "ataques": 6,
     "limite": 6,
     "ouro": 30000
    },
    {
+    "tag": "#P1",
     "nome": "Jogador 1",
     "ataques": 5,
     "limite": 6,
@@ -728,107 +821,333 @@
  },
  "raidsAnteriores": [
   {
-   "inicio": "2026-12-11T05:05:12Z",
-   "fim": "2026-12-14T05:05:12Z",
+   "inicio": "2026-12-11T05:17:56Z",
+   "fim": "2026-12-14T05:17:56Z",
    "ouro": 190000,
    "raids": 3,
-   "ataques": 18,
-   "participantes": 3
+   "ataques": 18
   },
   {
-   "inicio": "2026-12-04T05:05:12Z",
-   "fim": "2026-12-07T05:05:12Z",
+   "inicio": "2026-12-04T05:17:56Z",
+   "fim": "2026-12-07T05:17:56Z",
    "ouro": 180000,
    "raids": 3,
-   "ataques": 12,
-   "participantes": 2
+   "ataques": 12
   }
  ],
- "participacaoRaids": {
-  "total": 3,
-  "membros": [
-   {
-    "nome": "Jogador 2",
-    "cv": 14,
-    "raids": 3,
-    "ataques": 18,
-    "ouro": 50000
-   },
-   {
-    "nome": "Jogador 1",
-    "cv": 13,
-    "raids": 2,
-    "ataques": 11,
-    "ouro": 30000
-   },
-   {
-    "nome": "Jogador 3",
-    "cv": 15,
-    "raids": 1,
-    "ataques": 6,
-    "ouro": 10000
-   },
-   {
-    "nome": "Jogador 4",
-    "cv": 16,
-    "raids": 0,
-    "ataques": 0,
-    "ouro": 0
-   },
-   {
-    "nome": "Jogador 5",
-    "cv": 17,
-    "raids": 0,
-    "ataques": 0,
-    "ouro": 0
-   },
-   {
-    "nome": "Jogador 6",
-    "cv": 12,
-    "raids": 0,
-    "ataques": 0,
-    "ouro": 0
-   },
-   {
-    "nome": "Jogador 7",
-    "cv": 13,
-    "raids": 0,
-    "ataques": 0,
-    "ouro": 0
-   },
-   {
-    "nome": "Jogador 8",
-    "cv": 14,
-    "raids": 0,
-    "ataques": 0,
-    "ouro": 0
-   },
-   {
-    "nome": "Jogador 9",
-    "cv": 15,
-    "raids": 0,
-    "ataques": 0,
-    "ouro": 0
-   },
-   {
-    "nome": "Jogador 10",
-    "cv": 16,
-    "raids": 0,
-    "ataques": 0,
-    "ouro": 0
-   }
-  ]
- },
  "destaques": {
   "doador": {
    "nome": "Jogador 10",
    "doou": 400
   },
   "mvp": {
-   "nome": "Jogador 3",
-   "estrelas": 3,
-   "destruicao": 100
+   "nome": "Jogador 1",
+   "estrelas": 5,
+   "destruicao": 190
   }
+ },
+ "ranking": {
+  "mes": "2026-12",
+  "guerras": 4,
+  "jogadores": [
+   {
+    "tag": "#P10",
+    "nome": "Jogador 10",
+    "cv": 16,
+    "guerras": 4,
+    "estrelas": 19,
+    "tres": 3,
+    "media": 2.38,
+    "destruicao": 83,
+    "usados": 8,
+    "possiveis": 8
+   },
+   {
+    "tag": "#P8",
+    "nome": "Jogador 8",
+    "cv": 14,
+    "guerras": 4,
+    "estrelas": 19,
+    "tres": 3,
+    "media": 2.38,
+    "destruicao": 83,
+    "usados": 8,
+    "possiveis": 8
+   },
+   {
+    "tag": "#P5",
+    "nome": "Jogador 5",
+    "cv": 17,
+    "guerras": 4,
+    "estrelas": 19,
+    "tres": 3,
+    "media": 2.38,
+    "destruicao": 83,
+    "usados": 8,
+    "possiveis": 8
+   },
+   {
+    "tag": "#P4",
+    "nome": "Jogador 4",
+    "cv": 16,
+    "guerras": 4,
+    "estrelas": 19,
+    "tres": 3,
+    "media": 2.38,
+    "destruicao": 83,
+    "usados": 8,
+    "possiveis": 8
+   },
+   {
+    "tag": "#P2",
+    "nome": "Jogador 2",
+    "cv": 14,
+    "guerras": 4,
+    "estrelas": 19,
+    "tres": 3,
+    "media": 2.38,
+    "destruicao": 83,
+    "usados": 8,
+    "possiveis": 8
+   },
+   {
+    "tag": "#P1",
+    "nome": "Jogador 1",
+    "cv": 13,
+    "guerras": 4,
+    "estrelas": 19,
+    "tres": 3,
+    "media": 2.38,
+    "destruicao": 83,
+    "usados": 8,
+    "possiveis": 8
+   },
+   {
+    "tag": "#P9",
+    "nome": "Jogador 9",
+    "cv": 15,
+    "guerras": 4,
+    "estrelas": 18,
+    "tres": 2,
+    "media": 2.25,
+    "destruicao": 81,
+    "usados": 8,
+    "possiveis": 8
+   },
+   {
+    "tag": "#P6",
+    "nome": "Jogador 6",
+    "cv": 12,
+    "guerras": 4,
+    "estrelas": 18,
+    "tres": 2,
+    "media": 2.25,
+    "destruicao": 81,
+    "usados": 8,
+    "possiveis": 8
+   },
+   {
+    "tag": "#P3",
+    "nome": "Jogador 3",
+    "cv": 15,
+    "guerras": 4,
+    "estrelas": 18,
+    "tres": 2,
+    "media": 2.25,
+    "destruicao": 81,
+    "usados": 8,
+    "possiveis": 8
+   },
+   {
+    "tag": "#P7",
+    "nome": "Jogador 7",
+    "cv": 13,
+    "guerras": 4,
+    "estrelas": 11,
+    "tres": 3,
+    "media": 2.75,
+    "destruicao": 96,
+    "usados": 4,
+    "possiveis": 8
+   }
+  ]
+ },
+ "conquistas": [
+  {
+   "nome": "Mão aberta",
+   "regra": "Doou 1000 tropas ou mais na temporada",
+   "icone": "batalha",
+   "quem": [],
+   "historico": false,
+   "ativa": true
+  },
+  {
+   "nome": "Veterano de guerra",
+   "regra": "1000 estrelas de guerra na carreira",
+   "icone": "trofeu",
+   "quem": [],
+   "historico": false,
+   "ativa": true
+  },
+  {
+   "nome": "Lenda da tribo",
+   "regra": "2000 estrelas de guerra na carreira",
+   "icone": "taca",
+   "quem": [],
+   "historico": false,
+   "ativa": true
+  },
+  {
+   "nome": "Guerra perfeita",
+   "regra": "Todos os ataques da guerra com 3 estrelas",
+   "icone": "estrela",
+   "quem": [],
+   "historico": false,
+   "ativa": true
+  },
+  {
+   "nome": "Raid completo",
+   "regra": "Usou todos os ataques do último Raid",
+   "icone": "raid",
+   "quem": [
+    "#P2"
+   ],
+   "historico": false,
+   "ativa": true
+  },
+  {
+   "nome": "Sempre presente",
+   "regra": "3 guerras seguidas sem deixar ataque",
+   "icone": "guerra",
+   "quem": [
+    "#P1",
+    "#P10",
+    "#P2",
+    "#P3",
+    "#P4",
+    "#P5",
+    "#P6",
+    "#P8",
+    "#P9"
+   ],
+   "historico": true,
+   "ativa": true
+  },
+  {
+   "nome": "Fiel ao espelho",
+   "regra": "3 guerras seguidas com o 1º ataque no espelho",
+   "icone": "guerra",
+   "quem": [
+    "#P1",
+    "#P10",
+    "#P2",
+    "#P3",
+    "#P5",
+    "#P6",
+    "#P7",
+    "#P9"
+   ],
+   "historico": true,
+   "ativa": true
+  },
+  {
+   "nome": "Trituradora",
+   "regra": "5 ataques de 3 estrelas no mês",
+   "icone": "estrela",
+   "quem": [],
+   "historico": true,
+   "ativa": true
+  },
+  {
+   "nome": "Firme no Raid",
+   "regra": "Atacou em 3 Raids seguidos",
+   "icone": "raid",
+   "quem": [
+    "#P1",
+    "#P2",
+    "#P3",
+    "#P4",
+    "#P5",
+    "#P6"
+   ],
+   "historico": true,
+   "ativa": true
+  }
+ ],
+ "participacaoRaids": {
+  "total": 3,
+  "membros": [
+   {
+    "tag": "#P6",
+    "nome": "Jogador 6",
+    "cv": 12,
+    "raids": 3,
+    "ouro": 36000
+   },
+   {
+    "tag": "#P5",
+    "nome": "Jogador 5",
+    "cv": 17,
+    "raids": 3,
+    "ouro": 34500
+   },
+   {
+    "tag": "#P4",
+    "nome": "Jogador 4",
+    "cv": 16,
+    "raids": 3,
+    "ouro": 33000
+   },
+   {
+    "tag": "#P3",
+    "nome": "Jogador 3",
+    "cv": 15,
+    "raids": 3,
+    "ouro": 31500
+   },
+   {
+    "tag": "#P2",
+    "nome": "Jogador 2",
+    "cv": 14,
+    "raids": 3,
+    "ouro": 30000
+   },
+   {
+    "tag": "#P1",
+    "nome": "Jogador 1",
+    "cv": 13,
+    "raids": 3,
+    "ouro": 28500
+   },
+   {
+    "tag": "#P8",
+    "nome": "Jogador 8",
+    "cv": 14,
+    "raids": 2,
+    "ouro": 26000
+   },
+   {
+    "tag": "#P7",
+    "nome": "Jogador 7",
+    "cv": 13,
+    "raids": 2,
+    "ouro": 25000
+   },
+   {
+    "tag": "#P9",
+    "nome": "Jogador 9",
+    "cv": 15,
+    "raids": 1,
+    "ouro": 13500
+   },
+   {
+    "tag": "#P10",
+    "nome": "Jogador 10",
+    "cv": 16,
+    "raids": 0,
+    "ouro": 0
+   }
+  ]
  },
  "exemplo": true
 }

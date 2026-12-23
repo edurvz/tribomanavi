@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import atualizar_dados as A
+import mes
 
 TAG = A.TAG
 
@@ -47,7 +48,7 @@ def guerra_api(state, nos_primeiro=True, eles="Clã Rival"):
                              "order": i, "defenderTag": f"#E{4 if i == 5 else i}"}]
                 if i < 8 else []}
                for i in range(1, 11)]}
-    rival = {"tag": "#R" + eles[:3].upper().replace(" ", ""), "name": eles, "stars": 12, "destructionPercentage": 65.0,
+    rival = {"tag": "#R" + eles[:2].upper().strip(), "name": eles, "stars": 12, "destructionPercentage": 65.0,
              "attacks": 8, "members": [
                  {"tag": f"#E{i}", "name": f"Inimigo {i}", "townhallLevel": 15, "mapPosition": i,
                   **({"bestOpponentAttack": {"stars": 3 if i < 4 else 2, "destructionPercentage": 100 if i < 4 else 80}} if i < 8 else {})}
@@ -83,8 +84,8 @@ for semana, quem in ((1, (1, 2, 3)), (2, (2, 99))):  # 99 já saiu do clã
         "members": [{"tag": f"#P{i}", "name": f"Jogador {i}", "attacks": 6, "attackLimit": 5,
                      "bonusAttackLimit": 1, "capitalResourcesLooted": 10000} for i in quem]})
 
-PERFIS = {f"#P{i}": {"warPreference": "out" if i % 3 == 0 else "in", "warStars": i * 111, "attackWins": i,
-                     "defenseWins": 1, "bestTrophies": 5000 + i,
+PERFIS = {f"#P{i}": {"warPreference": "out" if i % 3 == 0 else "in", "warStars": i * 111, 
+                     "bestTrophies": 5000 + i,
                      "heroes": [{"name": "Barbarian King", "level": 70 + i, "maxLevel": 100, "village": "home"},
                                 {"name": "Archer Queen", "level": 72 + i, "maxLevel": 100, "village": "home"},
                                 {"name": "Battle Machine", "level": 30, "maxLevel": 35, "village": "builderBase"}]}
@@ -224,27 +225,105 @@ class Montar(unittest.TestCase):
         self.assertIsNone(p["#P2"])
         self.assertEqual(p["#P1"]["warStars"], 7)
 
-    def test_participacao_nos_raids(self):
-        d = self.dados()
-        self.assertEqual(len(d["raidsAnteriores"]), 2)
-        self.assertEqual(d["participacaoRaids"]["total"], 3)
-        p = {x["nome"]: x["raids"] for x in d["participacaoRaids"]["membros"]}
-        self.assertEqual((p["Jogador 2"], p["Jogador 1"], p["Jogador 3"], p["Jogador 4"]), (3, 2, 1, 0))
-        self.assertNotIn("Jogador 99", p)
+    def test_raids_anteriores(self):
+        self.assertEqual(len(self.dados()["raidsAnteriores"]), 2)
 
-    def test_raid_em_andamento_nao_conta_falta(self):
-        vivo = {"items": [dict(RAIDS["items"][0], state="ongoing")] + RAIDS["items"][1:]}
-        self.assertEqual(self.dados(raids=vivo)["participacaoRaids"]["total"], 2)
+    def test_mapa_tem_os_dois_lados(self):
+        w = guerra_api("inWar")
+        w["opponent"]["members"][1]["attacks"] = [
+            {"stars": 2, "destructionPercentage": 70, "order": 3, "defenderTag": "#P4"}]
+        w["clan"]["members"][3]["bestOpponentAttack"] = {"stars": 2, "destructionPercentage": 70}
+        g = self.dados(guerra=w)["guerra"]
+        self.assertEqual(g["bases"][1]["ataques"][0]["alvo"], {"nome": "Jogador 4", "posicao": 4})
+        self.assertEqual((g["jogadores"][3]["sofreu"], g["jogadores"][0]["sofreu"]), (2, 0))
+        self.assertRegex(g["id"], r"^#[0-9A-Z]+:.+Z$")
+
+
+def registro(dia, ataques, tipo="normal", final=True, por=2, mes_="12"):
+    return {"id": f"#X{dia}", "fim": f"2026-{mes_}-{dia:02d}T12:00:00Z", "tipo": tipo, "porMembro": por,
+            "final": final, "jogadores": ataques}
+
+
+class Mes(unittest.TestCase):
+    AGORA = "2026-12-20T12:00:00Z"
+
+    def dados(self, registros, raids):
+        d = A.montar(clan=CLAN, guerra=guerra_api("inWar"), historico=HISTORICO, liga=None, guerras_liga=[],
+                     raids=RAIDS, agora=self.AGORA, perfis=PERFIS)
+        return mes.completar(d, registros, raids, self.AGORA)
+
+    def quem(self, d, nome):
+        return next(c for c in d["conquistas"] if c["nome"] == nome)["quem"]
+
+    def test_mes_no_horario_de_brasilia(self):
+        self.assertEqual(mes.mes_de("2027-01-01T00:30:00Z"), "2026-12")
+        self.assertEqual(mes.mes_anterior("2027-01"), "2026-12")
+
+    def test_sem_banco(self):
+        d = self.dados(None, None)
+        self.assertIsNone(d["ranking"])
+        self.assertIsNone(d["participacaoRaids"])
+        self.assertFalse(next(c for c in d["conquistas"] if c["nome"] == "Sempre presente")["ativa"])
+        self.assertEqual(self.quem(d, "Raid completo"), ["#P2"])  # essa não depende do banco
+
+    def test_ranking(self):
+        cheio, meio = [[3, 100, True], [2, 80, None]], [[3, 100, False]]
+        regs = [registro(1, {"#P1": cheio, "#P2": meio, "#FORA": cheio}), registro(3, {"#P1": cheio, "#P2": meio}),
+                registro(5, {"#P1": cheio, "#P2": meio}, final=False),      # foto antes do fim: conta estrela, não falta
+                registro(28, {"#P2": cheio}, mes_="11"),                    # mês passado: fora do ranking
+                registro(25, {"#P2": cheio}, final=False)]                  # ainda rolando: fora
+        r = self.dados(regs, {})["ranking"]
+        self.assertEqual(r["guerras"], 3)
+        self.assertEqual([x["tag"] for x in r["jogadores"]], ["#P1", "#P2"])
+        self.assertEqual([(x["estrelas"], x["usados"], x["possiveis"]) for x in r["jogadores"]], [(15, 4, 4), (9, 2, 4)])
+        self.assertEqual(r["jogadores"][0]["media"], 2.5)
+
+    def test_conquistas_seguidas(self):
+        cheio = [[3, 100, True], [2, 80, None]]
+        regs = [registro(28, {"#P1": [], "#P2": cheio, "#P3": cheio}, mes_="11"), registro(1, {"#P1": cheio, "#P2": cheio}),
+                registro(3, {"#P1": cheio, "#P2": cheio}), registro(5, {"#P1": cheio, "#P2": [[3, 100, False], [3, 90, None]]})]
+        d = self.dados(regs, {})
+        self.assertEqual(self.quem(d, "Sempre presente"), ["#P1", "#P2"])  # a falta antiga do P1 já passou; P3 só jogou uma
+        self.assertEqual(self.quem(d, "Fiel ao espelho"), ["#P1"])
+
+    def test_participacao(self):
+        raids = {"2026-12-04T07:00:00Z": {"#P1": [6, 100], "#P2": [6, 50]}, "2026-12-11T07:00:00Z": {"#P1": [5, 100]},
+                 "2026-12-18T07:00:00Z": {"#P1": [1, 10], "#SAIU": [6, 9]}}
+        d = self.dados([], raids)
+        self.assertEqual(d["participacaoRaids"]["total"], 3)
+        self.assertEqual([(x["tag"], x["raids"]) for x in d["participacaoRaids"]["membros"][:2]], [("#P1", 3), ("#P2", 1)])
+        self.assertEqual(self.quem(d, "Firme no Raid"), ["#P1"])
 
 
 if __name__ == "__main__":
     if "--exemplo" in sys.argv:
+        guerra = guerra_api("inWar")
+        guerra["opponent"]["stars"], guerra["opponent"]["attacks"] = 0, 0
+        for i, (alvo, e, d) in enumerate([(1, 3, 100), (2, 2, 74), (4, 3, 100), (3, 1, 55), (6, 2, 81), (5, 3, 100)]):
+            guerra["opponent"]["members"][i]["attacks"] = [
+                {"stars": e, "destructionPercentage": d, "order": 20 + i, "defenderTag": f"#P{alvo}"}]
+            guerra["clan"]["members"][alvo - 1]["bestOpponentAttack"] = {"stars": e, "destructionPercentage": d}
+            guerra["opponent"]["stars"] += e
+            guerra["opponent"]["attacks"] += 1
+        # O segundo ataque do jogador 1 cobre a base 5.
+        guerra["clan"]["members"][0]["attacks"].append({"stars": 2, "destructionPercentage": 90, "order": 40, "defenderTag": "#E6"})
+        guerra["clan"]["stars"], guerra["clan"]["attacks"] = 15, 8
         liga = {"state": "inWar", "season": "2026-12",
                 "clans": [{"tag": TAG, "name": "Tribo Manavi"}] + [{"tag": "#R" + n, "name": n} for n in "ABCDEFG"],
                 "rounds": []}
-        d = A.montar(CLAN, guerra_api("inWar"), HISTORICO, liga,
+        d = A.montar(CLAN, guerra, HISTORICO, liga,
                      [guerra_api("warEnded", eles="A"), guerra_api("inWar", eles="B")],
                      RAIDS, (AGORA - timedelta(minutes=12)).strftime("%Y-%m-%dT%H:%M:%SZ"), PERFIS)
+        hoje = AGORA.strftime("%Y-%m-%dT%H:%M:%SZ")
+        regs = []
+        for n in range(4):
+            fim = (AGORA - timedelta(days=2 * n, minutes=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            regs.append({"id": f"#X{n}", "fim": fim, "tipo": "normal", "porMembro": 2, "final": True, "jogadores": {
+                f"#P{i}": [[3 if (i + n) % 3 else 2, 100 if (i + n) % 3 else 82, i % 4 != 0], [2, 71, None]][:1 if i == 7 else 2]
+                for i in range(1, 11)}})
+        raids = {f"2026-12-{dia:02d}T07:00:00Z": {f"#P{i}": [6, 9000 + i * 500] for i in range(1, ate)}
+                 for dia, ate in ((4, 9), (11, 7), (18, 10))}
+        mes.completar(d, regs, raids, hoje)
         d["exemplo"] = True
         out = Path(__file__).parent / "exemplo.json"
         out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
