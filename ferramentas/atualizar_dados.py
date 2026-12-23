@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import banco  # noqa: E402
+import bonus  # noqa: E402
 import mes  # noqa: E402
 
 TAG = "#2R2RV022J"
@@ -404,7 +405,14 @@ def coletar(token):
     except (OSError, ValueError, banco.Erro) as e:  # o banco nunca pode derrubar o site
         logging.warning("histórico do mês indisponível: %s", e)
         registros, raids_guardados = None, None
-    return mes.completar(dados, registros, raids_guardados, agora)
+    mes.completar(dados, registros, raids_guardados, agora)
+    cwl = {g["id"]: bonus.registro(g, resultado(g) == "win") for g in guerras[1:] if g["estado"] in ("inWar", "warEnded")}
+    try:
+        dados["bonus"] = bonus.montar(dados["membros"], dados["cla"]["liga"], liga, cwl, agora)
+    except (OSError, ValueError, banco.Erro) as e:
+        logging.warning("bônus da Liga indisponível: %s", e)
+        dados["bonus"] = None
+    return dados
 
 
 def main():

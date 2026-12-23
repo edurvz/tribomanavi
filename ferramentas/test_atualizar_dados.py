@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import atualizar_dados as A
+import bonus
 import mes
 
 TAG = A.TAG
@@ -295,6 +296,88 @@ class Mes(unittest.TestCase):
         self.assertEqual(self.quem(d, "Firme no Raid"), ["#P1"])
 
 
+def jogo(estrelas=None, cv_alvo=15, espelho=True, sofreu=None, cv=15, cv_espelho=15):
+    return {"nome": "x", "cv": cv, "cvEspelho": cv_espelho, "sofreu": sofreu,
+            "ataque": None if estrelas is None else {"estrelas": estrelas, "destruicao": 90, "cv": cv_alvo, "espelho": espelho}}
+
+
+def rodada(jogadores, final=True, venceu=False, tamanho=15):
+    return {"fim": "2027-01-03T12:00:00Z", "final": final, "venceu": venceu, "tamanho": tamanho, "jogadores": jogadores}
+
+
+class Bonus(unittest.TestCase):
+    MEMBROS = [{"tag": f"#P{i}", "nome": f"J{i}", "cv": 15, "doou": 0} for i in range(1, 5)]
+
+    def pontos(self, j, final=True):
+        return sum(bonus.PONTOS[r] for r in bonus.regras_da_guerra(j, final))
+
+    def test_tabela_de_pontos(self):
+        for esperado, j in [
+            (5, jogo(3, 16, cv_espelho=16)), (4, jogo(3, 16, espelho=False)), (4, jogo(3)), (4, jogo(3, espelho=False)),
+            (2, jogo(3, 14)), (4, jogo(2, 16, cv_espelho=16)), (2, jogo(2, 16, espelho=False)), (2, jogo(2)),
+            (0, jogo(2, 14)), (0, jogo(1)), (-2, jogo(1, 16, espelho=False)), (-5, jogo()),
+            (10, jogo(3, sofreu=0)), (8, jogo(3, sofreu=1)), (6, jogo(3, sofreu=2)), (4, jogo(3, sofreu=3)),
+        ]:
+            self.assertEqual(self.pontos(j), esperado, j)
+
+    def test_guerra_rolando_nao_da_falta_nem_defesa(self):
+        self.assertEqual(self.pontos(jogo(sofreu=0), final=False), 0)
+        self.assertEqual(self.pontos(jogo(3, sofreu=0), final=False), 4)
+
+    def test_registro_da_guerra(self):
+        w = guerra_api("warEnded")
+        w["attacksPerMember"] = 1
+        w["opponent"]["members"][0]["attacks"] = [{"stars": 0, "destructionPercentage": 0, "order": 1, "defenderTag": "#P9"}]
+        r = bonus.registro(A.montar_guerra(w, "cwl"), True)["jogadores"]
+        self.assertEqual((r["#P9"]["sofreu"], r["#P8"]["sofreu"]), (0, None))  # atacada com 0 estrela x nunca atacada
+        self.assertTrue(r["#P1"]["ataque"]["espelho"])
+        self.assertFalse(r["#P5"]["ataque"]["espelho"])
+        self.assertIsNone(r["#P8"]["ataque"])
+
+    def test_doacoes_com_contador_zerando(self):
+        self.assertEqual(bonus.doado([{"#P1": 500}, {"#P1": 700, "#P2": 90}, {"#P1": 50, "#P2": 100}]), {"#P1": 250, "#P2": 10})
+        self.assertEqual(bonus.doado([{"#P1": 500}]), {})
+
+    def test_vagas(self):
+        g = [rodada({}, venceu=True), rodada({}, venceu=True), rodada({})]
+        self.assertEqual(bonus.vagas("Crystal League III", g), 4)
+        self.assertEqual(bonus.vagas("Master League I", [rodada({}, tamanho=30)]), 6)
+        self.assertIsNone(bonus.vagas("Unranked", g))
+
+    def test_ganhadores(self):
+        g = [rodada({"#P1": jogo(3), "#P2": jogo(3, sofreu=0), "#P3": jogo(), "#SAIU": jogo(3, sofreu=0)})]
+        b = bonus.calcular(self.MEMBROS, "2027-01", "Crystal League III", g, [{"#P1": 0}, {"#P1": 5000}], True)
+        self.assertEqual([(x["tag"], x["pontos"], x["ganha"]) for x in b["jogadores"]],
+                         [("#P1", 14, True), ("#P2", 13, True), ("#P3", -5, False)])  # 4 + 3 sem falta + teto de 7
+        so_faltas = bonus.calcular(self.MEMBROS, "2027-01", "Crystal League III", [rodada({"#P3": jogo()})], [], True)
+        self.assertFalse(so_faltas["jogadores"][0]["ganha"])  # sobra bônus, mas quem está negativo não leva
+
+    def test_empate_por_estrelas(self):
+        g = [rodada({"#P1": jogo(2, 16, cv_espelho=16), "#P2": jogo(3)})]
+        b = bonus.calcular(self.MEMBROS, "2027-01", None, g, [], False)
+        self.assertEqual([x["tag"] for x in b["jogadores"]], ["#P2", "#P1"])
+
+    def test_banco_guarda_a_liga_ate_o_fim(self):
+        from servidor_teste import BancoFalso
+        b, originais = BancoFalso(), (bonus.banco.ativo, bonus.banco.comandos)
+        bonus.banco.ativo, bonus.banco.comandos = (lambda: True), b.comandos
+        try:
+            viva = {"season": "2027-01", "state": "inWar", "rounds": [{"warTags": ["#A"]}, {"warTags": ["#0"]}]}
+            m = [dict(self.MEMBROS[0], doou=100)]
+            bonus.montar(m, "Crystal League III", viva, {"a": rodada({"#P1": jogo(3)}, final=False)}, "2027-01-02T12:00:00Z")
+            m[0]["doou"] = 350
+            r = bonus.montar(m, "Crystal League III", viva, {"a": rodada({"#P1": jogo(3)}, venceu=True)}, "2027-01-04T12:00:00Z")
+            self.assertEqual((r["encerrada"], r["vagas"], r["jogadores"][0]["pontos"]), (False, 3, 6))
+            # A API esqueceu a Liga e o clã subiu: o resultado e as vagas continuam os da temporada jogada.
+            m[0]["doou"] = 9999
+            r = bonus.montar(m, "Master League III", None, {}, "2027-02-01T00:30:00Z")
+            self.assertEqual((r["temporada"], r["encerrada"], r["vagas"], r["jogadores"][0]["pontos"]), ("2027-01", True, 3, 9))
+            nova = {"season": "2027-02", "state": "preparation", "rounds": [{"warTags": ["#0"]}]}
+            self.assertIsNone(bonus.montar(m, "Master League III", nova, {}, "2027-02-01T12:00:00Z"))
+        finally:
+            bonus.banco.ativo, bonus.banco.comandos = originais
+
+
 if __name__ == "__main__":
     if "--exemplo" in sys.argv:
         guerra = guerra_api("inWar")
@@ -324,6 +407,10 @@ if __name__ == "__main__":
         raids = {f"2026-12-{dia:02d}T07:00:00Z": {f"#P{i}": [6, 9000 + i * 500] for i in range(1, ate)}
                  for dia, ate in ((4, 9), (11, 7), (18, 10))}
         mes.completar(d, regs, raids, hoje)
+        cwl = [rodada({f"#P{i}": jogo(None if (i, n) == (9, 2) else 3 if (i + n) % 3 else 2, 14 + (i * n) % 3, i % 4 != 0,
+                                      [None, 0, 1, 2, 3][(i * 2 + n) % 5]) for i in range(1, 11)}, final=n < 4, venceu=n in (0, 2)) for n in range(5)]
+        d["bonus"] = bonus.calcular(d["membros"], "2026-12", "Crystal League I", cwl,
+                                    [{f"#P{i}": 0 for i in range(1, 11)}, {f"#P{i}": i * 90 for i in range(1, 11)}], False)
         d["exemplo"] = True
         out = Path(__file__).parent / "exemplo.json"
         out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")

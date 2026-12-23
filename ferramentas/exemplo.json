@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T05:05:56Z",
+ "atualizado": "2026-12-23T17:03:31Z",
  "cla": {
   "nome": "Tribo Manavi (exemplo)",
   "tag": "#2R2RV022J",
@@ -315,14 +315,14 @@
   }
  ],
  "guerra": {
-  "id": "#RCL:2026-12-21T23:17:56Z",
+  "id": "#RCL:2026-12-22T11:15:31Z",
   "estado": "inWar",
   "tipo": "normal",
   "tamanho": 10,
   "ataquesPorMembro": 2,
-  "preparacao": "2026-12-21T23:17:56Z",
-  "inicio": "2026-12-22T22:17:56Z",
-  "fim": "2026-12-23T22:17:56Z",
+  "preparacao": "2026-12-22T11:15:31Z",
+  "inicio": "2026-12-23T10:15:31Z",
+  "fim": "2026-12-24T10:15:31Z",
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
@@ -667,7 +667,7 @@
  "historico": [
   {
    "resultado": "win",
-   "fim": "2026-12-21T05:17:56Z",
+   "fim": "2026-12-21T17:15:31Z",
    "tamanho": 15,
    "adversario": "Outro Clã",
    "brasao": null,
@@ -797,8 +797,8 @@
  },
  "raid": {
   "estado": "ended",
-  "inicio": "2026-12-18T05:17:56Z",
-  "fim": "2026-12-21T05:17:56Z",
+  "inicio": "2026-12-18T17:15:31Z",
+  "fim": "2026-12-21T17:15:31Z",
   "ouro": 250000,
   "raids": 4,
   "ataques": 30,
@@ -821,15 +821,15 @@
  },
  "raidsAnteriores": [
   {
-   "inicio": "2026-12-11T05:17:56Z",
-   "fim": "2026-12-14T05:17:56Z",
+   "inicio": "2026-12-11T17:15:31Z",
+   "fim": "2026-12-14T17:15:31Z",
    "ouro": 190000,
    "raids": 3,
    "ataques": 18
   },
   {
-   "inicio": "2026-12-04T05:17:56Z",
-   "fim": "2026-12-07T05:17:56Z",
+   "inicio": "2026-12-04T17:15:31Z",
+   "fim": "2026-12-07T17:15:31Z",
    "ouro": 180000,
    "raids": 3,
    "ataques": 12
@@ -1146,6 +1146,459 @@
     "cv": 16,
     "raids": 0,
     "ouro": 0
+   }
+  ]
+ },
+ "bonus": {
+  "temporada": "2026-12",
+  "encerrada": false,
+  "vagas": 4,
+  "vitorias": 2,
+  "jogadores": [
+   {
+    "tag": "#P10",
+    "nome": "Jogador 10",
+    "cv": 16,
+    "guerras": 5,
+    "estrelas": 14,
+    "destruicao": 450,
+    "pontos": 33,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV igual",
+      "vezes": 2,
+      "pontos": 8
+     },
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "2 estrelas em CV superior",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "CV acima do espelho sem fechar 3 estrelas",
+      "vezes": 1,
+      "pontos": -2
+     },
+     {
+      "regra": "Defesa perfeita: 3 estrelas pretas",
+      "vezes": 1,
+      "pontos": 6
+     },
+     {
+      "regra": "Ótima defesa: 2 estrelas pretas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Boa defesa: 1 estrela preta",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 7,
+      "pontos": 7
+     }
+    ],
+    "ganha": true
+   },
+   {
+    "tag": "#P8",
+    "nome": "Jogador 8",
+    "cv": 14,
+    "guerras": 5,
+    "estrelas": 13,
+    "destruicao": 450,
+    "pontos": 31,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV igual",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "2 estrelas em CV superior",
+      "vezes": 2,
+      "pontos": 8
+     },
+     {
+      "regra": "CV acima do espelho sem fechar 3 estrelas",
+      "vezes": 2,
+      "pontos": -4
+     },
+     {
+      "regra": "Defesa perfeita: 3 estrelas pretas",
+      "vezes": 1,
+      "pontos": 6
+     },
+     {
+      "regra": "Ótima defesa: 2 estrelas pretas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Boa defesa: 1 estrela preta",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 7,
+      "pontos": 7
+     }
+    ],
+    "ganha": true
+   },
+   {
+    "tag": "#P7",
+    "nome": "Jogador 7",
+    "cv": 13,
+    "guerras": 5,
+    "estrelas": 14,
+    "destruicao": 450,
+    "pontos": 30,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV igual",
+      "vezes": 2,
+      "pontos": 8
+     },
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "2 estrelas em CV superior",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "CV acima do espelho sem fechar 3 estrelas",
+      "vezes": 1,
+      "pontos": -2
+     },
+     {
+      "regra": "Defesa perfeita: 3 estrelas pretas",
+      "vezes": 1,
+      "pontos": 6
+     },
+     {
+      "regra": "Ótima defesa: 2 estrelas pretas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 6,
+      "pontos": 6
+     }
+    ],
+    "ganha": true
+   },
+   {
+    "tag": "#P5",
+    "nome": "Jogador 5",
+    "cv": 17,
+    "guerras": 5,
+    "estrelas": 13,
+    "destruicao": 450,
+    "pontos": 28,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV igual",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "2 estrelas em CV superior",
+      "vezes": 2,
+      "pontos": 8
+     },
+     {
+      "regra": "CV acima do espelho sem fechar 3 estrelas",
+      "vezes": 2,
+      "pontos": -4
+     },
+     {
+      "regra": "Defesa perfeita: 3 estrelas pretas",
+      "vezes": 1,
+      "pontos": 6
+     },
+     {
+      "regra": "Ótima defesa: 2 estrelas pretas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Boa defesa: 1 estrela preta",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 4,
+      "pontos": 4
+     }
+    ],
+    "ganha": true
+   },
+   {
+    "tag": "#P4",
+    "nome": "Jogador 4",
+    "cv": 16,
+    "guerras": 5,
+    "estrelas": 14,
+    "destruicao": 450,
+    "pontos": 25,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV igual",
+      "vezes": 2,
+      "pontos": 8
+     },
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "2 estrelas em CV superior",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "CV acima do espelho sem fechar 3 estrelas",
+      "vezes": 1,
+      "pontos": -2
+     },
+     {
+      "regra": "Defesa perfeita: 3 estrelas pretas",
+      "vezes": 1,
+      "pontos": 6
+     },
+     {
+      "regra": "Boa defesa: 1 estrela preta",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 3,
+      "pontos": 3
+     }
+    ],
+    "ganha": false
+   },
+   {
+    "tag": "#P2",
+    "nome": "Jogador 2",
+    "cv": 14,
+    "guerras": 5,
+    "estrelas": 13,
+    "destruicao": 450,
+    "pontos": 23,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV igual",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "2 estrelas em CV superior",
+      "vezes": 2,
+      "pontos": 8
+     },
+     {
+      "regra": "CV acima do espelho sem fechar 3 estrelas",
+      "vezes": 2,
+      "pontos": -4
+     },
+     {
+      "regra": "Defesa perfeita: 3 estrelas pretas",
+      "vezes": 1,
+      "pontos": 6
+     },
+     {
+      "regra": "Ótima defesa: 2 estrelas pretas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 1,
+      "pontos": 1
+     }
+    ],
+    "ganha": false
+   },
+   {
+    "tag": "#P1",
+    "nome": "Jogador 1",
+    "cv": 13,
+    "guerras": 5,
+    "estrelas": 14,
+    "destruicao": 450,
+    "pontos": 20,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV igual",
+      "vezes": 2,
+      "pontos": 8
+     },
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "2 estrelas em CV superior",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "CV acima do espelho sem fechar 3 estrelas",
+      "vezes": 1,
+      "pontos": -2
+     },
+     {
+      "regra": "Ótima defesa: 2 estrelas pretas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Boa defesa: 1 estrela preta",
+      "vezes": 1,
+      "pontos": 2
+     }
+    ],
+    "ganha": false
+   },
+   {
+    "tag": "#P3",
+    "nome": "Jogador 3",
+    "cv": 15,
+    "guerras": 5,
+    "estrelas": 13,
+    "destruicao": 450,
+    "pontos": 20,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 3,
+      "pontos": 6
+     },
+     {
+      "regra": "Defesa perfeita: 3 estrelas pretas",
+      "vezes": 1,
+      "pontos": 6
+     },
+     {
+      "regra": "Ótima defesa: 2 estrelas pretas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Boa defesa: 1 estrela preta",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 2,
+      "pontos": 2
+     }
+    ],
+    "ganha": false
+   },
+   {
+    "tag": "#P6",
+    "nome": "Jogador 6",
+    "cv": 12,
+    "guerras": 5,
+    "estrelas": 13,
+    "destruicao": 450,
+    "pontos": 17,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 3,
+      "pontos": 6
+     },
+     {
+      "regra": "Ótima defesa: 2 estrelas pretas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Boa defesa: 1 estrela preta",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 5,
+      "pontos": 5
+     }
+    ],
+    "ganha": false
+   },
+   {
+    "tag": "#P9",
+    "nome": "Jogador 9",
+    "cv": 15,
+    "guerras": 5,
+    "estrelas": 10,
+    "destruicao": 360,
+    "pontos": 14,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "Ataque perdido",
+      "vezes": 1,
+      "pontos": -5
+     },
+     {
+      "regra": "Defesa perfeita: 3 estrelas pretas",
+      "vezes": 1,
+      "pontos": 6
+     },
+     {
+      "regra": "Boa defesa: 1 estrela preta",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 7,
+      "pontos": 7
+     }
+    ],
+    "ganha": false
    }
   ]
  },
