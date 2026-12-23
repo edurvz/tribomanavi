@@ -12,12 +12,16 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
 TAG = "#2R2RV022J"
 BASE = os.environ.get("COC_API_BASE", "https://cocproxy.royaleapi.dev/v1")
 SAIDA = Path(__file__).resolve().parent.parent / "dados.json"
+
+MAX_MEMBROS = 50  # limite do jogo por clã
+SEMANAS_RAID = 6  # quantos Raids entram na conta de participação
 
 FUNCOES = {"leader": "Líder", "coLeader": "Colíder", "admin": "Ancião", "member": "Membro"}
 
@@ -30,14 +34,14 @@ def tempo(s):
     return d.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def buscar(caminho, token):
+def buscar(caminho, token, espera=20):
     """GET na API. Devolve None em 404 (ex.: clã fora da CWL)."""
     req = urllib.request.Request(
         BASE + caminho,
         headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
     )
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with urllib.request.urlopen(req, timeout=espera) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         if e.code == 404:
@@ -64,21 +68,30 @@ def montar_guerra(w, tipo):
     if eles.get("tag") == TAG:
         nos, eles = eles, nos
     por_membro = w.get("attacksPerMember", 1)
-    jogadores = sorted(
-        (
-            {
-                "nome": m["name"],
-                "cv": m.get("townhallLevel"),
-                "posicao": m.get("mapPosition"),
-                "ataques": [
-                    {"estrelas": a["stars"], "destruicao": a["destructionPercentage"]}
-                    for a in m.get("attacks", [])
-                ],
-            }
-            for m in nos.get("members", [])
-        ),
-        key=lambda j: j["posicao"] or 0,
-    )
+
+    def em_ordem(t):
+        # Na CWL a mapPosition pula números; a posição real no mapa é a ordem dela.
+        return list(enumerate(sorted(t.get("members", []), key=lambda m: m.get("mapPosition") or 0), 1))
+
+    alvos = {m.get("tag"): {"nome": m["name"], "posicao": p} for p, m in em_ordem(eles)}
+
+    def ataques(m, posicao):
+        lista = []
+        for i, a in enumerate(sorted(m.get("attacks", []), key=lambda a: a.get("order", 0))):
+            alvo = alvos.get(a.get("defenderTag"))
+            lista.append({
+                "estrelas": a["stars"],
+                "destruicao": a["destructionPercentage"],
+                "alvo": alvo,
+                # Regra do clã: na guerra normal, o 1º ataque é na base da mesma posição.
+                "espelho": alvo["posicao"] == posicao if alvo and i == 0 and tipo == "normal" else None,
+            })
+        return lista
+
+    jogadores = [
+        {"nome": m["name"], "cv": m.get("townhallLevel"), "posicao": p, "ataques": ataques(m, p)}
+        for p, m in em_ordem(nos)
+    ]
     faltam = []
     if w["state"] in ("inWar", "warEnded"):
         faltam = [j["nome"] for j in jogadores if len(j["ataques"]) < por_membro]
@@ -95,19 +108,16 @@ def montar_guerra(w, tipo):
         "faltam": faltam,
         "jogadores": jogadores,
         # Bases inimigas e a melhor estrela que cada uma já levou: o que falta para 3★.
-        "bases": sorted(
-            (
-                {
-                    "nome": m["name"],
-                    "cv": m.get("townhallLevel"),
-                    "posicao": m.get("mapPosition"),
-                    "estrelas": (m.get("bestOpponentAttack") or {}).get("stars", 0),
-                    "destruicao": (m.get("bestOpponentAttack") or {}).get("destructionPercentage", 0),
-                }
-                for m in eles.get("members", [])
-            ),
-            key=lambda b: b["posicao"] or 0,
-        ),
+        "bases": [
+            {
+                "nome": m["name"],
+                "cv": m.get("townhallLevel"),
+                "posicao": p,
+                "estrelas": (m.get("bestOpponentAttack") or {}).get("stars", 0),
+                "destruicao": (m.get("bestOpponentAttack") or {}).get("destructionPercentage", 0),
+            }
+            for p, m in em_ordem(eles)
+        ],
     }
 
 
@@ -159,8 +169,39 @@ def tabela_cwl(liga, guerras):
     return linhas
 
 
-def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
+def montar_perfil(p):
+    """Detalhe do jogador (/players/). None quando a busca dele falhou."""
+    if not p:
+        return None
+    return {
+        "querGuerra": {"in": True, "out": False}.get(p.get("warPreference")),
+        "estrelasGuerra": p.get("warStars", 0),
+        "ataquesVencidos": p.get("attackWins", 0),
+        "defesasVencidas": p.get("defenseWins", 0),
+        "recordeTrofeus": p.get("bestTrophies", 0),
+        "herois": [
+            {"nome": h["name"], "nivel": h.get("level"), "maximo": h.get("maxLevel")}
+            for h in p.get("heroes", []) if h.get("village") == "home"
+        ],
+    }
+
+
+def participacao_raids(membros, encerrados):
+    """Em quantos dos Raids encerrados cada membro atual atacou."""
+    soma = {m["tag"]: {"nome": m["nome"], "cv": m["cv"], "raids": 0, "ataques": 0, "ouro": 0} for m in membros}
+    for r in encerrados:
+        for p in r.get("members", []):
+            s = soma.get(p.get("tag"))
+            if s and p.get("attacks", 0):
+                s["raids"] += 1
+                s["ataques"] += p["attacks"]
+                s["ouro"] += p.get("capitalResourcesLooted", 0)
+    return sorted(soma.values(), key=lambda s: (-s["raids"], -s["ouro"]))
+
+
+def montar(clan, guerra, historico, liga, guerras_liga, raids, agora, perfis=None):
     """Junta tudo no dados.json. Função pura: é o que os testes exercitam."""
+    perfis = perfis or {}
     membros = [
         {
             "nome": m["name"],
@@ -172,6 +213,7 @@ def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
             "recebeu": m.get("donationsReceived", 0),
             "xp": m.get("expLevel"),
             "liga": liga_jogador(m),
+            "perfil": montar_perfil(perfis.get(m["tag"])),
         }
         for m in clan.get("memberList", [])
     ]
@@ -239,6 +281,9 @@ def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
             ),
         }
 
+    # O Raid em andamento fica fora da conta: quem ainda vai atacar pareceria faltoso.
+    encerrados = [r for r in itens if r.get("state") == "ended"]
+
     doador = max(membros, key=lambda m: m["doou"], default=None)
     mvp = None
     if g["estado"] in ("inWar", "warEnded"):
@@ -260,6 +305,7 @@ def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
             "liga": (clan.get("warLeague") or {}).get("name"),
             "descricao": clan.get("description", ""),
             "membros": clan.get("members", len(membros)),
+            "vagas": max(0, MAX_MEMBROS - clan.get("members", len(membros))),
             "vitorias": clan.get("warWins", 0),
             "derrotas": clan.get("warLosses", 0),
             "empates": clan.get("warTies", 0),
@@ -281,11 +327,38 @@ def montar(clan, guerra, historico, liga, guerras_liga, raids, agora):
             "tabela": tabela_cwl(liga, guerras_liga),
         },
         "raid": raid,
+        "raidsAnteriores": [
+            {
+                "inicio": tempo(r.get("startTime")),
+                "fim": tempo(r.get("endTime")),
+                "ouro": r.get("capitalTotalLoot", 0),
+                "raids": r.get("raidsCompleted", 0),
+                "ataques": r.get("totalAttacks", 0),
+                "participantes": len(r.get("members", [])),
+            }
+            for r in itens[1:]
+        ],
+        "participacaoRaids": {
+            "total": len(encerrados),
+            "membros": participacao_raids(membros, encerrados) if encerrados else [],
+        },
         "destaques": {
             "doador": doador and {"nome": doador["nome"], "doou": doador["doou"]},
             "mvp": mvp,
         },
     }
+
+
+def buscar_perfis(clan, token):
+    """Detalhe de cada membro, em paralelo. Um que falhe só fica sem perfil; não derruba o site."""
+    def um(tag):
+        try:
+            return tag, buscar("/players/" + urllib.parse.quote(tag), token, espera=6)
+        except (OSError, ValueError):  # rede, erro HTTP, tempo esgotado ou resposta inválida
+            return tag, None
+
+    with ThreadPoolExecutor(max_workers=10) as fila:
+        return dict(fila.map(um, [m["tag"] for m in clan.get("memberList", [])]))
 
 
 def coletar(token):
@@ -306,9 +379,10 @@ def coletar(token):
                 w = buscar("/clanwarleagues/wars/" + urllib.parse.quote(wt), token)
                 if w:
                     guerras_liga.append(w)  # todas as guerras do grupo: a tabela precisa delas
-    raids = buscar(f"/clans/{t}/capitalraidseasons?limit=1", token)
+    raids = buscar(f"/clans/{t}/capitalraidseasons?limit={SEMANAS_RAID}", token)
+    perfis = buscar_perfis(clan, token)
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return montar(clan, guerra, historico, liga, guerras_liga, raids, agora)
+    return montar(clan, guerra, historico, liga, guerras_liga, raids, agora, perfis)
 
 
 def main():

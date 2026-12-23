@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-12T04:24:47Z",
+ "atualizado": "2026-12-23T04:53:12Z",
  "cla": {
   "nome": "Tribo Manavi (exemplo)",
   "tag": "#2R2RV022J",
@@ -7,6 +7,7 @@
   "liga": "Cristal I",
   "descricao": "Descrição de exemplo.",
   "membros": 10,
+  "vagas": 40,
   "vitorias": 120,
   "derrotas": 30,
   "empates": 4,
@@ -30,7 +31,8 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
-   }
+   },
+   "perfil": null
   },
   {
    "nome": "Jogador 9",
@@ -44,6 +46,25 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
+   },
+   "perfil": {
+    "querGuerra": false,
+    "estrelasGuerra": 999,
+    "ataquesVencidos": 9,
+    "defesasVencidas": 1,
+    "recordeTrofeus": 5009,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 79,
+      "maximo": 100
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 81,
+      "maximo": 100
+     }
+    ]
    }
   },
   {
@@ -58,6 +79,25 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 888,
+    "ataquesVencidos": 8,
+    "defesasVencidas": 1,
+    "recordeTrofeus": 5008,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 78,
+      "maximo": 100
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 80,
+      "maximo": 100
+     }
+    ]
    }
   },
   {
@@ -72,6 +112,25 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 777,
+    "ataquesVencidos": 7,
+    "defesasVencidas": 1,
+    "recordeTrofeus": 5007,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 77,
+      "maximo": 100
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 79,
+      "maximo": 100
+     }
+    ]
    }
   },
   {
@@ -86,6 +145,25 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
+   },
+   "perfil": {
+    "querGuerra": false,
+    "estrelasGuerra": 666,
+    "ataquesVencidos": 6,
+    "defesasVencidas": 1,
+    "recordeTrofeus": 5006,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 76,
+      "maximo": 100
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 78,
+      "maximo": 100
+     }
+    ]
    }
   },
   {
@@ -100,6 +178,25 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 555,
+    "ataquesVencidos": 5,
+    "defesasVencidas": 1,
+    "recordeTrofeus": 5005,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 75,
+      "maximo": 100
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 77,
+      "maximo": 100
+     }
+    ]
    }
   },
   {
@@ -114,6 +211,25 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 444,
+    "ataquesVencidos": 4,
+    "defesasVencidas": 1,
+    "recordeTrofeus": 5004,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 74,
+      "maximo": 100
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 76,
+      "maximo": 100
+     }
+    ]
    }
   },
   {
@@ -128,6 +244,25 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
+   },
+   "perfil": {
+    "querGuerra": false,
+    "estrelasGuerra": 333,
+    "ataquesVencidos": 3,
+    "defesasVencidas": 1,
+    "recordeTrofeus": 5003,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 73,
+      "maximo": 100
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 75,
+      "maximo": 100
+     }
+    ]
    }
   },
   {
@@ -142,6 +277,25 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 222,
+    "ataquesVencidos": 2,
+    "defesasVencidas": 1,
+    "recordeTrofeus": 5002,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 72,
+      "maximo": 100
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 74,
+      "maximo": 100
+     }
+    ]
    }
   },
   {
@@ -156,17 +310,36 @@
    "liga": {
     "nome": "Gold League I",
     "icone": "https://exemplo/liga.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 111,
+    "ataquesVencidos": 1,
+    "defesasVencidas": 1,
+    "recordeTrofeus": 5001,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 71,
+      "maximo": 100
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 73,
+      "maximo": 100
+     }
+    ]
    }
   }
  ],
  "guerra": {
   "estado": "inWar",
-  "tipo": "cwl",
+  "tipo": "normal",
   "tamanho": 10,
   "ataquesPorMembro": 2,
-  "preparacao": "2026-12-10T22:36:47Z",
-  "inicio": "2026-12-11T21:36:47Z",
-  "fim": "2026-12-12T21:36:47Z",
+  "preparacao": "2026-12-21T23:05:12Z",
+  "inicio": "2026-12-22T22:05:12Z",
+  "fim": "2026-12-23T22:05:12Z",
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
@@ -176,8 +349,8 @@
    "brasao": null
   },
   "eles": {
-   "nome": "B",
-   "tag": "#RB",
+   "nome": "Clã Rival",
+   "tag": "#RCLÃ",
    "estrelas": 12,
    "destruicao": 65.0,
    "ataques": 8,
@@ -203,7 +376,12 @@
     "ataques": [
      {
       "estrelas": 3,
-      "destruicao": 100
+      "destruicao": 100,
+      "alvo": {
+       "nome": "Inimigo 1",
+       "posicao": 1
+      },
+      "espelho": true
      }
     ]
    },
@@ -214,7 +392,12 @@
     "ataques": [
      {
       "estrelas": 3,
-      "destruicao": 100
+      "destruicao": 100,
+      "alvo": {
+       "nome": "Inimigo 2",
+       "posicao": 2
+      },
+      "espelho": true
      }
     ]
    },
@@ -225,7 +408,12 @@
     "ataques": [
      {
       "estrelas": 3,
-      "destruicao": 100
+      "destruicao": 100,
+      "alvo": {
+       "nome": "Inimigo 3",
+       "posicao": 3
+      },
+      "espelho": true
      }
     ]
    },
@@ -236,7 +424,12 @@
     "ataques": [
      {
       "estrelas": 2,
-      "destruicao": 80
+      "destruicao": 80,
+      "alvo": {
+       "nome": "Inimigo 4",
+       "posicao": 4
+      },
+      "espelho": true
      }
     ]
    },
@@ -247,7 +440,12 @@
     "ataques": [
      {
       "estrelas": 2,
-      "destruicao": 80
+      "destruicao": 80,
+      "alvo": {
+       "nome": "Inimigo 4",
+       "posicao": 4
+      },
+      "espelho": false
      }
     ]
    },
@@ -258,7 +456,12 @@
     "ataques": [
      {
       "estrelas": 2,
-      "destruicao": 80
+      "destruicao": 80,
+      "alvo": {
+       "nome": "Inimigo 6",
+       "posicao": 6
+      },
+      "espelho": true
      }
     ]
    },
@@ -269,7 +472,12 @@
     "ataques": [
      {
       "estrelas": 2,
-      "destruicao": 80
+      "destruicao": 80,
+      "alvo": {
+       "nome": "Inimigo 7",
+       "posicao": 7
+      },
+      "espelho": true
      }
     ]
    },
@@ -368,7 +576,7 @@
  "historico": [
   {
    "resultado": "win",
-   "fim": "2026-12-10T04:36:47Z",
+   "fim": "2026-12-21T05:05:12Z",
    "tamanho": 15,
    "adversario": "Outro Clã",
    "brasao": null,
@@ -498,8 +706,8 @@
  },
  "raid": {
   "estado": "ended",
-  "inicio": "2026-12-07T04:36:47Z",
-  "fim": "2026-12-10T04:36:47Z",
+  "inicio": "2026-12-18T05:05:12Z",
+  "fim": "2026-12-21T05:05:12Z",
   "ouro": 250000,
   "raids": 4,
   "ataques": 30,
@@ -515,6 +723,99 @@
     "ataques": 5,
     "limite": 6,
     "ouro": 20000
+   }
+  ]
+ },
+ "raidsAnteriores": [
+  {
+   "inicio": "2026-12-11T05:05:12Z",
+   "fim": "2026-12-14T05:05:12Z",
+   "ouro": 190000,
+   "raids": 3,
+   "ataques": 18,
+   "participantes": 3
+  },
+  {
+   "inicio": "2026-12-04T05:05:12Z",
+   "fim": "2026-12-07T05:05:12Z",
+   "ouro": 180000,
+   "raids": 3,
+   "ataques": 12,
+   "participantes": 2
+  }
+ ],
+ "participacaoRaids": {
+  "total": 3,
+  "membros": [
+   {
+    "nome": "Jogador 2",
+    "cv": 14,
+    "raids": 3,
+    "ataques": 18,
+    "ouro": 50000
+   },
+   {
+    "nome": "Jogador 1",
+    "cv": 13,
+    "raids": 2,
+    "ataques": 11,
+    "ouro": 30000
+   },
+   {
+    "nome": "Jogador 3",
+    "cv": 15,
+    "raids": 1,
+    "ataques": 6,
+    "ouro": 10000
+   },
+   {
+    "nome": "Jogador 4",
+    "cv": 16,
+    "raids": 0,
+    "ataques": 0,
+    "ouro": 0
+   },
+   {
+    "nome": "Jogador 5",
+    "cv": 17,
+    "raids": 0,
+    "ataques": 0,
+    "ouro": 0
+   },
+   {
+    "nome": "Jogador 6",
+    "cv": 12,
+    "raids": 0,
+    "ataques": 0,
+    "ouro": 0
+   },
+   {
+    "nome": "Jogador 7",
+    "cv": 13,
+    "raids": 0,
+    "ataques": 0,
+    "ouro": 0
+   },
+   {
+    "nome": "Jogador 8",
+    "cv": 14,
+    "raids": 0,
+    "ataques": 0,
+    "ouro": 0
+   },
+   {
+    "nome": "Jogador 9",
+    "cv": 15,
+    "raids": 0,
+    "ataques": 0,
+    "ouro": 0
+   },
+   {
+    "nome": "Jogador 10",
+    "cv": 16,
+    "raids": 0,
+    "ataques": 0,
+    "ouro": 0
    }
   ]
  },

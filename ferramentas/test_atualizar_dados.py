@@ -42,7 +42,9 @@ def guerra_api(state, nos_primeiro=True, eles="Clã Rival"):
     nos = {"tag": TAG, "name": "Tribo Manavi", "stars": 14, "destructionPercentage": 71.25,
            "attacks": 7, "members": [
                {"tag": f"#P{i}", "name": f"Jogador {i}", "townhallLevel": 15, "mapPosition": i,
-                "attacks": [{"stars": 3 if i < 4 else 2, "destructionPercentage": 100 if i < 4 else 80}]
+                # Só o jogador 5 sai do espelho: ataca a base 4.
+                "attacks": [{"stars": 3 if i < 4 else 2, "destructionPercentage": 100 if i < 4 else 80,
+                             "order": i, "defenderTag": f"#E{4 if i == 5 else i}"}]
                 if i < 8 else []}
                for i in range(1, 11)]}
     rival = {"tag": "#R" + eles[:3].upper().replace(" ", ""), "name": eles, "stars": 12, "destructionPercentage": 65.0,
@@ -69,16 +71,30 @@ HISTORICO = {"items": [
 RAIDS = {"items": [{"state": "ended", "startTime": api_tempo(AGORA - timedelta(days=5)),
                     "endTime": api_tempo(AGORA - timedelta(days=2)), "capitalTotalLoot": 250000,
                     "raidsCompleted": 4, "totalAttacks": 30,
-                    "members": [{"name": "Jogador 1", "attacks": 5, "attackLimit": 5,
+                    "members": [{"tag": "#P1", "name": "Jogador 1", "attacks": 5, "attackLimit": 5,
                                  "bonusAttackLimit": 1, "capitalResourcesLooted": 20000},
-                                {"name": "Jogador 2", "attacks": 6, "attackLimit": 5,
+                                {"tag": "#P2", "name": "Jogador 2", "attacks": 6, "attackLimit": 5,
                                  "bonusAttackLimit": 1, "capitalResourcesLooted": 30000}]}]}
+for semana, quem in ((1, (1, 2, 3)), (2, (2, 99))):  # 99 já saiu do clã
+    RAIDS["items"].append({
+        "state": "ended", "startTime": api_tempo(AGORA - timedelta(days=5 + 7 * semana)),
+        "endTime": api_tempo(AGORA - timedelta(days=2 + 7 * semana)), "capitalTotalLoot": 200000 - semana * 10000,
+        "raidsCompleted": 3, "totalAttacks": 6 * len(quem),
+        "members": [{"tag": f"#P{i}", "name": f"Jogador {i}", "attacks": 6, "attackLimit": 5,
+                     "bonusAttackLimit": 1, "capitalResourcesLooted": 10000} for i in quem]})
+
+PERFIS = {f"#P{i}": {"warPreference": "out" if i % 3 == 0 else "in", "warStars": i * 111, "attackWins": i,
+                     "defenseWins": 1, "bestTrophies": 5000 + i,
+                     "heroes": [{"name": "Barbarian King", "level": 70 + i, "maxLevel": 100, "village": "home"},
+                                {"name": "Archer Queen", "level": 72 + i, "maxLevel": 100, "village": "home"},
+                                {"name": "Battle Machine", "level": 30, "maxLevel": 35, "village": "builderBase"}]}
+          for i in range(1, 10)}  # o jogador 10 fica sem perfil (busca falhou)
 
 
 class Montar(unittest.TestCase):
     def dados(self, **kw):
         base = dict(clan=CLAN, guerra=guerra_api("inWar"), historico=HISTORICO,
-                    liga=None, guerras_liga=[], raids=RAIDS, agora="2026-12-12T12:00:00Z")
+                    liga=None, guerras_liga=[], raids=RAIDS, agora="2026-12-12T12:00:00Z", perfis=PERFIS)
         base.update(kw)
         return A.montar(**base)
 
@@ -159,15 +175,76 @@ class Montar(unittest.TestCase):
         self.assertEqual(r["participantes"][0]["limite"], 6)
         self.assertIsNone(self.dados(raids={"items": []})["raid"])
 
+    def test_quem_atacou_quem(self):
+        j = self.dados()["guerra"]["jogadores"]
+        self.assertEqual(j[2]["ataques"][0]["alvo"], {"nome": "Inimigo 3", "posicao": 3})
+        self.assertTrue(j[2]["ataques"][0]["espelho"])
+        self.assertFalse(j[4]["ataques"][0]["espelho"])
+
+    def test_espelho_so_no_primeiro_ataque(self):
+        w = guerra_api("inWar")
+        # Fora de ordem de propósito: o 1º ataque é o de menor "order".
+        w["clan"]["members"][0]["attacks"] = [
+            {"stars": 1, "destructionPercentage": 50, "order": 9, "defenderTag": "#E8"},
+            {"stars": 3, "destructionPercentage": 100, "order": 2, "defenderTag": "#E1"}]
+        a = self.dados(guerra=w)["guerra"]["jogadores"][0]["ataques"]
+        self.assertEqual([(x["alvo"]["posicao"], x["espelho"]) for x in a], [(1, True), (8, None)])
+
+    def test_posicao_na_cwl_ignora_buracos(self):
+        w = guerra_api("inWar")
+        for lado in ("clan", "opponent"):
+            for m in w[lado]["members"]:
+                m["mapPosition"] *= 3
+        g = A.montar_guerra(w, "cwl")
+        self.assertEqual([b["posicao"] for b in g["bases"]], list(range(1, 11)))
+        self.assertIsNone(g["jogadores"][0]["ataques"][0]["espelho"])
+
+    def test_vagas(self):
+        self.assertEqual(self.dados()["cla"]["vagas"], 40)
+        self.assertEqual(self.dados(clan=dict(CLAN, members=50))["cla"]["vagas"], 0)
+
+    def test_perfil(self):
+        m = {x["tag"]: x for x in self.dados()["membros"]}
+        self.assertTrue(m["#P1"]["perfil"]["querGuerra"])
+        self.assertFalse(m["#P3"]["perfil"]["querGuerra"])
+        self.assertEqual([h["nome"] for h in m["#P1"]["perfil"]["herois"]], ["Barbarian King", "Archer Queen"])
+        self.assertIsNone(m["#P10"]["perfil"])
+
+    def test_perfil_que_falha_nao_derruba(self):
+        original = A.buscar
+        def falso(caminho, token, espera=20):
+            if caminho.endswith("P2"):
+                raise TimeoutError("lento")
+            return {"warStars": 7}
+        A.buscar = falso
+        try:
+            p = A.buscar_perfis(CLAN, "x")
+        finally:
+            A.buscar = original
+        self.assertIsNone(p["#P2"])
+        self.assertEqual(p["#P1"]["warStars"], 7)
+
+    def test_participacao_nos_raids(self):
+        d = self.dados()
+        self.assertEqual(len(d["raidsAnteriores"]), 2)
+        self.assertEqual(d["participacaoRaids"]["total"], 3)
+        p = {x["nome"]: x["raids"] for x in d["participacaoRaids"]["membros"]}
+        self.assertEqual((p["Jogador 2"], p["Jogador 1"], p["Jogador 3"], p["Jogador 4"]), (3, 2, 1, 0))
+        self.assertNotIn("Jogador 99", p)
+
+    def test_raid_em_andamento_nao_conta_falta(self):
+        vivo = {"items": [dict(RAIDS["items"][0], state="ongoing")] + RAIDS["items"][1:]}
+        self.assertEqual(self.dados(raids=vivo)["participacaoRaids"]["total"], 2)
+
 
 if __name__ == "__main__":
     if "--exemplo" in sys.argv:
         liga = {"state": "inWar", "season": "2026-12",
                 "clans": [{"tag": TAG, "name": "Tribo Manavi"}] + [{"tag": "#R" + n, "name": n} for n in "ABCDEFG"],
                 "rounds": []}
-        d = A.montar(CLAN, {"state": "notInWar"}, HISTORICO, liga,
+        d = A.montar(CLAN, guerra_api("inWar"), HISTORICO, liga,
                      [guerra_api("warEnded", eles="A"), guerra_api("inWar", eles="B")],
-                     RAIDS, (AGORA - timedelta(minutes=12)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+                     RAIDS, (AGORA - timedelta(minutes=12)).strftime("%Y-%m-%dT%H:%M:%SZ"), PERFIS)
         d["exemplo"] = True
         out = Path(__file__).parent / "exemplo.json"
         out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
