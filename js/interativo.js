@@ -179,6 +179,28 @@ window.Interativo = (() => {
     const nome = new Date(r.mes + "-15T12:00:00Z").toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
     $("#ranking-sub").textContent = `Estrelas somadas em ${nome}, em ${plural(r.guerras, "guerra terminada", "guerras terminadas")}.`;
   }
+  // ---------- Bônus da Liga (pontos somados no servidor: ferramentas/bonus.py) ----------
+  function bonus() {
+    const el = $("#bonus"), sub = $("#bonus-sub"), b = dados.bonus;
+    if (!el) return;
+    if (!b?.jogadores.length) { sub.textContent = "A classificação aparece aqui na primeira batalha da próxima Liga e se atualiza sozinha até o fim."; return; }
+    const ganham = b.jogadores.filter((x) => x.ganha).length;
+    const mes = new Date(b.temporada + "-15T12:00:00Z").toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+    const conta = b.vagas === null ? "O jogo não informou a liga do clã, então o número de bônus fica com a liderança."
+      : `O clã tem ${b.vagas} bônus: ${b.vagas - b.vitorias} da liga e ${b.vitorias} por ${b.vitorias === 1 ? "vitória" : "vitórias"}.`;
+    sub.textContent = b.encerrada
+      ? `Liga de ${mes} encerrada. ${b.vagas === null ? "" : ganham === 1 ? "O ganhador está marcado abaixo. " : "Os ganhadores estão marcados abaixo. "}${conta}`
+      : `Parcial de ${mes}: ainda pode mudar até a última guerra. ${conta}`;
+    const sinal = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
+    const linha = (x, i) => `<li class="${x.ganha ? "ganha" : ""}${x.tag === euTag ? " sou-eu" : ""}"><details><summary><span class="pos">${i + 1}</span>${A.cvImg(x.cv)}
+      <span class="rk-nome"><b>${A.esc(x.nome)}</b><small>${x.ganha ? `<em>${b.encerrada ? "Ganhou o bônus" : "Levaria hoje"}</em> · ` : ""}${plural(x.guerras, "guerra", "guerras")} · ${plural(x.estrelas, "estrela", "estrelas")}</small></span>
+      <span class="bonus-total"><b>${A.num(x.pontos).replace("-", "−")}</b><small>${Math.abs(x.pontos) === 1 ? "ponto" : "pontos"}</small></span></summary>
+      ${x.extrato.length ? `<ul class="pontos">${x.extrato.map((r) => `<li${r.pontos < 0 ? ' class="perde"' : ""}><span>${A.esc(r.regra)}${r.vezes > 1 ? ` <small>${r.vezes} vezes</small>` : ""}</span> <b>${sinal(r.pontos)}</b></li>`).join("")}</ul>` : `<p class="nota">Ainda sem pontos nesta Liga.</p>`}</details></li>`;
+    // Quem ganha aparece sempre; o resto fica recolhido para a página não esticar.
+    const M = Math.max(ganham, 5), l = b.jogadores;
+    el.innerHTML = `<div class="painel lista-rank lista-bonus"><ol>${l.slice(0, M).map(linha).join("")}</ol>${l.length > M ? `<details class="resto"><summary>Ver todos os ${l.length} jogadores</summary><ol>${l.slice(M).map((x, i) => linha(x, i + M)).join("")}</ol></details>` : ""}</div>
+      <p class="nota">Toque em um nome para ver de onde vieram os pontos. A entrega das medalhas é feita pela liderança dentro do jogo.</p>`;
+  }
   function conquistas() {
     const el = $("#conquistas");
     if (!el || !dados.conquistas) return;
@@ -419,7 +441,7 @@ window.Interativo = (() => {
 
   function montar(d, ajudantes) {
     dados = d; A = ajudantes;
-    painelEu(); ranking(); conquistas(); montarMapa();
+    painelEu(); ranking(); bonus(); conquistas(); montarMapa();
   }
   return { montar, perfil, souEu: (tag) => tag === euTag };
 })();
