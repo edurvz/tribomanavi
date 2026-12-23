@@ -10,7 +10,7 @@ função da Vercel (`api/dados.py`), guardados por no máximo 5 min.
 | `index.html` | banner do clã, guerra agora, guerras do clã, próximos eventos, destaques, avisos |
 | `entrar.html` | tag (copiar), abrir no jogo, requisitos, vagas abertas, por que entrar, botão WhatsApp do líder |
 | `guerra.html` | placar, bases inimigas que faltam 3★, quem não atacou, quem atacou quem (com espelho), quem está dentro da guerra, histórico, regras |
-| `liga.html` | CWL: tabela do grupo, nossas rodadas, regras de escalação e bônus |
+| `liga.html` | CWL: tabela do grupo, nossas rodadas, classificação automática do bônus e regras |
 | `eventos.html` | Raid, CWL, Jogos do Clã, fim da temporada (contagem regressiva), último Raid, Raids anteriores e participação |
 | `membros.html` | tabela ordenável com ícone do CV, liga e doações + destaques; toque no nome abre o perfil |
 | `sobre.html` | história do clã, regras, liderança (automática), FAQ, glossário |
@@ -32,6 +32,8 @@ Nada precisa estar instalado no seu PC.
   perfil, cartão do jogador, ranking do mês e conquistas.
 - `api/alvos.py`: reserva de alvo. O membro confirma quem é com o código temporário do próprio jogo.
 - `ferramentas/mes.py`: ranking e conquistas. **As regras (1000 doações, 3 guerras seguidas etc.) ficam no topo do arquivo.**
+- `ferramentas/bonus.py`: pontos e ganhadores do bônus da Liga, 100% automático. **Os pontos ficam no topo do arquivo; se mudar ali, mude a tabela em `liga.html`.**
+  O número de bônus é o fixo da liga (Cristal: 2) mais 1 por guerra vencida; em 30x30 o fixo dobra.
 - `ferramentas/banco.py`: conversa com o banco. Sem banco, a reserva não aparece e o ranking fica esperando; o resto funciona.
 - Testar tudo no PC, com dados falsos: `python ferramentas/servidor_teste.py` e abrir http://localhost:6291
   (código do jogo no teste: `teste123`).

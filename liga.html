@@ -17,12 +17,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="css/site.css?v=20">
-  <link rel="stylesheet" href="css/interativo.css?v=20">
+  <link rel="stylesheet" href="css/site.css?v=21">
+  <link rel="stylesheet" href="css/interativo.css?v=21">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/interativo.js?v=20" defer></script>
-  <script src="js/site.js?v=20" defer></script>
+  <script src="js/interativo.js?v=21" defer></script>
+  <script src="js/site.js?v=21" defer></script>
 </head>
 <body data-pagina="liga">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -64,18 +64,26 @@
       <ol id="rodadas" class="rodadas"></ol>
     </section>
 
+    <section aria-labelledby="t-class">
+      <h2 id="t-class">Quem leva o bônus</h2>
+      <p id="bonus-sub">Carregando…</p>
+      <div id="bonus"></div>
+    </section>
+
     <section aria-labelledby="t-bonus">
-      <h2 id="t-bonus">Regras da Liga e bônus</h2>
-      <p>As medalhas bônus são divididas por pontos, contados por guerra da Liga.</p>
+      <h2 id="t-bonus">Regras do bônus</h2>
+      <p>O site soma os pontos sozinho, guerra por guerra, com os dados do jogo. No empate, vale quem fez mais estrelas e depois mais destruição.</p>
       <div class="regras">
         <div class="painel">
           <h3>Ataque</h3>
           <ul class="pontos">
             <li><span>3 estrelas no espelho com CV superior</span> <b>+5<small> pontos</small></b></li>
-            <li><span>3 estrelas em CV igual, ou 2 estrelas em CV superior</span> <b>+4<small> pontos</small></b></li>
-            <li><span>2 estrelas no espelho com CV igual</span> <b>+2<small> pontos</small></b></li>
-            <li class="perde"><span>Atacar CV acima do seu espelho sem autorização da liderança</span> <b>−2<small> pontos</small></b></li>
-            <li class="perde"><span>Ataque perdido (ou saída da fila de bônus)</span> <b>−5<small> pontos</small></b></li>
+            <li><span>3 estrelas em CV igual, ou em CV superior fora do espelho</span> <b>+4<small> pontos</small></b></li>
+            <li><span>2 estrelas em CV superior</span> <b>+4<small> pontos</small></b></li>
+            <li><span>2 estrelas em CV igual</span> <b>+2<small> pontos</small></b></li>
+            <li><span>3 estrelas em CV inferior</span> <b>+2<small> pontos</small></b></li>
+            <li class="perde"><span>Atacar CV acima do seu espelho e não fechar 3 estrelas</span> <b>−2<small> pontos</small></b></li>
+            <li class="perde"><span>Ataque perdido</span> <b>−5<small> pontos</small></b></li>
           </ul>
         </div>
         <div class="painel">
@@ -85,13 +93,13 @@
             <li><span>Ótima defesa: 2 estrelas pretas</span> <b>+4<small> pontos</small></b></li>
             <li><span>Boa defesa: 1 estrela preta</span> <b>+2<small> pontos</small></b></li>
           </ul>
+          <p class="nota">Estrela preta é a que o adversário não conseguiu. Vila que não foi atacada não pontua.</p>
         </div>
         <div class="painel">
           <h3>Participação</h3>
           <ul class="pontos">
-            <li><span>Estar no grupo do WhatsApp</span> <b>+3<small> pontos</small></b></li>
-            <li><span>Doar nos castelos de defesa, por dia que doou</span> <b>+2<small> pontos</small></b></li>
-            <li><span>Cobrar no chat e no grupo do WhatsApp quem não atacou, por dia</span> <b>+1<small> ponto</small></b></li>
+            <li><span>Terminar a Liga sem perder nenhum ataque</span> <b>+3<small> pontos</small></b></li>
+            <li><span>Cada 100 tropas doadas durante a Liga, até 7 pontos</span> <b>+1<small> ponto</small></b></li>
           </ul>
         </div>
       </div>
