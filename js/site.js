@@ -194,10 +194,23 @@
         : quem.length ? quem.map((j) => `<li>${cvImg(j.cv)}<span class="nome">${esc(j.nome)}</span><span class="restam">${g.ataquesPorMembro - j.ataques.length} ataque${g.ataquesPorMembro - j.ataques.length > 1 ? "s" : ""}</span></li>`).join("")
         : "<li>Todo mundo já atacou.</li>";
     }
+    // Cada ataque com o alvo; "espelho" só vem preenchido no 1º ataque da guerra normal.
+    const ataque = (a) => `<div class="ataque">${tres(a.estrelas)}<b>${num(a.destruicao)}%</b>${a.alvo ? `<span>na <span class="pos">${a.alvo.posicao}</span> ${esc(a.alvo.nome)}</span>` : ""}${
+      a.espelho === true ? `<span class="marca-espelho sim">Espelho</span>` : a.espelho === false ? `<span class="marca-espelho">Fora do espelho</span>` : ""}</div>`;
+    if ($("#nota-espelho")) $("#nota-espelho").hidden = !(g?.jogadores || []).some((j) => j.ataques.some((a) => typeof a.espelho === "boolean"));
     const tj = $("#guerra-jogadores tbody");
     if (tj) tj.innerHTML = (g?.jogadores || []).map((j) =>
-      `<tr><td><span class="pos">${j.posicao}</span></td><td class="nome">${esc(j.nome)}</td><td>${cvCelula(j.cv)}</td><td>${j.ataques.length} de ${g.ataquesPorMembro}</td><td class="ataques">${j.ataques.map((a) => `<span>${tres(a.estrelas)} ${num(a.destruicao)}%</span>`).join("") || "–"}</td></tr>`
+      `<tr><td><span class="pos">${j.posicao}</span></td><td class="nome">${esc(j.nome)}</td><td>${cvCelula(j.cv)}</td><td>${j.ataques.length} de ${g.ataquesPorMembro}</td><td>${j.ataques.map(ataque).join("") || "–"}</td></tr>`
     ).join("") || `<tr><td class="vazio" colspan="5">Sem guerra agora.</td></tr>`;
+
+    const disp = $("#disponiveis");
+    if (disp) {
+      const com = (dados.membros || []).filter((m) => typeof m.perfil?.querGuerra === "boolean").sort((a, b) => b.cv - a.cv);
+      const grupo = (titulo, classe, lista) => `<div class="painel disp ${classe}"><h3>${titulo} <b>${lista.length}</b></h3>
+        <ul>${lista.map((m) => `<li>${cvImg(m.cv)}<span class="nome">${esc(m.nome)}</span></li>`).join("") || "<li>Ninguém.</li>"}</ul></div>`;
+      disp.innerHTML = com.length ? grupo("Dentro", "dentro", com.filter((m) => m.perfil.querGuerra)) + grupo("Fora", "fora", com.filter((m) => !m.perfil.querGuerra))
+        : `<div class="painel"><p>Sem essa informação agora.</p></div>`;
+    }
 
     const c = dados.cla || {};
     if ($("#historico-total")) $("#historico-total").textContent =
@@ -255,6 +268,25 @@
       `<tr><td class="nome">${esc(p.nome)}</td><td>${p.ataques} de ${p.limite}</td><td>${num(p.ouro)}</td></tr>`).join("")
       || `<tr><td class="vazio" colspan="3">Ninguém atacou ainda.</td></tr>`;
 
+    const ra = $("#raids-anteriores tbody");
+    if (ra) ra.innerHTML = (dados.raidsAnteriores || []).map((x) =>
+      `<tr><td>${dataCurta(x.inicio)} a ${dataCurta(x.fim)}</td><td><b>${num(x.ouro)}</b></td><td>${x.raids}</td><td>${num(x.ataques)}</td><td>${x.participantes}</td></tr>`).join("")
+      || `<tr><td class="vazio" colspan="5">Sem Raids anteriores registrados.</td></tr>`;
+    const pr = $("#raid-participacao"), part = dados.participacaoRaids;
+    if (pr) {
+      const linhas = (lista) => `<ul>${lista.map((m) => `<li>${cvImg(m.cv)}<span class="nome">${esc(m.nome)}</span><span class="nota">${num(m.ouro)} de ouro</span><b class="vezes">${m.raids} de ${part.total}</b></li>`).join("")}</ul>`;
+      const m = part?.membros || [], MOSTRAR = 10;
+      pr.innerHTML = m.length ? linhas(m.slice(0, MOSTRAR)) + (m.length > MOSTRAR ? `<details><summary>Ver todos os ${m.length} membros</summary>${linhas(m.slice(MOSTRAR))}</details>` : "")
+        : "<p>Sem Raids encerrados registrados.</p>";
+    }
+
+    const vg = $("#vagas"), cl = dados.cla || {};
+    if (vg && typeof cl.vagas === "number") {
+      vg.innerHTML = cl.vagas ? `<b class="placar-num">${cl.vagas}</b><span>${cl.vagas === 1 ? "vaga aberta" : "vagas abertas"} agora<small>${cl.membros} de ${cl.membros + cl.vagas} membros</small></span>`
+        : `<span>Clã cheio agora<small>Fale com a liderança para saber da próxima vaga.</small></span>`;
+      vg.hidden = false;
+    }
+
     const dz = $("#destaques"), d = dados.destaques || {};
     const item = (icone, titulo, valor, extra) => `<li class="painel destaque"><div class="icone"><img src="${icone}" alt="" width="58" height="58"></div><div><h3>${titulo}</h3><strong>${valor}</strong><span class="nota">${extra}</span></div></li>`;
     if (dz) dz.innerHTML = [
@@ -271,6 +303,25 @@
     tabelaMembros(dados.membros || []);
   }
 
+  // ---------- Perfil do jogador, aberto pelo nome na tabela ----------
+  const HEROIS = { "Barbarian King": "Rei Bárbaro", "Archer Queen": "Rainha Arqueira", "Grand Warden": "Grande Guardião", "Royal Champion": "Campeã Real", "Minion Prince": "Príncipe Servo" };
+  function abrirPerfil(m) {
+    const dlg = $("#perfil"), p = m.perfil;
+    const dado = (rotulo, valor) => `<div><dt>${rotulo}</dt><dd>${valor}</dd></div>`;
+    dlg.innerHTML = `<form method="dialog"><button class="btn btn-azul btn-pequeno" aria-label="Fechar perfil">Fechar</button></form>
+      <header>${cvImg(m.cv)}<div><h2 id="perfil-nome">${esc(m.nome)}</h2><p class="nota">${esc(m.funcao)} · CV ${m.cv} · ${esc(m.tag)}</p></div></header>
+      ${p ? `${typeof p.querGuerra === "boolean" ? `<p class="disp-selo ${p.querGuerra ? "dentro" : "fora"}">${p.querGuerra ? "Dentro da guerra" : "Fora da guerra"}</p>` : ""}
+      <dl>${dado("Estrelas de guerra", num(p.estrelasGuerra))}${dado("Ataques vencidos", num(p.ataquesVencidos))}${dado("Defesas vencidas", num(p.defesasVencidas))}
+        ${dado("Troféus agora", num(m.trofeus))}${dado("Recorde de troféus", num(p.recordeTrofeus))}${dado("Tropas doadas", num(m.doou))}</dl>
+      <h3>Heróis</h3>
+      <ul class="herois">${p.herois.map((h) => `<li><span class="nome">${esc(HEROIS[h.nome] || h.nome)}</span><b>${h.nivel}<small> de ${h.maximo}</small></b></li>`).join("") || "<li>Nenhum herói ainda.</li>"}</ul>`
+      : `<p>O jogo não devolveu os detalhes deste jogador agora. Tente de novo em alguns minutos.</p>`}
+      <a class="btn btn-pequeno" href="https://link.clashofclans.com/pt?action=OpenPlayerProfile&amp;tag=${encodeURIComponent(m.tag)}">Abrir no jogo</a>`;
+    dlg.showModal();
+    if (window.gsap && matchMedia("(prefers-reduced-motion: no-preference)").matches)
+      gsap.fromTo(dlg, { y: 24, scale: .96 }, { y: 0, scale: 1, duration: .25, ease: "back.out(1.6)", clearProps: "transform", overwrite: true });
+  }
+
   function tabelaMembros(membros) {
     const t = $("#membros");
     if (!t) return;
@@ -285,13 +336,19 @@
         return desc ? -r : r;
       });
       t.querySelector("tbody").innerHTML = lista.map((m, i) =>
-        `<tr><td><span class="pos">${i + 1}</span></td><td><span class="nome">${esc(m.nome)}</span><br><span class="funcao">${esc(m.funcao)}</span></td><td>${cvCelula(m.cv)}</td><td><span class="cel-icone">${trofeu(m)}<b>${num(m.trofeus)}</b></span></td><td><b>${num(m.doou)}</b></td><td>${num(m.recebeu)}</td></tr>`).join("");
+        `<tr><td><span class="pos">${i + 1}</span></td><td><button type="button" class="nome abre-perfil" data-tag="${esc(m.tag)}" aria-haspopup="dialog">${esc(m.nome)}</button><span class="funcao">${esc(m.funcao)}</span></td><td>${cvCelula(m.cv)}</td><td><span class="cel-icone">${trofeu(m)}<b>${num(m.trofeus)}</b></span></td><td><b>${num(m.doou)}</b></td><td>${num(m.recebeu)}</td></tr>`).join("");
       t.querySelectorAll("th").forEach((th) => {
         const b = th.querySelector("button");
         if (b?.dataset.chave === chave) th.setAttribute("aria-sort", desc ? "descending" : "ascending");
         else th.removeAttribute("aria-sort");
       });
     };
+    t.querySelector("tbody").addEventListener("click", (e) => {
+      const b = e.target.closest(".abre-perfil");
+      if (b) abrirPerfil(membros.find((m) => m.tag === b.dataset.tag));
+    });
+    // Clique fora do cartão (no fundo escuro) também fecha.
+    $("#perfil").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
     t.querySelectorAll("th button").forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.chave === chave) desc = !desc;
       else { chave = b.dataset.chave; desc = typeof membros[0]?.[chave] === "number"; }
