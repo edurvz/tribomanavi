@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-22T20:49:32Z",
+ "atualizado": "2026-12-23T01:18:09Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -23,7 +23,7 @@
    "tag": "#V888QU8U",
    "cv": 14,
    "funcao": "Ancião",
-   "trofeus": 287,
+   "trofeus": 411,
    "doou": 205,
    "recebeu": 201,
    "xp": 183,
@@ -37,7 +37,7 @@
    "tag": "#P89LC2GRV",
    "cv": 15,
    "funcao": "Ancião",
-   "trofeus": 272,
+   "trofeus": 330,
    "doou": 83,
    "recebeu": 299,
    "xp": 184,
@@ -51,13 +51,27 @@
    "tag": "#9QLPLGPCP",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 231,
+   "trofeus": 302,
    "doou": 882,
-   "recebeu": 48,
+   "recebeu": 96,
    "xp": 186,
    "liga": {
     "nome": "P.E.K.K.A League 22",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+   }
+  },
+  {
+   "nome": "Hashirama",
+   "tag": "#R02VULYCR",
+   "cv": 16,
+   "funcao": "Colíder",
+   "trofeus": 163,
+   "doou": 3633,
+   "recebeu": 9931,
+   "xp": 163,
+   "liga": {
+    "nome": "Titan League 27",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/1AhObOl55grQIWnGmn1J9qMWq5pmRA3aBObfYkQEjko.png"
    }
   },
   {
@@ -66,7 +80,7 @@
    "cv": 15,
    "funcao": "Colíder",
    "trofeus": 147,
-   "doou": 646,
+   "doou": 692,
    "recebeu": 1004,
    "xp": 149,
    "liga": {
@@ -94,7 +108,7 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 87,
-   "doou": 808,
+   "doou": 891,
    "recebeu": 0,
    "xp": 189,
    "liga": {
@@ -276,26 +290,12 @@
    "cv": 16,
    "funcao": "Ancião",
    "trofeus": 0,
-   "doou": 956,
+   "doou": 1039,
    "recebeu": 604,
    "xp": 153,
    "liga": {
     "nome": "Dragon League 29",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/DIMeRH3N4lrNObA3zAmk_eUin8nvNeLR89qYznnA--s.png"
-   }
-  },
-  {
-   "nome": "Hashirama",
-   "tag": "#R02VULYCR",
-   "cv": 16,
-   "funcao": "Colíder",
-   "trofeus": 0,
-   "doou": 3631,
-   "recebeu": 9599,
-   "xp": 162,
-   "liga": {
-    "nome": "Titan League 27",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/1AhObOl55grQIWnGmn1J9qMWq5pmRA3aBObfYkQEjko.png"
    }
   },
   {
@@ -318,7 +318,7 @@
    "cv": 14,
    "funcao": "Membro",
    "trofeus": 0,
-   "doou": 796,
+   "doou": 879,
    "recebeu": 0,
    "xp": 178,
    "liga": {
@@ -346,7 +346,7 @@
    "cv": 15,
    "funcao": "Ancião",
    "trofeus": 0,
-   "doou": 638,
+   "doou": 721,
    "recebeu": 83,
    "xp": 177,
    "liga": {
@@ -580,7 +580,7 @@
   }
  ],
  "guerra": {
-  "estado": "preparation",
+  "estado": "inWar",
   "tipo": "normal",
   "tamanho": 15,
   "ataquesPorMembro": 2,
@@ -590,38 +590,72 @@
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
-   "estrelas": 0,
-   "destruicao": 0.0,
-   "ataques": 0,
+   "estrelas": 14,
+   "destruicao": 32.6,
+   "ataques": 5,
    "brasao": "https://api-assets.clashofclans.com/badges/200/2RMMryPvByzQ3twIaQEbr5KpmmyQecyaWgh3L9oPSkI.png"
   },
   "eles": {
    "nome": "Legion",
    "tag": "#29LRUGLYR",
-   "estrelas": 0,
-   "destruicao": 0.0,
-   "ataques": 0,
+   "estrelas": 3,
+   "destruicao": 11.9,
+   "ataques": 2,
    "brasao": "https://api-assets.clashofclans.com/badges/200/snQ1zwTE6YdtpkAJJ_Gzyn9vY1XpjOrWgWb_QBA_Zhc.png"
   },
-  "faltam": [],
+  "faltam": [
+   "wederson",
+   "Lous",
+   "João pedro",
+   "H1R05H1",
+   "tiquin",
+   "alanzinho",
+   "Alienware",
+   "NAN UCHIHA",
+   "Luís Novack",
+   "rafa kk1809",
+   "LUAN",
+   "isaac uchiha",
+   "Lone Wolf",
+   "philip.wak"
+  ],
   "jogadores": [
    {
     "nome": "wederson",
     "cv": 18,
     "posicao": 1,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
    },
    {
     "nome": "Lous",
     "cv": 16,
     "posicao": 2,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
    },
    {
     "nome": "Hashirama",
     "cv": 16,
     "posicao": 3,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100
+     }
+    ]
    },
    {
     "nome": "João pedro",
@@ -681,7 +715,12 @@
     "nome": "isaac uchiha",
     "cv": 14,
     "posicao": 13,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 2,
+      "destruicao": 89
+     }
+    ]
    },
    {
     "nome": "Lone Wolf",
@@ -701,29 +740,29 @@
     "nome": "wazu",
     "cv": 18,
     "posicao": 1,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Poseidon",
     "cv": 16,
     "posicao": 2,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "BLOODWOLF",
     "cv": 16,
     "posicao": 3,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "Good game",
     "cv": 15,
     "posicao": 4,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 3,
+    "destruicao": 100
    },
    {
     "nome": "blázé_príñçé",
@@ -762,7 +801,7 @@
    },
    {
     "nome": "SeñorSwag",
-    "cv": 14,
+    "cv": 15,
     "posicao": 10,
     "estrelas": 0,
     "destruicao": 0
@@ -785,8 +824,8 @@
     "nome": "Redemption.ZXC",
     "cv": 14,
     "posicao": 13,
-    "estrelas": 0,
-    "destruicao": 0
+    "estrelas": 2,
+    "destruicao": 89
    },
    {
     "nome": "taggs",
@@ -1453,8 +1492,12 @@
  "destaques": {
   "doador": {
    "nome": "Hashirama",
-   "doou": 3631
+   "doou": 3633
   },
-  "mvp": null
+  "mvp": {
+   "nome": "Hashirama",
+   "estrelas": 6,
+   "destruicao": 200
+  }
  }
 }
