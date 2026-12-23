@@ -1,0 +1,170 @@
+/* Partes interativas (js/interativo.js): painel "Quem é você?", mapa da guerra, simulador, ranking, conquistas e cartão. */
+.eu { margin-bottom: var(--entre-secoes, 3rem); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem clamp(1rem, 3vw, 2.2rem); align-items: center; }
+.eu[hidden] { display: none; }
+.eu h2 { margin: 0 0 .2rem; }
+.eu h2:focus { outline: none; }
+.eu p { margin: 0; }
+.eu-quem { display: flex; align-items: center; gap: .8rem; }
+.eu-quem .cv-img { width: 4.6rem; height: 4.6rem; }
+.eu-plano { display: grid; gap: .5rem; }
+.eu-plano h3 { margin: 0; font-size: 1.3rem; color: #fff; }
+.eu-acoes { display: grid; gap: .5rem; }
+.alvos { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; }
+.alvos a { display: flex; align-items: center; gap: .5rem; min-height: 48px; padding: .2rem .8rem .2rem .4rem; border-radius: 12px; background: var(--noite-2); border: 2px solid var(--ameixa-3); }
+.alvos a:hover { border-color: var(--ouro); }
+.eu-escolha { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem) auto; gap: 1rem; align-items: end; }
+label { display: grid; gap: .3rem; font: 800 .9rem/1.3 var(--corpo); color: var(--texto-2); }
+select, input {
+  width: 100%; min-height: 50px; padding: .4rem .8rem; border-radius: 12px; border: 3px solid var(--ameixa-3);
+  background-color: var(--noite); color: #fff; font: 700 1rem/1.3 var(--corpo); color-scheme: dark; caret-color: var(--ouro);
+}
+select:hover, input:hover { border-color: var(--ouro-escuro); }
+.sou-eu .vila-nome, .sou-eu .rk-nome b { color: var(--ouro-claro); }
+
+/* ---------- Mapa ---------- */
+.modos { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.modos button {
+  min-height: 46px; padding: .4rem 1.1rem; border-radius: 12px; border: 3px solid var(--ameixa-3); cursor: pointer;
+  background: var(--ameixa); color: var(--texto-2); font: 800 1rem/1.2 var(--corpo); transition: background .15s, transform .1s;
+}
+.modos button:hover { background: var(--ameixa-3); color: #fff; }
+.modos button:active { transform: translateY(2px); }
+.modos button[aria-pressed="true"] { background: var(--ouro); border-color: var(--contorno); color: var(--contorno); }
+.sem-guerra .modos, .sem-guerra .mapa, .sem-guerra .legenda { display: none; }
+.mapa {
+  position: relative; display: grid; grid-template-columns: minmax(0, 18rem) minmax(5rem, 1fr) minmax(0, 18rem);
+  padding: 1rem clamp(.5rem, 2vw, 1.2rem) 1.2rem; border-radius: var(--raio); border: 4px solid var(--ameixa-3);
+  background: radial-gradient(60% 45% at 50% 50%, #34170b, transparent), var(--noite-2);
+}
+.mapa-cla { margin: 0 0 .5rem; color: #fff; overflow-wrap: anywhere; text-align: right; }
+.mapa-cla.eles { grid-column: 3; text-align: left; }
+.mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mapa path { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke: var(--linha); }
+.mapa circle { fill: var(--linha); }
+.mapa svg g { --linha: #9b9b9b; opacity: .85; transition: opacity .2s; }
+.mapa svg .e3, .legenda .e3 { --linha: var(--verde-claro); }
+.mapa svg .e2, .legenda .e2 { --linha: var(--ouro); }
+.mapa svg .apagada { opacity: .1; }
+.mapa-lado { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 4.1rem; z-index: 1; min-width: 0; }
+.mapa-lado.nos { grid-column: 1; }
+.mapa-lado.eles { grid-column: 3; }
+.mapa-lado.nos li:nth-child(even) { padding-right: 2.6rem; }
+.mapa-lado.eles li:nth-child(even) { padding-left: 2.6rem; }
+.vila { display: flex; flex-direction: row-reverse; justify-content: flex-start; align-items: center; gap: .6rem; width: 100%; height: 3.9rem; padding: 0 .3rem; border: 0; border-radius: 12px; background: none; color: #fff; font: 800 .95rem/1.2 var(--corpo); text-align: right; cursor: pointer; }
+.eles .vila { flex-direction: row; text-align: left; }
+.vila:hover, .vila.aberta { background: rgba(255,255,255,.1); }
+.vila-img { position: relative; flex: none; transition: transform .15s; }
+.vila:hover .vila-img, .vila.aberta .vila-img { transform: scale(1.1); }
+.vila:active .vila-img { transform: scale(.94); }
+.vila-img .cv-img { width: 3.6rem; height: 3.6rem; }
+.vila-img .pos { position: absolute; bottom: -.1rem; left: -.35rem; min-width: 1.6rem; height: 1.6rem; font-size: .9rem; }
+.vila-txt { min-width: 0; display: grid; gap: .15rem; justify-items: end; }
+.eles .vila-txt { justify-items: start; }
+.vila-nome { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vila .tres img, .vila .tres .vazia { width: 1.15rem; height: 1.15rem; }
+.vila.fechada .vila-nome { color: var(--texto-3); }
+.vila.simulada { background: rgba(255,90,31,.22); }
+.vila-dono { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .1rem .5rem; border-radius: 6px; background: var(--ouro); color: var(--contorno); font-size: .8rem; }
+.mapa-detalhe {
+  position: absolute; z-index: 3; left: 50%; width: min(19rem, 44%); translate: -50% 0; padding: 1rem;
+  background: var(--ameixa); border: 3px solid var(--ouro); border-radius: 14px; box-shadow: 0 10px 26px rgba(0,0,0,.6);
+}
+.mapa-detalhe[hidden] { display: none; }
+.mapa-detalhe h3 { margin: 0 2.4rem 0 0; color: #fff; overflow-wrap: anywhere; }
+.mapa-detalhe h4 { margin: .8rem 0 .3rem; }
+.mapa-detalhe p { margin: 0; }
+.mapa-detalhe ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+.mapa-detalhe li { display: flex; align-items: center; gap: .4rem; padding: .3rem .5rem; border-radius: 8px; background: var(--noite-2); font-size: .9rem; }
+.mapa-detalhe li .nome { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mapa-detalhe li .tres img, .mapa-detalhe li .tres .vazia { width: 1rem; height: 1rem; }
+.mapa-detalhe .btn { width: 100%; margin-top: .8rem; }
+.mapa-detalhe .reservada { margin-top: .8rem; }
+.md-fechar { position: absolute; top: .3rem; right: .3rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: #fff; cursor: pointer; }
+.md-fechar:hover { background: var(--ameixa-3); }
+.erro:empty { display: none; }
+.erro { color: #ff8f8c; font-weight: 800; }
+.btn:disabled { opacity: .55; cursor: wait; }
+.legenda { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: .7rem 0 0; padding: 0; font: 700 .9rem/1.3 var(--corpo); color: var(--texto-2); }
+.legenda[hidden] { display: none; }
+.legenda li { --linha: #9b9b9b; display: flex; align-items: center; gap: .5rem; }
+.legenda li::before { content: ""; width: 1.6rem; height: 4px; border-radius: 4px; background: var(--linha); }
+
+/* ---------- Simulador ---------- */
+.sim-barra { position: sticky; top: 4.2rem; z-index: 4; margin-bottom: .8rem; padding: .6rem 1rem; text-align: center; border-radius: 14px; border: 3px solid var(--ouro); background: var(--noite); }
+.sim-barra[hidden] { display: none; }
+.sim-barra p { margin: 0; }
+.sim-barra .placar-num { font-size: 2.2rem; }
+.sim-barra .resultado { font-size: 1.3rem; line-height: 1.2; }
+.simulador { text-align: center; margin-bottom: 1rem; }
+.simulador[hidden] { display: none; }
+.simulador p { margin: 0 0 .5rem; }
+.sim-placar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .8rem; font-weight: 800; }
+.sim-placar span:first-child { text-align: right; } .sim-placar span:last-child { text-align: left; }
+.sim-placar .placar-num { vertical-align: middle; margin: 0 .3rem; }
+.simulador .acoes { justify-content: center; }
+
+/* ---------- Ranking e conquistas ---------- */
+.lista-rank ol { list-style: none; margin: 0; padding: 0; }
+.lista-rank li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: .7rem; padding: .5rem 0; }
+.lista-rank li + li { border-top: 2px solid var(--ameixa-3); }
+.lista-rank .cv-img { width: 2.3rem; height: 2.3rem; }
+.rk-nome b { display: block; overflow-wrap: anywhere; }
+.rk-nome small { display: block; font: 700 .82rem/1.35 var(--corpo); color: var(--texto-3); }
+.lista-rank .cel-estrela b { font: 400 1.4rem/1 var(--titulo); }
+.lista-rank details { margin: .4rem 0 0; padding: 0; background: none; border: 0; }
+.conquistas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; align-items: start; }
+.medalha { margin: 0; }
+.medalha summary { display: flex; align-items: center; gap: .7rem; min-height: 48px; }
+.medalha summary > span { flex: 1; min-width: 0; }
+.medalha img { width: 2.6rem; height: 2.6rem; object-fit: contain; flex: none; }
+.medalha b { display: block; line-height: 1.2; }
+.medalha small { font: 700 .82rem/1.3 var(--corpo); color: var(--ouro-claro); }
+.medalha.vazia small { color: var(--texto-3); }
+.medalha.vazia img { opacity: .45; }
+.medalha p { margin: .6rem 0 0; }
+.medalhas-perfil { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.1rem; padding: 0; }
+.medalhas-perfil li { display: flex; align-items: center; gap: .4rem; padding: .3rem .7rem .3rem .4rem; border-radius: 10px; background: var(--noite-2); font-weight: 800; font-size: .9rem; }
+.medalhas-perfil img { width: 1.8rem; height: 1.8rem; object-fit: contain; }
+
+/* Histórico: 8 últimas até tocar em "Ver todas" (mesmo número do site.js) */
+#historico.curta tbody tr:nth-child(n+9) { display: none; }
+.historico-mais { margin-top: .8rem; }
+.historico-mais[hidden] { display: none; }
+
+/* ---------- Janelas ---------- */
+.fechar { float: right; margin: 0 0 .5rem .5rem; }
+.codigo { display: grid; gap: 1rem; }
+.codigo p { margin: 0; }
+.cartao-img { width: 100%; height: auto; border-radius: 12px; margin-bottom: 1rem; }
+
+/* ---------- Ainda não atacaram: largura toda ---------- */
+.faltam-todos .faltam { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.faltam-todos details { margin: .6rem 0 0; padding: 0; background: none; border: 0; }
+
+@media (max-width: 640px) {
+  .conquistas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .conquistas .medalha { padding: .3rem .6rem; }
+  .medalha summary { padding-inline: 0; }
+  .medalha summary { gap: .45rem; font-size: .9rem; }
+  .medalha img { width: 1.9rem; height: 1.9rem; }
+  .conquistas li:has(.medalha[open]) { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .eu { grid-template-columns: minmax(0, 1fr); }
+  .eu-acoes { display: flex; flex-wrap: wrap; }
+  .eu-escolha { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .mapa { grid-template-columns: minmax(0, 1fr) 2.6rem minmax(0, 1fr); padding-inline: .3rem; }
+  .mapa .mapa-lado li:nth-child(n) { padding: 0; }
+  .vila { gap: .35rem; font-size: .85rem; }
+  .vila-img .cv-img { width: 2.8rem; height: 2.8rem; }
+  .vila-img .pos { min-width: 1.4rem; height: 1.4rem; font-size: .8rem; }
+  .vila .tres img, .vila .tres .vazia { width: .95rem; height: .95rem; }
+  .modos button { flex: 1 1 30%; padding: .4rem .3rem; font-size: .9rem; }
+  /* No celular o detalhe sobe do rodapé, acima do menu. */
+  .mapa-detalhe { position: fixed; top: auto !important; bottom: calc(5.6rem + env(safe-area-inset-bottom)); left: .6rem; right: .6rem; width: auto; translate: none; max-height: 55dvh; overflow-y: auto; z-index: 25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vila-img, .modos button, .mapa svg g { transition: none; }
+}
