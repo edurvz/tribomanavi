@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24T16:25:33Z",
+ "atualizado": "2026-12-24T21:29:53Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -24,7 +24,7 @@
    "tag": "#V888QU8U",
    "cv": 14,
    "funcao": "Ancião",
-   "trofeus": 453,
+   "trofeus": 484,
    "doou": 205,
    "recebeu": 201,
    "xp": 183,
@@ -163,6 +163,108 @@
    }
   },
   {
+   "nome": "alanzinho",
+   "tag": "#9QLPLGPCP",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 351,
+   "doou": 882,
+   "recebeu": 96,
+   "xp": 187,
+   "liga": {
+    "nome": "P.E.K.K.A League 22",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 428,
+    "recordeTrofeus": 3190,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 88,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 77,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 57,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 29,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 55,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 4,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
+   "nome": "tiquin",
+   "tag": "#QVYUJ8J2G",
+   "cv": 16,
+   "funcao": "Ancião",
+   "trofeus": 345,
+   "doou": 286,
+   "recebeu": 1312,
+   "xp": 137,
+   "liga": {
+    "nome": "P.E.K.K.A League 24",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 416,
+    "recordeTrofeus": 524,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 47,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 41,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 27,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 3,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 30,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 5,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
    "nome": "patrik",
    "tag": "#P89LC2GRV",
    "cv": 15,
@@ -214,102 +316,51 @@
    }
   },
   {
-   "nome": "alanzinho",
-   "tag": "#9QLPLGPCP",
+   "nome": "Alienware",
+   "tag": "#GYUUURG0Y",
    "cv": 15,
-   "funcao": "Membro",
-   "trofeus": 341,
-   "doou": 882,
-   "recebeu": 96,
-   "xp": 186,
+   "funcao": "Colíder",
+   "trofeus": 265,
+   "doou": 160,
+   "recebeu": 415,
+   "xp": 148,
    "liga": {
-    "nome": "P.E.K.K.A League 22",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/iTWXPUUFQy0uEb7NDpMTyzGMFOJvlC4SLAqlHYgC8do.png"
+    "nome": "Dragon League 28",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/YCZ7O_3_c8eCBYvX-92qiWeLc6Md6eNJ5A8O-2vUg7I.png"
    },
    "perfil": {
     "querGuerra": true,
-    "estrelasGuerra": 428,
-    "recordeTrofeus": 3190,
+    "estrelasGuerra": 626,
+    "recordeTrofeus": 514,
     "herois": [
      {
       "nome": "Barbarian King",
-      "nivel": 88,
+      "nivel": 89,
       "maximo": 115
      },
      {
       "nome": "Archer Queen",
-      "nivel": 77,
+      "nivel": 87,
       "maximo": 115
      },
      {
       "nome": "Grand Warden",
-      "nivel": 57,
+      "nivel": 65,
       "maximo": 90
      },
      {
       "nome": "Royal Champion",
-      "nivel": 29,
+      "nivel": 38,
       "maximo": 60
      },
      {
       "nome": "Minion Prince",
-      "nivel": 55,
+      "nivel": 70,
       "maximo": 100
      },
      {
       "nome": "Dragon Duke",
-      "nivel": 4,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
-   "nome": "tiquin",
-   "tag": "#QVYUJ8J2G",
-   "cv": 16,
-   "funcao": "Ancião",
-   "trofeus": 331,
-   "doou": 286,
-   "recebeu": 1312,
-   "xp": 137,
-   "liga": {
-    "nome": "P.E.K.K.A League 24",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 416,
-    "recordeTrofeus": 524,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 47,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 41,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 27,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 3,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 30,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 5,
+      "nivel": 10,
       "maximo": 30
      }
     ]
@@ -418,64 +469,13 @@
    }
   },
   {
-   "nome": "Alienware",
-   "tag": "#GYUUURG0Y",
-   "cv": 15,
-   "funcao": "Colíder",
-   "trofeus": 224,
-   "doou": 107,
-   "recebeu": 332,
-   "xp": 148,
-   "liga": {
-    "nome": "Dragon League 28",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/YCZ7O_3_c8eCBYvX-92qiWeLc6Md6eNJ5A8O-2vUg7I.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 626,
-    "recordeTrofeus": 514,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 89,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 87,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 65,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 38,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 70,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 10,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
    "nome": "rafa kk1809",
    "tag": "#R8QJPY28U",
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 177,
    "doou": 653,
-   "recebeu": 1521,
+   "recebeu": 1574,
    "xp": 129,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -559,7 +559,7 @@
      },
      {
       "nome": "Minion Prince",
-      "nivel": 58,
+      "nivel": 59,
       "maximo": 100
      },
      {
@@ -626,7 +626,7 @@
    "tag": "#2LCV2Q2LR",
    "cv": 15,
    "funcao": "Membro",
-   "trofeus": 117,
+   "trofeus": 143,
    "doou": 973,
    "recebeu": 0,
    "xp": 189,
@@ -922,7 +922,7 @@
    "tag": "#GUCJRRRU9",
    "cv": 14,
    "funcao": "Ancião",
-   "trofeus": 67,
+   "trofeus": 78,
    "doou": 134,
    "recebeu": 650,
    "xp": 136,
@@ -1100,7 +1100,7 @@
      },
      {
       "nome": "Royal Champion",
-      "nivel": 39,
+      "nivel": 40,
       "maximo": 60
      },
      {
@@ -1321,7 +1321,7 @@
    "cv": 15,
    "funcao": "Ancião",
    "trofeus": 0,
-   "doou": 804,
+   "doou": 839,
    "recebeu": 83,
    "xp": 177,
    "liga": {
@@ -1622,7 +1622,7 @@
    "cv": 14,
    "funcao": "Membro",
    "trofeus": 0,
-   "doou": 673,
+   "doou": 721,
    "recebeu": 0,
    "xp": 196,
    "liga": {
@@ -1636,7 +1636,7 @@
     "herois": [
      {
       "nome": "Barbarian King",
-      "nivel": 79,
+      "nivel": 80,
       "maximo": 115
      },
      {
@@ -1656,7 +1656,7 @@
      },
      {
       "nome": "Minion Prince",
-      "nivel": 56,
+      "nivel": 57,
       "maximo": 100
      }
     ]
