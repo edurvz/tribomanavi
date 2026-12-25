@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T08:56:20Z",
+ "atualizado": "2026-12-25T16:30:34Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -66,6 +66,57 @@
    }
   },
   {
+   "nome": "tiquin",
+   "tag": "#QVYUJ8J2G",
+   "cv": 16,
+   "funcao": "Ancião",
+   "trofeus": 429,
+   "doou": 354,
+   "recebeu": 1312,
+   "xp": 137,
+   "liga": {
+    "nome": "P.E.K.K.A League 24",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 416,
+    "recordeTrofeus": 524,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 47,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 41,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 27,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 3,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 30,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 5,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
    "nome": "Lone Wolf",
    "tag": "#GCGJV8YVR",
    "cv": 14,
@@ -112,114 +163,12 @@
    }
   },
   {
-   "nome": "Lous",
-   "tag": "#Q0YJG92U2",
-   "cv": 16,
-   "funcao": "Ancião",
-   "trofeus": 374,
-   "doou": 1331,
-   "recebeu": 604,
-   "xp": 154,
-   "liga": {
-    "nome": "Dragon League 29",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/DIMeRH3N4lrNObA3zAmk_eUin8nvNeLR89qYznnA--s.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 843,
-    "recordeTrofeus": 2532,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 87,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 89,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 70,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 45,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 65,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 15,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
-   "nome": "tiquin",
-   "tag": "#QVYUJ8J2G",
-   "cv": 16,
-   "funcao": "Ancião",
-   "trofeus": 371,
-   "doou": 286,
-   "recebeu": 1312,
-   "xp": 137,
-   "liga": {
-    "nome": "P.E.K.K.A League 24",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/vxV7LI0votsz0_n-8lW-Lag96D5HwKsEgEk_7247zC4.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 416,
-    "recordeTrofeus": 524,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 47,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 41,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 27,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 3,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 30,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 5,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
    "nome": "wederson",
    "tag": "#2JV0UC2JP",
    "cv": 18,
    "funcao": "Ancião",
-   "trofeus": 368,
-   "doou": 2078,
+   "trofeus": 408,
+   "doou": 2161,
    "recebeu": 1318,
    "xp": 240,
    "liga": {
@@ -265,13 +214,115 @@
    }
   },
   {
+   "nome": "Alienware",
+   "tag": "#GYUUURG0Y",
+   "cv": 15,
+   "funcao": "Colíder",
+   "trofeus": 397,
+   "doou": 205,
+   "recebeu": 830,
+   "xp": 148,
+   "liga": {
+    "nome": "Dragon League 28",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/YCZ7O_3_c8eCBYvX-92qiWeLc6Md6eNJ5A8O-2vUg7I.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 626,
+    "recordeTrofeus": 514,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 89,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 87,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 65,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 39,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 70,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 10,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Lous",
+   "tag": "#Q0YJG92U2",
+   "cv": 16,
+   "funcao": "Ancião",
+   "trofeus": 374,
+   "doou": 1331,
+   "recebeu": 604,
+   "xp": 154,
+   "liga": {
+    "nome": "Dragon League 29",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/DIMeRH3N4lrNObA3zAmk_eUin8nvNeLR89qYznnA--s.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 843,
+    "recordeTrofeus": 2532,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 87,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 89,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 70,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 45,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 66,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 15,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
    "nome": "alanzinho",
    "tag": "#9QLPLGPCP",
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 351,
    "doou": 882,
-   "recebeu": 96,
+   "recebeu": 141,
    "xp": 187,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -294,7 +345,7 @@
      },
      {
       "nome": "Grand Warden",
-      "nivel": 57,
+      "nivel": 58,
       "maximo": 90
      },
      {
@@ -323,14 +374,14 @@
    "trofeus": 342,
    "doou": 83,
    "recebeu": 299,
-   "xp": 184,
+   "xp": 185,
    "liga": {
     "nome": "Golem League 21",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
    },
    "perfil": {
     "querGuerra": true,
-    "estrelasGuerra": 141,
+    "estrelasGuerra": 143,
     "recordeTrofeus": 3332,
     "herois": [
      {
@@ -361,57 +412,6 @@
      {
       "nome": "Dragon Duke",
       "nivel": 7,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
-   "nome": "Alienware",
-   "tag": "#GYUUURG0Y",
-   "cv": 15,
-   "funcao": "Colíder",
-   "trofeus": 338,
-   "doou": 160,
-   "recebeu": 747,
-   "xp": 148,
-   "liga": {
-    "nome": "Dragon League 28",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/YCZ7O_3_c8eCBYvX-92qiWeLc6Md6eNJ5A8O-2vUg7I.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 626,
-    "recordeTrofeus": 514,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 89,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 87,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 65,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 38,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 70,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 10,
       "maximo": 30
      }
     ]
@@ -474,8 +474,8 @@
    "cv": 16,
    "funcao": "Colíder",
    "trofeus": 199,
-   "doou": 3736,
-   "recebeu": 10259,
+   "doou": 3842,
+   "recebeu": 10478,
    "xp": 163,
    "liga": {
     "nome": "Titan League 27",
@@ -493,7 +493,7 @@
      },
      {
       "nome": "Archer Queen",
-      "nivel": 70,
+      "nivel": 72,
       "maximo": 115
      },
      {
@@ -525,8 +525,8 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 177,
-   "doou": 653,
-   "recebeu": 1574,
+   "doou": 706,
+   "recebeu": 1680,
    "xp": 129,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -627,7 +627,7 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 143,
-   "doou": 1091,
+   "doou": 1189,
    "recebeu": 0,
    "xp": 189,
    "liga": {
@@ -731,7 +731,7 @@
    "trofeus": 113,
    "doou": 552,
    "recebeu": 466,
-   "xp": 135,
+   "xp": 136,
    "liga": {
     "nome": "Witch League 18",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
@@ -964,6 +964,57 @@
    }
   },
   {
+   "nome": "Blaackeey",
+   "tag": "#LYY2PYL0C",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 76,
+   "doou": 489,
+   "recebeu": 799,
+   "xp": 162,
+   "liga": {
+    "nome": "Titan League 25",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/JLqVXdNkAGjD_yqMRDgu9KK-hDrulNPjsKU4EugHqX8.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 429,
+    "recordeTrofeus": 2602,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 76,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 75,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 50,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 27,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 51,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 8,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
    "nome": "STF.TDJ edu",
    "tag": "#20UVCP8UY",
    "cv": 16,
@@ -1060,57 +1111,6 @@
      {
       "nome": "Dragon Duke",
       "nivel": 2,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
-   "nome": "Blaackeey",
-   "tag": "#LYY2PYL0C",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 48,
-   "doou": 489,
-   "recebeu": 799,
-   "xp": 162,
-   "liga": {
-    "nome": "Titan League 25",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/JLqVXdNkAGjD_yqMRDgu9KK-hDrulNPjsKU4EugHqX8.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 429,
-    "recordeTrofeus": 2602,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 76,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 75,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 50,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 27,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 51,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 7,
       "maximo": 30
      }
     ]
@@ -1381,7 +1381,7 @@
     "herois": [
      {
       "nome": "Barbarian King",
-      "nivel": 87,
+      "nivel": 88,
       "maximo": 115
      },
      {
@@ -1600,7 +1600,7 @@
      },
      {
       "nome": "Royal Champion",
-      "nivel": 32,
+      "nivel": 33,
       "maximo": 60
      },
      {
@@ -1962,7 +1962,7 @@
  ],
  "guerra": {
   "id": "#2RYP2RUYR:2026-12-24T15:36:02Z",
-  "estado": "preparation",
+  "estado": "inWar",
   "tipo": "normal",
   "tamanho": 10,
   "ataquesPorMembro": 2,
@@ -1972,20 +1972,31 @@
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
-   "estrelas": 0,
-   "destruicao": 0.0,
-   "ataques": 0,
+   "estrelas": 2,
+   "destruicao": 7.5,
+   "ataques": 1,
    "brasao": "https://api-assets.clashofclans.com/badges/200/2RMMryPvByzQ3twIaQEbr5KpmmyQecyaWgh3L9oPSkI.png"
   },
   "eles": {
    "nome": "KGF",
    "tag": "#2RYP2RUYR",
-   "estrelas": 0,
-   "destruicao": 0.0,
-   "ataques": 0,
+   "estrelas": 15,
+   "destruicao": 50.0,
+   "ataques": 5,
    "brasao": "https://api-assets.clashofclans.com/badges/200/tftAcVF975JCPh4UTmTyrSwWJ2QZCEqZHNHpX0P4iqo.png"
   },
-  "faltam": [],
+  "faltam": [
+   "wederson",
+   "Hashirama",
+   "patrik",
+   "Alienware",
+   "speed palm",
+   "Luís Novack",
+   "wederson 4",
+   "isaac uchiha",
+   "philip.wak",
+   "shanks"
+  ],
   "jogadores": [
    {
     "tag": "#2JV0UC2JP",
@@ -1993,8 +2004,8 @@
     "cv": 18,
     "posicao": 1,
     "ataques": [],
-    "sofreu": 0,
-    "sofreuDestruicao": 0
+    "sofreu": 3,
+    "sofreuDestruicao": 100
    },
    {
     "tag": "#R02VULYCR",
@@ -2002,17 +2013,27 @@
     "cv": 16,
     "posicao": 2,
     "ataques": [],
-    "sofreu": 0,
-    "sofreuDestruicao": 0
+    "sofreu": 3,
+    "sofreuDestruicao": 100
    },
    {
     "tag": "#P89LC2GRV",
     "nome": "patrik",
     "cv": 15,
     "posicao": 3,
-    "ataques": [],
-    "sofreu": 0,
-    "sofreuDestruicao": 0
+    "ataques": [
+     {
+      "estrelas": 2,
+      "destruicao": 75,
+      "alvo": {
+       "nome": "legend boy",
+       "posicao": 3
+      },
+      "espelho": true
+     }
+    ],
+    "sofreu": 3,
+    "sofreuDestruicao": 100
    },
    {
     "tag": "#GYUUURG0Y",
@@ -2029,8 +2050,8 @@
     "cv": 15,
     "posicao": 5,
     "ataques": [],
-    "sofreu": 0,
-    "sofreuDestruicao": 0
+    "sofreu": 3,
+    "sofreuDestruicao": 100
    },
    {
     "tag": "#20R88V82G",
@@ -2038,8 +2059,8 @@
     "cv": 15,
     "posicao": 6,
     "ataques": [],
-    "sofreu": 0,
-    "sofreuDestruicao": 0
+    "sofreu": 3,
+    "sofreuDestruicao": 100
    },
    {
     "tag": "#G90JQJ2JL",
@@ -2085,7 +2106,26 @@
     "posicao": 1,
     "estrelas": 0,
     "destruicao": 0,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100,
+      "alvo": {
+       "nome": "wederson",
+       "posicao": 1
+      },
+      "espelho": null
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100,
+      "alvo": {
+       "nome": "Hashirama",
+       "posicao": 2
+      },
+      "espelho": null
+     }
+    ]
    },
    {
     "nome": "GUTTS",
@@ -2099,8 +2139,8 @@
     "nome": "legend boy",
     "cv": 15,
     "posicao": 3,
-    "estrelas": 0,
-    "destruicao": 0,
+    "estrelas": 2,
+    "destruicao": 75,
     "ataques": []
    },
    {
@@ -2109,7 +2149,17 @@
     "posicao": 4,
     "estrelas": 0,
     "destruicao": 0,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100,
+      "alvo": {
+       "nome": "patrik",
+       "posicao": 3
+      },
+      "espelho": null
+     }
+    ]
    },
    {
     "nome": "TURBO",
@@ -2117,7 +2167,26 @@
     "posicao": 5,
     "estrelas": 0,
     "destruicao": 0,
-    "ataques": []
+    "ataques": [
+     {
+      "estrelas": 3,
+      "destruicao": 100,
+      "alvo": {
+       "nome": "Luís Novack",
+       "posicao": 6
+      },
+      "espelho": null
+     },
+     {
+      "estrelas": 3,
+      "destruicao": 100,
+      "alvo": {
+       "nome": "speed palm",
+       "posicao": 5
+      },
+      "espelho": null
+     }
+    ]
    },
    {
     "nome": "Wolverienz",
@@ -2660,177 +2729,30 @@
  ],
  "liga": null,
  "raid": {
-  "estado": "ended",
-  "inicio": "2026-12-18T07:00:00Z",
-  "fim": "2026-12-21T07:00:00Z",
-  "ouro": 469860,
-  "raids": 6,
-  "ataques": 138,
+  "estado": "ongoing",
+  "inicio": "2026-12-25T07:00:00Z",
+  "fim": "2026-12-28T07:00:00Z",
+  "ouro": 25770,
+  "raids": 0,
+  "ataques": 6,
   "participantes": [
-   {
-    "tag": "#LYY2PYL0C",
-    "nome": "Blaackeey",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 28141
-   },
-   {
-    "tag": "#LL8JGCRVC",
-    "nome": "LUAN",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 26498
-   },
-   {
-    "tag": "#2JV0UC2JP",
-    "nome": "wederson",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 26241
-   },
-   {
-    "tag": "#Q0YJG92U2",
-    "nome": "Lous",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 25679
-   },
-   {
-    "tag": "#28RRPRJUC",
-    "nome": "MarcosGabrielP",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 25207
-   },
-   {
-    "tag": "#Y8VGVLY2",
-    "nome": "Zeus",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 24156
-   },
-   {
-    "tag": "#20UVCP8UY",
-    "nome": "STF.TDJ edu",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 23303
-   },
-   {
-    "tag": "#G90JQJ2JL",
-    "nome": "wederson 4",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 22868
-   },
    {
     "tag": "#R02VULYCR",
     "nome": "Hashirama",
     "ataques": 6,
     "limite": 6,
-    "ouro": 21699
-   },
-   {
-    "tag": "#R0PPCUVQQ",
-    "nome": "speed palm",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 21111
-   },
-   {
-    "tag": "#QJRGQ9RRP",
-    "nome": "philip.wak",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 20878
-   },
-   {
-    "tag": "#20R88V82G",
-    "nome": "Luís Novack",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 19982
-   },
-   {
-    "tag": "#GQRGV8V22",
-    "nome": "shanks",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18714
-   },
-   {
-    "tag": "#802YYUCPY",
-    "nome": "mano da zuera",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18472
-   },
-   {
-    "tag": "#UJ88LGPR",
-    "nome": "JUNINHO",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18291
-   },
-   {
-    "tag": "#QVYUJ8J2G",
-    "nome": "tiquin",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 17613
-   },
-   {
-    "tag": "#QR8U2U2QL",
-    "nome": "Jericó",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 17484
-   },
-   {
-    "tag": "#GQLYQPC8L",
-    "nome": "BRABOXX3",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 16363
-   },
-   {
-    "tag": "#V888QU8U",
-    "nome": "isaac uchiha",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 16289
-   },
-   {
-    "tag": "#9QLPLGPCP",
-    "nome": "alanzinho",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 16273
-   },
-   {
-    "tag": "#R8QJPY28U",
-    "nome": "rafa kk1809",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 16094
-   },
-   {
-    "tag": "#YVCPGCGQ",
-    "nome": "H1R05H1",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 15644
-   },
-   {
-    "tag": "#R0VG0PCC8",
-    "nome": "ya",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 12860
+    "ouro": 25770
    }
   ]
  },
  "raidsAnteriores": [
+  {
+   "inicio": "2026-12-18T07:00:00Z",
+   "fim": "2026-12-21T07:00:00Z",
+   "ouro": 469860,
+   "raids": 6,
+   "ataques": 138
+  },
   {
    "inicio": "2026-12-11T07:00:00Z",
    "fim": "2026-12-14T07:00:00Z",
@@ -2858,21 +2780,18 @@
    "ouro": 374609,
    "raids": 5,
    "ataques": 130
-  },
-  {
-   "inicio": "2026-11-13T07:00:00Z",
-   "fim": "2026-11-16T07:00:00Z",
-   "ouro": 483576,
-   "raids": 6,
-   "ataques": 166
   }
  ],
  "destaques": {
   "doador": {
    "nome": "Hashirama",
-   "doou": 3736
+   "doou": 3842
   },
-  "mvp": null
+  "mvp": {
+   "nome": "patrik",
+   "estrelas": 2,
+   "destruicao": 75
+  }
  },
  "ranking": null,
  "conquistas": [
@@ -2929,28 +2848,7 @@
    "regra": "Usou todos os ataques do último Raid",
    "icone": "raid",
    "quem": [
-    "#20R88V82G",
-    "#20UVCP8UY",
-    "#28RRPRJUC",
-    "#2JV0UC2JP",
-    "#802YYUCPY",
-    "#9QLPLGPCP",
-    "#G90JQJ2JL",
-    "#GQLYQPC8L",
-    "#GQRGV8V22",
-    "#LL8JGCRVC",
-    "#LYY2PYL0C",
-    "#Q0YJG92U2",
-    "#QJRGQ9RRP",
-    "#QVYUJ8J2G",
-    "#R02VULYCR",
-    "#R0PPCUVQQ",
-    "#R0VG0PCC8",
-    "#R8QJPY28U",
-    "#UJ88LGPR",
-    "#V888QU8U",
-    "#Y8VGVLY2",
-    "#YVCPGCGQ"
+    "#R02VULYCR"
    ],
    "historico": false,
    "ativa": true
