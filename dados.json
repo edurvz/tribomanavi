@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-25T21:35:04Z",
+ "atualizado": "2026-12-26T01:46:01Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -25,7 +25,7 @@
    "cv": 14,
    "funcao": "Ancião",
    "trofeus": 509,
-   "doou": 549,
+   "doou": 561,
    "recebeu": 201,
    "xp": 183,
    "liga": {
@@ -121,7 +121,7 @@
    "tag": "#QVYUJ8J2G",
    "cv": 16,
    "funcao": "Ancião",
-   "trofeus": 429,
+   "trofeus": 439,
    "doou": 354,
    "recebeu": 1312,
    "xp": 137,
@@ -253,7 +253,7 @@
      },
      {
       "nome": "Royal Champion",
-      "nivel": 25,
+      "nivel": 26,
       "maximo": 60
      },
      {
@@ -270,7 +270,7 @@
    "cv": 18,
    "funcao": "Ancião",
    "trofeus": 408,
-   "doou": 2176,
+   "doou": 2259,
    "recebeu": 1466,
    "xp": 240,
    "liga": {
@@ -373,7 +373,7 @@
    "funcao": "Ancião",
    "trofeus": 355,
    "doou": 489,
-   "recebeu": 941,
+   "recebeu": 953,
    "xp": 162,
    "liga": {
     "nome": "Titan League 25",
@@ -475,7 +475,7 @@
    "funcao": "Ancião",
    "trofeus": 342,
    "doou": 83,
-   "recebeu": 299,
+   "recebeu": 382,
    "xp": 185,
    "liga": {
     "nome": "Golem League 21",
@@ -483,7 +483,7 @@
    },
    "perfil": {
     "querGuerra": true,
-    "estrelasGuerra": 143,
+    "estrelasGuerra": 145,
     "recordeTrofeus": 3332,
     "herois": [
      {
@@ -724,6 +724,57 @@
    }
   },
   {
+   "nome": "NAN UCHIHA",
+   "tag": "#9RRVJRY0R",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 162,
+   "doou": 655,
+   "recebeu": 325,
+   "xp": 167,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 295,
+    "recordeTrofeus": 2760,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 88,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 86,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 62,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 38,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 63,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 10,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
    "nome": "João pedro",
    "tag": "#2LCV2Q2LR",
    "cv": 15,
@@ -769,57 +820,6 @@
      {
       "nome": "Dragon Duke",
       "nivel": 7,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
-   "nome": "NAN UCHIHA",
-   "tag": "#9RRVJRY0R",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 136,
-   "doou": 655,
-   "recebeu": 325,
-   "xp": 167,
-   "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 295,
-    "recordeTrofeus": 2760,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 88,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 86,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 62,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 38,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 63,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 10,
       "maximo": 30
      }
     ]
@@ -913,6 +913,57 @@
       "nome": "Minion Prince",
       "nivel": 50,
       "maximo": 100
+     }
+    ]
+   }
+  },
+  {
+   "nome": "wederson 4",
+   "tag": "#G90JQJ2JL",
+   "cv": 15,
+   "funcao": "Membro",
+   "trofeus": 111,
+   "doou": 86,
+   "recebeu": 219,
+   "xp": 139,
+   "liga": {
+    "nome": "Golem League 20",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 674,
+    "recordeTrofeus": 1774,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 78,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 80,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 60,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 37,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 53,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 10,
+      "maximo": 30
      }
     ]
    }
@@ -1168,57 +1219,6 @@
    }
   },
   {
-   "nome": "wederson 4",
-   "tag": "#G90JQJ2JL",
-   "cv": 15,
-   "funcao": "Membro",
-   "trofeus": 31,
-   "doou": 86,
-   "recebeu": 219,
-   "xp": 139,
-   "liga": {
-    "nome": "Golem League 20",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/uizNRh8glQZuAbLdCa-EQSf3oJnge3nqoXHjtQ6O8pw.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 674,
-    "recordeTrofeus": 1774,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 78,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 80,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 60,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 37,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 53,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 10,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
    "nome": "philip.wak",
    "tag": "#QJRGQ9RRP",
    "cv": 14,
@@ -1340,7 +1340,7 @@
      },
      {
       "nome": "Archer Queen",
-      "nivel": 80,
+      "nivel": 81,
       "maximo": 115
      },
      {
@@ -1972,9 +1972,9 @@
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
-   "estrelas": 20,
-   "destruicao": 76.2,
-   "ataques": 9,
+   "estrelas": 21,
+   "destruicao": 77.4,
+   "ataques": 12,
    "brasao": "https://api-assets.clashofclans.com/badges/200/2RMMryPvByzQ3twIaQEbr5KpmmyQecyaWgh3L9oPSkI.png"
   },
   "eles": {
@@ -1986,12 +1986,9 @@
    "brasao": "https://api-assets.clashofclans.com/badges/200/tftAcVF975JCPh4UTmTyrSwWJ2QZCEqZHNHpX0P4iqo.png"
   },
   "faltam": [
-   "wederson",
-   "patrik",
    "Alienware",
    "speed palm",
    "Luís Novack",
-   "wederson 4",
    "isaac uchiha",
    "philip.wak"
   ],
@@ -2010,6 +2007,15 @@
        "posicao": 1
       },
       "espelho": true
+     },
+     {
+      "estrelas": 2,
+      "destruicao": 97,
+      "alvo": {
+       "nome": "GUTTS",
+       "posicao": 2
+      },
+      "espelho": null
      }
     ],
     "sofreu": 3,
@@ -2057,6 +2063,15 @@
        "posicao": 3
       },
       "espelho": true
+     },
+     {
+      "estrelas": 2,
+      "destruicao": 87,
+      "alvo": {
+       "nome": "Wolverienz",
+       "posicao": 6
+      },
+      "espelho": null
      }
     ],
     "sofreu": 3,
@@ -2113,6 +2128,15 @@
        "posicao": 7
       },
       "espelho": true
+     },
+     {
+      "estrelas": 2,
+      "destruicao": 99,
+      "alvo": {
+       "nome": "Wolverienz",
+       "posicao": 6
+      },
+      "espelho": null
      }
     ],
     "sofreu": 0,
@@ -2278,8 +2302,8 @@
     "nome": "Wolverienz",
     "cv": 15,
     "posicao": 6,
-    "estrelas": 1,
-    "destruicao": 87,
+    "estrelas": 2,
+    "destruicao": 99,
     "ataques": [
      {
       "estrelas": 3,
@@ -2838,9 +2862,9 @@
   "estado": "ongoing",
   "inicio": "2026-12-25T07:00:00Z",
   "fim": "2026-12-28T07:00:00Z",
-  "ouro": 66307,
+  "ouro": 77431,
   "raids": 0,
-  "ataques": 20,
+  "ataques": 24,
   "participantes": [
    {
     "tag": "#R02VULYCR",
@@ -2857,18 +2881,18 @@
     "ouro": 17494
    },
    {
+    "tag": "#R0PPCUVQQ",
+    "nome": "speed palm",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 17301
+   },
+   {
     "tag": "#V888QU8U",
     "nome": "isaac uchiha",
     "ataques": 6,
     "limite": 6,
     "ouro": 16866
-   },
-   {
-    "tag": "#R0PPCUVQQ",
-    "nome": "speed palm",
-    "ataques": 2,
-    "limite": 6,
-    "ouro": 6177
    }
   ]
  },
@@ -2915,9 +2939,9 @@
    "doou": 3878
   },
   "mvp": {
-   "nome": "Hashirama",
+   "nome": "wederson 4",
    "estrelas": 5,
-   "destruicao": 198
+   "destruicao": 199
   }
  },
  "ranking": null,
@@ -2978,6 +3002,7 @@
    "quem": [
     "#9QLPLGPCP",
     "#R02VULYCR",
+    "#R0PPCUVQQ",
     "#V888QU8U"
    ],
    "historico": false,
