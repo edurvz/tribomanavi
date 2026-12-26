@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T15:16:30Z",
+ "atualizado": "2026-12-26T19:41:35Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -24,7 +24,7 @@
    "tag": "#V888QU8U",
    "cv": 14,
    "funcao": "Ancião",
-   "trofeus": 509,
+   "trofeus": 534,
    "doou": 561,
    "recebeu": 201,
    "xp": 183,
@@ -340,7 +340,7 @@
      },
      {
       "nome": "Archer Queen",
-      "nivel": 93,
+      "nivel": 94,
       "maximo": 115
      },
      {
@@ -374,7 +374,7 @@
    "trofeus": 397,
    "doou": 288,
    "recebeu": 830,
-   "xp": 148,
+   "xp": 149,
    "liga": {
     "nome": "Dragon League 28",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/YCZ7O_3_c8eCBYvX-92qiWeLc6Md6eNJ5A8O-2vUg7I.png"
@@ -724,11 +724,62 @@
    }
   },
   {
+   "nome": "H1R05H1",
+   "tag": "#YVCPGCGQ",
+   "cv": 15,
+   "funcao": "Ancião",
+   "trofeus": 268,
+   "doou": 894,
+   "recebeu": 0,
+   "xp": 189,
+   "liga": {
+    "nome": "Dragon League 30",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/g7m9aF8YoYj9b0olPsyT4eUIxyYEmkqr53wYxWmzpE4.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 1184,
+    "recordeTrofeus": 3403,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 90,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 90,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 65,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 40,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 70,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 10,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
    "nome": "shanks",
    "tag": "#GQRGV8V22",
    "cv": 13,
    "funcao": "Membro",
-   "trofeus": 216,
+   "trofeus": 228,
    "doou": 627,
    "recebeu": 466,
    "xp": 136,
@@ -823,7 +874,7 @@
   {
    "nome": "NAN UCHIHA",
    "tag": "#9RRVJRY0R",
-   "cv": 15,
+   "cv": 16,
    "funcao": "Ancião",
    "trofeus": 162,
    "doou": 655,
@@ -1066,57 +1117,6 @@
    }
   },
   {
-   "nome": "H1R05H1",
-   "tag": "#YVCPGCGQ",
-   "cv": 15,
-   "funcao": "Ancião",
-   "trofeus": 86,
-   "doou": 894,
-   "recebeu": 0,
-   "xp": 189,
-   "liga": {
-    "nome": "Dragon League 30",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/g7m9aF8YoYj9b0olPsyT4eUIxyYEmkqr53wYxWmzpE4.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 1184,
-    "recordeTrofeus": 3403,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 90,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 90,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 65,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 40,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 70,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 10,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
    "nome": "NIX9",
    "tag": "#QLVLULUYY",
    "cv": 15,
@@ -1340,7 +1340,7 @@
      },
      {
       "nome": "Archer Queen",
-      "nivel": 81,
+      "nivel": 82,
       "maximo": 115
      },
      {
@@ -1692,7 +1692,7 @@
      },
      {
       "nome": "Grand Warden",
-      "nivel": 58,
+      "nivel": 59,
       "maximo": 90
      },
      {
@@ -1808,7 +1808,7 @@
    "trofeus": 0,
    "doou": 11,
    "recebeu": 80,
-   "xp": 41,
+   "xp": 42,
    "liga": {
     "nome": "Unranked",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/yyYo5DUFeFBZvmMEQh0ZxvG-1sUOZ_S3kDMB7RllXX0.png"
@@ -2943,9 +2943,9 @@
   "estado": "ongoing",
   "inicio": "2026-12-25T07:00:00Z",
   "fim": "2026-12-28T07:00:00Z",
-  "ouro": 142720,
-  "raids": 1,
-  "ataques": 45,
+  "ouro": 171615,
+  "raids": 2,
+  "ataques": 57,
   "participantes": [
    {
     "tag": "#R02VULYCR",
@@ -2995,6 +2995,20 @@
     "ataques": 6,
     "limite": 6,
     "ouro": 16866
+   },
+   {
+    "tag": "#R8QJPY28U",
+    "nome": "rafa kk1809",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 15193
+   },
+   {
+    "tag": "#UJ88LGPR",
+    "nome": "JUNINHO",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 13702
    },
    {
     "tag": "#QJRGQ9RRP",
@@ -3122,6 +3136,8 @@
     "#GQRGV8V22",
     "#R02VULYCR",
     "#R0PPCUVQQ",
+    "#R8QJPY28U",
+    "#UJ88LGPR",
     "#V888QU8U"
    ],
    "historico": false,
