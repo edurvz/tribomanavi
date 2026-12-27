@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-26T23:37:40Z",
+ "atualizado": "2026-12-27T05:34:19Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -418,6 +418,57 @@
    }
   },
   {
+   "nome": "NAN UCHIHA",
+   "tag": "#9RRVJRY0R",
+   "cv": 16,
+   "funcao": "Ancião",
+   "trofeus": 391,
+   "doou": 655,
+   "recebeu": 431,
+   "xp": 167,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 295,
+    "recordeTrofeus": 2760,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 88,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 86,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 62,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 38,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 63,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 10,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
    "nome": "alanzinho",
    "tag": "#9QLPLGPCP",
    "cv": 15,
@@ -678,7 +729,7 @@
    "cv": 13,
    "funcao": "Membro",
    "trofeus": 308,
-   "doou": 627,
+   "doou": 680,
    "recebeu": 466,
    "xp": 136,
    "liga": {
@@ -724,7 +775,7 @@
    "cv": 16,
    "funcao": "Colíder",
    "trofeus": 296,
-   "doou": 3878,
+   "doou": 3931,
    "recebeu": 10928,
    "xp": 163,
    "liga": {
@@ -866,57 +917,6 @@
      {
       "nome": "Dragon Duke",
       "nivel": 7,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
-   "nome": "NAN UCHIHA",
-   "tag": "#9RRVJRY0R",
-   "cv": 16,
-   "funcao": "Ancião",
-   "trofeus": 162,
-   "doou": 655,
-   "recebeu": 325,
-   "xp": 167,
-   "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 295,
-    "recordeTrofeus": 2760,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 88,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 86,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 62,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 38,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 63,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 10,
       "maximo": 30
      }
     ]
@@ -1223,7 +1223,7 @@
    "tag": "#QJRGQ9RRP",
    "cv": 14,
    "funcao": "Membro",
-   "trofeus": 9,
+   "trofeus": 20,
    "doou": 828,
    "recebeu": 0,
    "xp": 127,
@@ -2943,9 +2943,9 @@
   "estado": "ongoing",
   "inicio": "2026-12-25T07:00:00Z",
   "fim": "2026-12-28T07:00:00Z",
-  "ouro": 188152,
+  "ouro": 221043,
   "raids": 2,
-  "ataques": 62,
+  "ataques": 72,
   "participantes": [
    {
     "tag": "#R02VULYCR",
@@ -2953,6 +2953,13 @@
     "ataques": 6,
     "limite": 6,
     "ouro": 25770
+   },
+   {
+    "tag": "#QJRGQ9RRP",
+    "nome": "philip.wak",
+    "ataques": 6,
+    "limite": 6,
+    "ouro": 25684
    },
    {
     "tag": "#GQRGV8V22",
@@ -3018,18 +3025,18 @@
     "ouro": 13702
    },
    {
-    "tag": "#QJRGQ9RRP",
-    "nome": "philip.wak",
-    "ataques": 2,
-    "limite": 6,
-    "ouro": 7726
+    "tag": "#9RRVJRY0R",
+    "nome": "NAN UCHIHA",
+    "ataques": 5,
+    "limite": 5,
+    "ouro": 10840
    },
    {
     "tag": "#20R88V82G",
     "nome": "Luís Novack",
-    "ataques": 1,
-    "limite": 5,
-    "ouro": 1515
+    "ataques": 2,
+    "limite": 6,
+    "ouro": 5608
    }
   ]
  },
@@ -3073,7 +3080,7 @@
  "destaques": {
   "doador": {
    "nome": "Hashirama",
-   "doou": 3878
+   "doou": 3931
   },
   "mvp": {
    "nome": "wederson 4",
@@ -3139,8 +3146,10 @@
    "quem": [
     "#20UVCP8UY",
     "#9QLPLGPCP",
+    "#9RRVJRY0R",
     "#G90JQJ2JL",
     "#GQRGV8V22",
+    "#QJRGQ9RRP",
     "#R02VULYCR",
     "#R0PPCUVQQ",
     "#R8QJPY28U",
