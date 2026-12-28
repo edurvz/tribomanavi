@@ -179,3 +179,7 @@ select:hover, input:hover { border-color: var(--ouro-escuro); }
 @media (prefers-reduced-motion: reduce) {
   .vila-img, .modos button, .mapa svg g { transition: none; }
 }
+
+/* Regras dos pontos dentro da caixa que abre: sem cartão dentro de cartão. */
+.lista-ataques .regras { padding: .4rem 1.1rem 1.1rem; }
+.lista-ataques .regras .painel { padding: 0; background: none; border: 0; box-shadow: none; }
