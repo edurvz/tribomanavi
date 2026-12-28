@@ -147,7 +147,7 @@ window.Interativo = (() => {
     const med = minhas(m.tag).map((q) => q.nome).slice(0, 3).join("  ·  ");
     if (med) { x.font = '800 34px "Nunito"'; x.fillStyle = "#ff8a57"; x.fillText(med, L / 2, 1245, 960); }
     x.font = '600 24px "Nunito"'; x.fillStyle = "#b5b5b5";
-    x.fillText("tribomanavi.vercel.app · conteúdo de fã não oficial, não endossado pela Supercell", L / 2, 1310, 1000);
+    x.fillText("tribomanavi.com.br · conteúdo de fã não oficial, não endossado pela Supercell", L / 2, 1310, 1000);
     return new Promise((ok) => c.toBlob(ok, "image/png"));
   }
   let urlCartao;
