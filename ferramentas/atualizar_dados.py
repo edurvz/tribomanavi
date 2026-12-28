@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import banco  # noqa: E402
 import bonus  # noqa: E402
 import mes  # noqa: E402
+import pontos  # noqa: E402
 
 TAG = "#2R2RV022J"
 BASE = os.environ.get("COC_API_BASE", "https://cocproxy.royaleapi.dev/v1")
@@ -94,6 +95,7 @@ def montar_guerra(w, tipo):
             lista.append({
                 "estrelas": a["stars"],
                 "destruicao": a["destructionPercentage"],
+                "ordem": a.get("order", 0),
                 "alvo": alvo,
                 # Regra do clã: na guerra normal, o 1º ataque é na base da mesma posição.
                 "espelho": alvo["posicao"] == posicao if nossos and alvo and i == 0 and tipo == "normal" else None,
@@ -412,6 +414,12 @@ def coletar(token):
     except (OSError, ValueError, banco.Erro) as e:
         logging.warning("bônus da Liga indisponível: %s", e)
         dados["bonus"] = None
+    try:
+        pontos.guardar(guerras[0], agora)
+        dados["pontos"] = pontos.montar(dados["membros"], agora)
+    except (OSError, ValueError, banco.Erro) as e:
+        logging.warning("pontos da guerra indisponíveis: %s", e)
+        dados["pontos"] = None
     return dados
 
 

@@ -48,6 +48,34 @@ class TesteApi(unittest.TestCase):
         self.assertNotIn("stale-while-revalidate", cache)
         self.assertTrue(corpo["token_ok"])
 
+    def test_marca(self):
+        spec = importlib.util.spec_from_file_location("api_marca", Path(__file__).resolve().parent.parent / "api" / "marca.py")
+        marca = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(marca)
+
+        def visitar():
+            srv = HTTPServer(("127.0.0.1", 0), marca.handler)
+            threading.Thread(target=srv.handle_request, daemon=True).start()
+            try:
+                with urllib.request.urlopen(f"http://127.0.0.1:{srv.server_port}/api/marca") as r:
+                    return r.status, r.read()
+            except urllib.error.HTTPError as e:
+                return e.code, e.read()
+            finally:
+                srv.server_close()
+
+        original, vistos = (marca.jogo.buscar, marca.pontos.guardar), []
+        marca.jogo.buscar, marca.pontos.guardar = (lambda c, t: {"state": "notInWar"}), (lambda g, a: vistos.append(g))
+        try:
+            os.environ.pop("COC_TOKEN", None)
+            self.assertEqual(visitar(), (502, b"erro"))
+            os.environ["COC_TOKEN"] = "teste"
+            self.assertEqual(visitar(), (200, b"ok"))
+            self.assertEqual(vistos, [{"estado": "notInWar"}])
+        finally:
+            marca.jogo.buscar, marca.pontos.guardar = original
+            os.environ.pop("COC_TOKEN", None)
+
 
 if __name__ == "__main__":
     unittest.main()

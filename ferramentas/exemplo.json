@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-23T17:03:31Z",
+ "atualizado": "2026-12-28T17:39:27Z",
  "cla": {
   "nome": "Tribo Manavi (exemplo)",
   "tag": "#2R2RV022J",
@@ -315,14 +315,14 @@
   }
  ],
  "guerra": {
-  "id": "#RCL:2026-12-22T11:15:31Z",
+  "id": "#RCL:2026-12-27T11:51:27Z",
   "estado": "inWar",
   "tipo": "normal",
   "tamanho": 10,
   "ataquesPorMembro": 2,
-  "preparacao": "2026-12-22T11:15:31Z",
-  "inicio": "2026-12-23T10:15:31Z",
-  "fim": "2026-12-24T10:15:31Z",
+  "preparacao": "2026-12-27T11:51:27Z",
+  "inicio": "2026-12-28T10:51:27Z",
+  "fim": "2026-12-29T10:51:27Z",
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
@@ -360,6 +360,7 @@
      {
       "estrelas": 3,
       "destruicao": 100,
+      "ordem": 1,
       "alvo": {
        "nome": "Inimigo 1",
        "posicao": 1
@@ -369,6 +370,7 @@
      {
       "estrelas": 2,
       "destruicao": 90,
+      "ordem": 40,
       "alvo": {
        "nome": "Inimigo 6",
        "posicao": 6
@@ -388,6 +390,7 @@
      {
       "estrelas": 3,
       "destruicao": 100,
+      "ordem": 2,
       "alvo": {
        "nome": "Inimigo 2",
        "posicao": 2
@@ -407,6 +410,7 @@
      {
       "estrelas": 3,
       "destruicao": 100,
+      "ordem": 3,
       "alvo": {
        "nome": "Inimigo 3",
        "posicao": 3
@@ -426,6 +430,7 @@
      {
       "estrelas": 2,
       "destruicao": 80,
+      "ordem": 4,
       "alvo": {
        "nome": "Inimigo 4",
        "posicao": 4
@@ -445,6 +450,7 @@
      {
       "estrelas": 2,
       "destruicao": 80,
+      "ordem": 5,
       "alvo": {
        "nome": "Inimigo 4",
        "posicao": 4
@@ -464,6 +470,7 @@
      {
       "estrelas": 2,
       "destruicao": 80,
+      "ordem": 6,
       "alvo": {
        "nome": "Inimigo 6",
        "posicao": 6
@@ -483,6 +490,7 @@
      {
       "estrelas": 2,
       "destruicao": 80,
+      "ordem": 7,
       "alvo": {
        "nome": "Inimigo 7",
        "posicao": 7
@@ -532,6 +540,7 @@
      {
       "estrelas": 3,
       "destruicao": 100,
+      "ordem": 20,
       "alvo": {
        "nome": "Jogador 1",
        "posicao": 1
@@ -550,6 +559,7 @@
      {
       "estrelas": 2,
       "destruicao": 74,
+      "ordem": 21,
       "alvo": {
        "nome": "Jogador 2",
        "posicao": 2
@@ -568,6 +578,7 @@
      {
       "estrelas": 3,
       "destruicao": 100,
+      "ordem": 22,
       "alvo": {
        "nome": "Jogador 4",
        "posicao": 4
@@ -586,6 +597,7 @@
      {
       "estrelas": 1,
       "destruicao": 55,
+      "ordem": 23,
       "alvo": {
        "nome": "Jogador 3",
        "posicao": 3
@@ -604,6 +616,7 @@
      {
       "estrelas": 2,
       "destruicao": 81,
+      "ordem": 24,
       "alvo": {
        "nome": "Jogador 6",
        "posicao": 6
@@ -622,6 +635,7 @@
      {
       "estrelas": 3,
       "destruicao": 100,
+      "ordem": 25,
       "alvo": {
        "nome": "Jogador 5",
        "posicao": 5
@@ -667,7 +681,7 @@
  "historico": [
   {
    "resultado": "win",
-   "fim": "2026-12-21T17:15:31Z",
+   "fim": "2026-12-26T17:51:27Z",
    "tamanho": 15,
    "adversario": "Outro Clã",
    "brasao": null,
@@ -797,8 +811,8 @@
  },
  "raid": {
   "estado": "ended",
-  "inicio": "2026-12-18T17:15:31Z",
-  "fim": "2026-12-21T17:15:31Z",
+  "inicio": "2026-12-23T17:51:27Z",
+  "fim": "2026-12-26T17:51:27Z",
   "ouro": 250000,
   "raids": 4,
   "ataques": 30,
@@ -821,15 +835,15 @@
  },
  "raidsAnteriores": [
   {
-   "inicio": "2026-12-11T17:15:31Z",
-   "fim": "2026-12-14T17:15:31Z",
+   "inicio": "2026-12-16T17:51:27Z",
+   "fim": "2026-12-19T17:51:27Z",
    "ouro": 190000,
    "raids": 3,
    "ataques": 18
   },
   {
-   "inicio": "2026-12-04T17:15:31Z",
-   "fim": "2026-12-07T17:15:31Z",
+   "inicio": "2026-12-09T17:51:27Z",
+   "fim": "2026-12-12T17:51:27Z",
    "ouro": 180000,
    "raids": 3,
    "ataques": 12
@@ -1599,6 +1613,245 @@
      }
     ],
     "ganha": false
+   }
+  ]
+ },
+ "pontos": {
+  "mes": "2026-12",
+  "guerras": 2,
+  "parcial": true,
+  "jogadores": [
+   {
+    "tag": "#P1",
+    "nome": "Jogador 1",
+    "cv": 13,
+    "guerras": 2,
+    "estrelas": 11,
+    "destruicao": 370,
+    "pontos": 19,
+    "extrato": [
+     {
+      "regra": "1º ataque no espelho, antes das 12 horas finais",
+      "vezes": 2,
+      "pontos": 6
+     },
+     {
+      "regra": "Cobertura certa, antes das 12 horas finais",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Ataque nas 12 horas finais (livre)",
+      "vezes": 1,
+      "pontos": 1
+     },
+     {
+      "regra": "Vila de 3 estrelas",
+      "vezes": 3,
+      "pontos": 9
+     },
+     {
+      "regra": "Vila de 2 estrelas",
+      "vezes": 1,
+      "pontos": 1
+     }
+    ]
+   },
+   {
+    "tag": "#P4",
+    "nome": "Jogador 4",
+    "cv": 16,
+    "guerras": 2,
+    "estrelas": 7,
+    "destruicao": 260,
+    "pontos": 12,
+    "extrato": [
+     {
+      "regra": "1º ataque no espelho, antes das 12 horas finais",
+      "vezes": 2,
+      "pontos": 6
+     },
+     {
+      "regra": "Ataque nas 12 horas finais (livre)",
+      "vezes": 1,
+      "pontos": 1
+     },
+     {
+      "regra": "Vila de 3 estrelas",
+      "vezes": 1,
+      "pontos": 3
+     },
+     {
+      "regra": "Vila de 2 estrelas",
+      "vezes": 2,
+      "pontos": 2
+     }
+    ]
+   },
+   {
+    "tag": "#P2",
+    "nome": "Jogador 2",
+    "cv": 14,
+    "guerras": 2,
+    "estrelas": 5,
+    "destruicao": 190,
+    "pontos": 7,
+    "extrato": [
+     {
+      "regra": "1º ataque no espelho, antes das 12 horas finais",
+      "vezes": 2,
+      "pontos": 6
+     },
+     {
+      "regra": "Vila de 3 estrelas",
+      "vezes": 1,
+      "pontos": 3
+     },
+     {
+      "regra": "Vila de 2 estrelas",
+      "vezes": 1,
+      "pontos": 1
+     },
+     {
+      "regra": "Ataque não usado",
+      "vezes": 1,
+      "pontos": -3
+     }
+    ]
+   },
+   {
+    "tag": "#P3",
+    "nome": "Jogador 3",
+    "cv": 15,
+    "guerras": 2,
+    "estrelas": 6,
+    "destruicao": 190,
+    "pontos": 4,
+    "extrato": [
+     {
+      "regra": "1º ataque no espelho, antes das 12 horas finais",
+      "vezes": 1,
+      "pontos": 3
+     },
+     {
+      "regra": "Vila de 3 estrelas",
+      "vezes": 2,
+      "pontos": 6
+     },
+     {
+      "regra": "Atacou vila que já tinha 3 estrelas",
+      "vezes": 1,
+      "pontos": -2
+     },
+     {
+      "regra": "Ataque não usado",
+      "vezes": 1,
+      "pontos": -3
+     }
+    ]
+   },
+   {
+    "tag": "#P6",
+    "nome": "Jogador 6",
+    "cv": 12,
+    "guerras": 1,
+    "estrelas": 2,
+    "destruicao": 80,
+    "pontos": 4,
+    "extrato": [
+     {
+      "regra": "1º ataque no espelho, antes das 12 horas finais",
+      "vezes": 1,
+      "pontos": 3
+     },
+     {
+      "regra": "Vila de 2 estrelas",
+      "vezes": 1,
+      "pontos": 1
+     }
+    ]
+   },
+   {
+    "tag": "#P7",
+    "nome": "Jogador 7",
+    "cv": 13,
+    "guerras": 1,
+    "estrelas": 2,
+    "destruicao": 80,
+    "pontos": 2,
+    "extrato": [
+     {
+      "regra": "Ataque nas 12 horas finais (livre)",
+      "vezes": 1,
+      "pontos": 1
+     },
+     {
+      "regra": "Vila de 2 estrelas",
+      "vezes": 1,
+      "pontos": 1
+     }
+    ]
+   },
+   {
+    "tag": "#P10",
+    "nome": "Jogador 10",
+    "cv": 16,
+    "guerras": 1,
+    "estrelas": 0,
+    "destruicao": 0,
+    "pontos": 0,
+    "extrato": []
+   },
+   {
+    "tag": "#P8",
+    "nome": "Jogador 8",
+    "cv": 14,
+    "guerras": 1,
+    "estrelas": 0,
+    "destruicao": 0,
+    "pontos": 0,
+    "extrato": []
+   },
+   {
+    "tag": "#P9",
+    "nome": "Jogador 9",
+    "cv": 15,
+    "guerras": 1,
+    "estrelas": 0,
+    "destruicao": 0,
+    "pontos": 0,
+    "extrato": []
+   },
+   {
+    "tag": "#P5",
+    "nome": "Jogador 5",
+    "cv": 17,
+    "guerras": 2,
+    "estrelas": 4,
+    "destruicao": 170,
+    "pontos": -2,
+    "extrato": [
+     {
+      "regra": "Ataque nas 12 horas finais (livre)",
+      "vezes": 1,
+      "pontos": 1
+     },
+     {
+      "regra": "Vila de 2 estrelas",
+      "vezes": 2,
+      "pontos": 2
+     },
+     {
+      "regra": "Alvo errado antes da liberação",
+      "vezes": 1,
+      "pontos": -2
+     },
+     {
+      "regra": "Ataque não usado",
+      "vezes": 1,
+      "pontos": -3
+     }
+    ]
    }
   ]
  },

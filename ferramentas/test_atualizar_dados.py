@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import atualizar_dados as A
 import bonus
 import mes
+import pontos
 
 TAG = A.TAG
 
@@ -378,6 +379,79 @@ class Bonus(unittest.TestCase):
             bonus.banco.ativo, bonus.banco.comandos = originais
 
 
+def guerra_pontos(ataques, final=False, bases=5):
+    """ataques: (ordem, posição de quem ataca, alvo, estrelas). Jogador #Pn é a posição n."""
+    return {"fim": "2026-12-29T14:00:00Z", "final": final, "porMembro": 2, "bases": bases, "jogadores": {
+        f"#P{p}": {"posicao": p, "ataques": [{"ordem": o, "alvo": v, "estrelas": e, "destruicao": 90}
+                                             for o, q, v, e in ataques if q == p]} for p in range(1, 6)}}
+
+
+class Pontos(unittest.TestCase):
+    ESPELHO, COBERTURA, LIVRE, DUVIDA, TRES, DUAS, ERRADO, FECHADA, FALTA = pontos.PONTOS
+
+    def regras(self, ataques, antes=99, depois=None, **k):
+        return pontos.regras_da_guerra(guerra_pontos(ataques, **k), antes, depois)
+
+    def test_alvo_e_ordem_antes_da_marca(self):
+        r = self.regras([(1, 1, 1, 2), (2, 2, 1, 3), (3, 1, 2, 1), (4, 3, 3, 1), (5, 3, 1, 3), (6, 4, 4, 0), (7, 4, 3, 1)])
+        self.assertEqual(r["#P1"], [self.ESPELHO, self.DUAS, self.ERRADO])  # base 2 ainda não tinha sido atacada
+        self.assertEqual(r["#P2"], [self.ERRADO, self.TRES])        # 1º ataque fora do espelho
+        self.assertEqual(r["#P3"], [self.ESPELHO, self.FECHADA, self.TRES])
+        self.assertEqual(r["#P4"], [self.ESPELHO, self.COBERTURA])  # base 3 já atacada e aberta
+
+    def test_espelho_fechado_por_outro_nao_pune(self):
+        r = self.regras([(1, 1, 2, 3), (2, 2, 4, 3)])
+        self.assertEqual(r["#P2"], [self.COBERTURA, self.TRES])
+
+    def test_lado_da_marca(self):
+        ataques = [(1, 1, 1, 1), (2, 2, 3, 1), (3, 3, 4, 1), (4, 4, 5, 1)]
+        r = self.regras(ataques, antes=2, depois=3)
+        self.assertEqual([r[f"#P{i}"] for i in range(1, 5)], [[self.ESPELHO], [self.ERRADO], [self.DUVIDA], [self.LIVRE]])
+        self.assertEqual(self.regras(ataques, antes=2)["#P4"], [self.DUVIDA])  # ninguém anotou depois da marca
+
+    def test_falta_so_com_guerra_encerrada(self):
+        self.assertEqual(self.regras([(1, 1, 1, 1)])["#P2"], [])
+        r = self.regras([(1, 1, 1, 1)], final=True)
+        self.assertEqual((r["#P1"], r["#P2"]), ([self.ESPELHO, self.FALTA], [self.FALTA] * 2))
+
+    def test_banco_descobre_o_lado_da_marca(self):
+        from servidor_teste import BancoFalso
+        b, originais = BancoFalso(), (pontos.banco.ativo, pontos.banco.comandos)
+        w = guerra_api("inWar")
+        w.update(startTime="20261228T140000.000Z", endTime="20261229T140000.000Z")
+        nossos = w["clan"]["members"]
+        todos = [m["attacks"] for m in nossos]
+        def ver(ate, agora, estado="inWar"):
+            w["state"] = estado
+            for m, a in zip(nossos, todos):
+                m["attacks"] = [x for x in a if x["order"] <= ate]
+            pontos.guardar(A.montar_guerra(w, "normal"), agora)
+        pontos.banco.ativo, pontos.banco.comandos = (lambda: True), b.comandos
+        try:
+            membros = [{"tag": f"#P{i}", "nome": f"J{i}", "cv": 15} for i in range(1, 11)]
+            self.assertIsNone(pontos.montar(membros, "2026-12-28T15:00:00Z"))
+            ver(1, "2026-12-28T20:00:00Z")
+            ver(4, "2026-12-29T01:58:00Z")
+            ver(5, "2026-12-29T02:01:00Z")   # dentro da folga: não prova nada
+            ver(6, "2026-12-29T02:04:00Z")
+            ver(7, "2026-12-29T09:00:00Z")   # não pode mudar a marca
+            ver(7, "2026-12-29T14:10:00Z", "warEnded")
+            r = pontos.montar(membros, "2027-01-01T12:00:00Z")  # janeiro sem guerra: mostra dezembro
+            regras = {x["tag"]: [e["regra"] for e in x["extrato"]] for x in r["jogadores"]}
+            self.assertEqual((r["mes"], r["guerras"], r["parcial"]), ("2026-12", 1, False))
+            self.assertIn(self.ESPELHO, regras["#P4"])
+            self.assertIn(self.DUVIDA, regras["#P5"])
+            self.assertIn(self.DUVIDA, regras["#P6"])
+            self.assertIn(self.LIVRE, regras["#P7"])
+            self.assertEqual(next(x["pontos"] for x in r["jogadores"] if x["tag"] == "#P1"), 3)  # 3 + 3 - 3
+            self.assertEqual(r["jogadores"][-1]["pontos"], -6)
+            w.update(startTime="20261230T140000.000Z", endTime="20261230T150000.000Z", state="inWar")  # amistosa de 1 h
+            pontos.guardar(A.montar_guerra(w, "normal"), "2026-12-30T14:30:00Z")
+            self.assertEqual(pontos.montar(membros, "2026-12-30T14:30:00Z")["guerras"], 1)
+        finally:
+            pontos.banco.ativo, pontos.banco.comandos = originais
+
+
 if __name__ == "__main__":
     if "--exemplo" in sys.argv:
         guerra = guerra_api("inWar")
@@ -411,6 +485,9 @@ if __name__ == "__main__":
                                       [None, 0, 1, 2, 3][(i * 2 + n) % 5]) for i in range(1, 11)}, final=n < 4, venceu=n in (0, 2)) for n in range(5)]
         d["bonus"] = bonus.calcular(d["membros"], "2026-12", "Crystal League I", cwl,
                                     [{f"#P{i}": 0 for i in range(1, 11)}, {f"#P{i}": i * 90 for i in range(1, 11)}], False)
+        d["pontos"] = pontos.calcular(d["membros"], "2026-12", [
+            (guerra_pontos([(1, 1, 1, 3), (2, 2, 2, 2), (3, 3, 1, 3), (4, 4, 4, 3), (5, 1, 2, 3), (6, 5, 5, 2), (7, 4, 3, 2)], final=True), 5, 5),
+            (pontos.registro(A.montar_guerra(guerra, "normal")), 6, 6)])
         d["exemplo"] = True
         out = Path(__file__).parent / "exemplo.json"
         out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
