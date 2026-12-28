@@ -56,7 +56,6 @@ Nada precisa estar instalado no seu PC.
 
 Procure por `[PREENCHER` nos arquivos:
 
-- `index.html`: avisos da liderança
 - `entrar.html`: outros requisitos; botão WhatsApp já aponta para o líder (14) 99715-8695
 - `liga.html`: quem joga a CWL (a tabela de pontos do bônus já está lá)
 - `sobre.html`: regras da casa e respostas do FAQ
