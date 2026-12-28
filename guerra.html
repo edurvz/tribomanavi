@@ -17,12 +17,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="css/site.css?v=21">
-  <link rel="stylesheet" href="css/interativo.css?v=21">
+  <link rel="stylesheet" href="css/site.css?v=22">
+  <link rel="stylesheet" href="css/interativo.css?v=22">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/interativo.js?v=21" defer></script>
-  <script src="js/site.js?v=21" defer></script>
+  <script src="js/interativo.js?v=22" defer></script>
+  <script src="js/site.js?v=22" defer></script>
 </head>
 <body data-pagina="guerra">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -79,12 +79,41 @@
 
     <section aria-labelledby="t-escalacao">
       <h2 id="t-escalacao">Quem atacou quem</h2>
-      <p class="sub" id="nota-espelho" hidden>O 1º ataque deve ser no espelho. O jogo não informa a hora de cada ataque, então "fora do espelho" pode ser um ataque livre das últimas 12 horas.</p>
+      <p class="sub" id="nota-espelho" hidden>O 1º ataque deve ser no espelho. Nas últimas 12 horas o alvo é livre, então "fora do espelho" pode estar certo.</p>
       <details class="lista-ataques"><summary>Ver ataque por ataque</summary>
       <div class="rolagem"><table id="guerra-jogadores">
         <thead><tr><th scope="col">Base</th><th scope="col">Jogador</th><th scope="col">CV</th><th scope="col">Ataques</th><th scope="col">Resultado</th></tr></thead>
         <tbody></tbody>
       </table></div></details>
+    </section>
+
+    <section aria-labelledby="t-pontos">
+      <h2 id="t-pontos">Pontos da guerra</h2>
+      <p id="pontos-sub">Carregando…</p>
+      <div id="pontos-guerra"></div>
+      <details class="lista-ataques"><summary>Como os pontos são contados</summary>
+      <div class="regras">
+        <div class="painel">
+          <h3>Hora e alvo</h3>
+          <ul class="pontos">
+            <li><span>1º ataque no espelho, antes das 12 horas finais</span> <b>+3<small> pontos</small></b></li>
+            <li><span>Cobertura certa, antes das 12 horas finais</span> <b>+2<small> pontos</small></b></li>
+            <li><span>Ataque nas 12 horas finais, com alvo livre</span> <b>+1<small> ponto</small></b></li>
+            <li class="perde"><span>Alvo errado antes da liberação</span> <b>−2<small> pontos</small></b></li>
+            <li class="perde"><span>Atacar vila que já tinha 3 estrelas</span> <b>−2<small> pontos</small></b></li>
+            <li class="perde"><span>Ataque não usado</span> <b>−3<small> pontos</small></b></li>
+          </ul>
+          <p class="nota">Cobertura certa é atacar uma vila que já foi atacada e ainda não levou 3 estrelas. Se outro fechou seu espelho, seu 1º ataque também conta como cobertura.</p>
+        </div>
+        <div class="painel">
+          <h3>Resultado</h3>
+          <ul class="pontos">
+            <li><span>Vila de 3 estrelas</span> <b>+3<small> pontos</small></b></li>
+            <li><span>Vila de 2 estrelas</span> <b>+1<small> ponto</small></b></li>
+          </ul>
+          <p class="nota">O jogo não informa a hora do ataque. O site descobre pela ordem dos ataques na marca de 12 horas. Se ficar em dúvida, dá 1 ponto e não desconta nada pelo horário.</p>
+        </div>
+      </div></details>
     </section>
 
     <section aria-labelledby="t-disp">
