@@ -16,10 +16,11 @@ PONTOS = {
     "Cobertura certa, antes das 12 horas finais": 2,
     "Ataque nas 12 horas finais (livre)": 1,
     "Ataque com horário não confirmado": 1,
+    "Vila de 3 estrelas, antes das 12 horas finais": 4,
+    "Vila de 2 estrelas, antes das 12 horas finais": 3,
     "Vila de 3 estrelas": 3,
     "Vila de 2 estrelas": 1,
     "Alvo errado antes da liberação": -2,
-    "Atacou vila que já tinha 3 estrelas": -2,
     "Ataque não usado": -3,
 }
 LIVRE = 12   # horas finais em que o alvo é livre
@@ -64,12 +65,12 @@ def regras_da_guerra(g, antes, depois):
     for ordem, tag, i, a in em_ordem:
         alvo, espelho, r = a["alvo"], g["jogadores"][tag]["posicao"], saida[tag]
         tudo_fechado = sum(e == 3 for e in melhor.values()) == g["bases"]
-        if melhor.get(alvo) == 3 and not tudo_fechado:
-            r.append("Atacou vila que já tinha 3 estrelas")
-        elif depois is not None and ordem > depois:
+        if depois is not None and ordem > depois:
             r.append("Ataque nas 12 horas finais (livre)")
         elif ordem > antes:
             r.append("Ataque com horário não confirmado")
+        elif melhor.get(alvo) == 3 and not tudo_fechado:
+            pass  # vila já fechada: pelo alvo não ganha nem perde, só conta o resultado
         elif i == 0 and alvo == espelho:
             r.append("1º ataque no espelho, antes das 12 horas finais")
         # Espelho fechado por outro: o 1º ataque vira cobertura, sem culpa do jogador.
@@ -78,7 +79,7 @@ def regras_da_guerra(g, antes, depois):
         elif not tudo_fechado:
             r.append("Alvo errado antes da liberação")
         if a["estrelas"] >= 2:
-            r.append(f'Vila de {a["estrelas"]} estrelas')
+            r.append(f'Vila de {a["estrelas"]} estrelas' + (", antes das 12 horas finais" if ordem <= antes else ""))
         melhor[alvo] = max(melhor.get(alvo, 0), a["estrelas"])
     if g["final"]:
         for tag, j in g["jogadores"].items():
