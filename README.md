@@ -53,13 +53,9 @@ Nada precisa estar instalado no seu PC.
 5. Banco: na Vercel, projeto → **Storage** → Create Database → **Upstash for Redis** (plano grátis) → conectar ao projeto.
    As variáveis entram sozinhas. Depois: Deployments → último → **Redeploy**.
 
-## O que preencher
+## Textos das regras
 
-Procure por `[PREENCHER` nos arquivos:
-
-- `entrar.html`: outros requisitos; botão WhatsApp já aponta para o líder (14) 99715-8695
-- `liga.html`: quem joga a CWL (a tabela de pontos do bônus já está lá)
-- `sobre.html`: regras da casa e respostas do FAQ
+Não há mais campos `[PREENCHER`. Se uma regra mudar, ajuste em todos os lugares: `index.html` (avisos), `entrar.html` (requisitos), `sobre.html` (regras da casa e perguntas) e `liga.html` (quem joga a CWL).
 
 ## Testar sem a chave
 
