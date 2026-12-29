@@ -167,25 +167,39 @@ window.Interativo = (() => {
   }
 
   // ---------- Ranking do mês e conquistas ----------
-  function ranking() {
-    const el = $("#ranking"), r = dados.ranking;
-    if (!el) return;
-    if (!r?.jogadores.length) { el.innerHTML = `<div class="painel"><p>O ranking começa a contar na próxima guerra que terminar. O jogo não guarda as guerras antigas por jogador.</p></div>`; return; }
+  const nomeMes = (mes) => new Date(mes + "-15T12:00:00Z").toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+  const comSinal = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
+  function tabelaRank(r) { // pontos somados no servidor: ferramentas/mes.py
+    const pts = (x) => A.num(x.pontos).replace("-", "−"), un = (x) => (Math.abs(x.pontos) === 1 ? "ponto" : "pontos");
+    const usou = (x) => (x.possiveis ? `usou ${x.usados} de ${x.possiveis} ataques` : plural(x.guerras, "guerra", "guerras"));
     const linha = (x, i) => `<li${x.tag === euTag ? ' class="sou-eu"' : ""}><span class="pos">${i + 1}</span>${A.cvImg(x.cv)}
-      <span class="rk-nome"><b>${A.esc(x.nome)}</b><small>${plural(x.guerras, "guerra", "guerras")} · média ${A.num(x.media)}</small></span>
-      <span class="cel-estrela">${A.estrela}<b>${A.num(x.estrelas)}</b></span></li>`;
-    const M = 5, l = r.jogadores;
-    el.innerHTML = `<div class="painel lista-rank"><ol>${l.slice(0, M).map(linha).join("")}</ol>${l.length > M ? `<details><summary>Ver todos os ${l.length} jogadores</summary><ol>${l.slice(M).map((x, i) => linha(x, i + M)).join("")}</ol></details>` : ""}</div>`;
-    const nome = new Date(r.mes + "-15T12:00:00Z").toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
-    $("#ranking-sub").textContent = `Estrelas somadas em ${nome}, em ${plural(r.guerras, "guerra terminada", "guerras terminadas")}.`;
+      <span class="rk-nome"><b>${A.esc(x.nome)}</b><small>${plural(x.estrelas, "estrela", "estrelas")} · ${usou(x)}</small></span>
+      <span class="bonus-total"><b>${pts(x)}</b><small>${un(x)}</small></span></li>`;
+    const degrau = (x, i) => `<li class="lugar-${i + 1}${x.tag === euTag ? " sou-eu" : ""}">${i ? "" : `<img class="podio-taca" src="${A.ICONE}taca.png" alt="" width="196" height="196">`}${A.cvImg(x.cv)}
+      <span class="rk-nome"><b>${A.esc(x.nome)}</b></span>
+      <span class="degrau"><b class="jogo">${i + 1}º</b><span class="podio-total">${pts(x)}<small> ${un(x)}</small></span><small>${plural(x.estrelas, "estrela", "estrelas")}<br>${x.possiveis ? `${x.usados} de ${x.possiveis} ataques` : plural(x.guerras, "guerra", "guerras")}</small></span></li>`;
+    const M = 5, l = r.jogadores.map((x) => ({ pontos: x.estrelas, ...x })); // dados antigos em cache não têm pontos
+    return `<div class="painel lista-rank"><ol class="podio">${l.slice(0, 3).map(degrau).join("")}</ol>${l.length > 3 ? `<ol start="4">${l.slice(3, M).map((x, i) => linha(x, i + 3)).join("")}</ol>` : ""}${l.length > M ? `<details><summary>Ver todos os ${l.length} jogadores</summary><ol start="${M + 1}">${l.slice(M).map((x, i) => linha(x, i + M)).join("")}</ol></details>` : ""}</div>`;
+  }
+  function ranking() {
+    const el = $("#ranking"), sub = $("#ranking-sub"), r = dados.ranking, antes = r?.anterior;
+    if (!el) return;
+    const conta = "Os pontos das guerras normais também contam para o bônus da próxima Liga.";
+    const nota = `<p class="nota">Cada ataque vale pela <a href="guerra.html#t-pontos">tabela de pontos da guerra</a>: alvo, hora e estrelas. Na Liga de Guerra e nas guerras em que o site não acompanhou a hora, 3 estrelas valem 3 pontos, 2 estrelas valem 1 e ataque não usado tira 3. No empate, vale quem fez mais estrelas.</p>`;
+    if (r?.jogadores.length) {
+      sub.textContent = `Parcial de ${nomeMes(r.mes)}, em ${plural(r.guerras, "guerra terminada", "guerras terminadas")}. ${conta}`;
+      el.innerHTML = tabelaRank(r) + nota + (antes ? `<details class="mes-passado"><summary>Ver o resultado de ${nomeMes(antes.mes)}</summary>${tabelaRank(antes)}</details>` : "");
+    } else if (antes) {
+      sub.textContent = `Resultado final de ${nomeMes(antes.mes)}. ${conta}`;
+      el.innerHTML = tabelaRank(antes) + nota;
+    } else el.innerHTML = `<div class="painel"><p>O ranking começa a contar na próxima guerra que terminar. O jogo não guarda as guerras antigas por jogador.</p></div>`;
   }
   // ---------- Listas de pontos: cada linha abre o extrato ----------
   function listaPontos(l, M, selo, vazio) {
-    const sinal = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
     const linha = (x, i) => `<li class="${x.ganha ? "ganha" : ""}${x.tag === euTag ? " sou-eu" : ""}"><details><summary><span class="pos">${i + 1}</span>${A.cvImg(x.cv)}
       <span class="rk-nome"><b>${A.esc(x.nome)}</b><small>${selo(x)}${plural(x.guerras, "guerra", "guerras")} · ${plural(x.estrelas, "estrela", "estrelas")}</small></span>
       <span class="bonus-total"><b>${A.num(x.pontos).replace("-", "−")}</b><small>${Math.abs(x.pontos) === 1 ? "ponto" : "pontos"}</small></span></summary>
-      ${x.extrato.length ? `<ul class="pontos">${x.extrato.map((r) => `<li${r.pontos < 0 ? ' class="perde"' : ""}><span>${A.esc(r.regra)}${r.vezes > 1 ? ` <small>${r.vezes} vezes</small>` : ""}</span> <b>${sinal(r.pontos)}</b></li>`).join("")}</ul>` : `<p class="nota">${vazio}</p>`}</details></li>`;
+      ${x.extrato.length ? `<ul class="pontos">${x.extrato.map((r) => `<li${r.pontos < 0 ? ' class="perde"' : ""}><span>${A.esc(r.regra)}${r.vezes > 1 ? ` <small>${r.vezes} vezes</small>` : ""}</span> <b>${comSinal(r.pontos)}</b></li>`).join("")}</ul>` : `<p class="nota">${vazio}</p>`}</details></li>`;
     return `<div class="painel lista-rank lista-bonus"><ol>${l.slice(0, M).map(linha).join("")}</ol>${l.length > M ? `<details class="resto"><summary>Ver todos os ${l.length} jogadores</summary><ol>${l.slice(M).map((x, i) => linha(x, i + M)).join("")}</ol></details>` : ""}</div>`;
   }
   // ---------- Pontos da guerra normal (somados no servidor: ferramentas/pontos.py) ----------
@@ -193,8 +207,7 @@ window.Interativo = (() => {
     const el = $("#pontos-guerra"), sub = $("#pontos-sub"), p = dados.pontos;
     if (!el) return;
     if (!p?.jogadores.length) { sub.textContent = "A classificação aparece aqui na próxima guerra e se atualiza sozinha."; return; }
-    const mes = new Date(p.mes + "-15T12:00:00Z").toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
-    sub.textContent = `Soma de ${mes}, em ${plural(p.guerras, "guerra", "guerras")}.${p.parcial ? " A guerra atual já conta e ainda pode mudar." : ""}`;
+    sub.textContent = `Soma de ${nomeMes(p.mes)}, em ${plural(p.guerras, "guerra", "guerras")}.${p.parcial ? " A guerra atual já conta e ainda pode mudar." : ""}`;
     el.innerHTML = listaPontos(p.jogadores, 5, () => "", "Ainda sem pontos neste mês.") + `<p class="nota">Toque em um nome para ver de onde vieram os pontos.</p>`;
   }
   // ---------- Bônus da Liga (pontos somados no servidor: ferramentas/bonus.py) ----------
