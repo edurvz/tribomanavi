@@ -415,8 +415,13 @@ def coletar(token):
         dados["pontos"], por_guerra = pontos.montar(dados["membros"], lidas), pontos.por_guerra(lidas)
     except (OSError, ValueError, banco.Erro) as e:
         logging.warning("pontos da guerra indisponíveis: %s", e)
-        dados["pontos"], por_guerra = None, {}
-    mes.completar(dados, registros, raids_guardados, agora, por_guerra)
+        dados["pontos"], por_guerra = None, None
+    mes.completar(dados, registros, raids_guardados, agora, por_guerra or {})
+    try:
+        if por_guerra is not None:  # sem os pontos das guerras a conta sairia errada: não congela o mês assim
+            mes.arquivar(dados["ranking"], agora)
+    except (OSError, ValueError, banco.Erro) as e:
+        logging.warning("ranking dos meses anteriores indisponível: %s", e)
     cwl = {g["id"]: bonus.registro(g, resultado(g) == "win") for g in guerras[1:] if g["estado"] in ("inWar", "warEnded")}
     try:
         dados["bonus"] = bonus.montar(dados["membros"], dados["cla"]["liga"], liga, cwl, agora)

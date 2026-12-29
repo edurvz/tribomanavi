@@ -16,6 +16,7 @@ SEGUIDAS = 3         # guerras ou Raids seguidos
 # Ranking: valor do ataque quando não dá para saber alvo e hora (Liga e guerra antiga). Igual a pontos.py.
 VALOR = {3: 3, 2: 1}
 FALTA = -3
+MESES_COMPLETOS = 12 # meses antigos com a lista inteira; antes disso vai só o pódio
 RAIDS_CONTA = 6      # quantos Raids entram na participação
 
 
@@ -80,6 +81,18 @@ def ranking(membros, registros, mes, por_guerra):
     return {"mes": mes, "guerras": len(do_mes), "jogadores": linhas}
 
 
+def arquivar(rank, agora):
+    """Guarda para sempre o resultado do mês que fechou e devolve todos os meses guardados.
+    Nos dois primeiros dias ainda corrige (a última guerra pode ter acabado na virada); depois fica congelado,
+    mesmo que alguém saia do clã."""
+    if not rank or not banco.ativo():
+        return
+    cmds = [["HSET" if int(agora[8:10]) <= 2 else "HSETNX", "ranking-final", r["mes"], json.dumps(r)] for r in rank["historico"]]
+    guardados = banco.pares(banco.comandos(*cmds, ["HGETALL", "ranking-final"])[-1])
+    meses = [json.loads(guardados[m]) for m in sorted(guardados, reverse=True)]
+    rank["historico"] = meses[:MESES_COMPLETOS] + [r | {"jogadores": r["jogadores"][:3]} for r in meses[MESES_COMPLETOS:]]
+
+
 def seguidas(tag, registros, vale):
     """True se nas últimas SEGUIDAS guerras em que o jogador entrou a regra valeu em todas."""
     ultimas = [(r, r["jogadores"][tag]) for r in sorted(registros, key=lambda r: r["fim"], reverse=True)
@@ -137,9 +150,9 @@ def completar(dados, registros, raids, agora, por_guerra=()):
     """Junta ranking, conquistas e participação aos dados do site."""
     passados = [r for r in registros or [] if r["final"] or r["fim"] <= agora]
     rank = None if registros is None else ranking(dados["membros"], passados, mes_de(agora), por_guerra)
-    if rank:  # o resultado do mês que passou continua à vista: é por ele que a liderança decide o bônus
+    if rank:  # meses fechados, do mais novo para o mais antigo; arquivar() troca pelos que estão no banco
         antes = ranking(dados["membros"], passados, mes_anterior(mes_de(agora)), por_guerra)
-        rank["anterior"] = antes if antes["jogadores"] else None
+        rank["historico"] = [antes] if antes["jogadores"] else []
     dados["ranking"] = rank
     dados["conquistas"] = conquistas(dados, None if registros is None else passados, raids, rank)
     dados["participacaoRaids"] = participacao(dados["membros"], raids) if raids else None

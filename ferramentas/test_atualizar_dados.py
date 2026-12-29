@@ -287,10 +287,33 @@ class Mes(unittest.TestCase):
         r = self.dados(regs, {}, {"#X3": {"#P1": 0, "#P2": 7}})["ranking"]
         # Dia 3 vale pelas regras (P1 só bateu em vila fechada); o resto, pelo resultado, com falta descontada.
         self.assertEqual([(x["tag"], x["pontos"], x["estrelas"]) for x in r["jogadores"]], [("#P2", 7 - 2 + 3, 7), ("#P1", 6 + 0 - 3, 12)])
-        self.assertEqual((r["anterior"]["mes"], r["anterior"]["jogadores"][0]["pontos"]), ("2026-11", 1 - 3))
+        self.assertEqual([(h["mes"], h["jogadores"][0]["pontos"]) for h in r["historico"]], [("2026-11", 1 - 3)])
         P = pontos.PONTOS
         self.assertEqual((mes.VALOR[3], mes.VALOR[2], mes.FALTA),
                          (P["Horário não confirmado, 3 estrelas"], P["Horário não confirmado, 2 estrelas"], P["Ataque não usado"]))
+
+    def test_arquivo_dos_meses(self):
+        from servidor_teste import BancoFalso
+        b, originais = BancoFalso(), (mes.banco.ativo, mes.banco.comandos)
+        def rank(*meses, pontos=5):
+            return {"historico": [{"mes": m, "guerras": 1, "jogadores": [{"tag": f"#P{i}", "pontos": pontos} for i in range(5)]} for m in meses]}
+        def guarda(r, agora):
+            mes.arquivar(r, agora)
+            return [(h["mes"], h["jogadores"][0]["pontos"]) for h in r["historico"]]
+        mes.banco.ativo, mes.banco.comandos = (lambda: True), b.comandos
+        try:
+            guarda(rank("2026-12"), "2027-01-01T03:10:00Z")
+            self.assertEqual(guarda(rank("2026-12", pontos=8), "2027-01-02T12:00:00Z"), [("2026-12", 8)])  # ainda corrige
+            self.assertEqual(guarda(rank("2026-12", pontos=1), "2027-01-20T12:00:00Z"), [("2026-12", 8)])  # congelado
+            self.assertEqual(guarda(rank("2027-01"), "2027-02-05T12:00:00Z"), [("2027-01", 5), ("2026-12", 8)])
+            self.assertEqual(guarda(rank(), "2027-03-05T12:00:00Z"), [("2027-01", 5), ("2026-12", 8)])  # mês sem guerra não apaga nada
+            for m in range(1, 13):
+                b.hset("ranking-final", f"2028-{m:02d}", json.dumps(rank(f"2028-{m:02d}")["historico"][0]))
+            r = rank()
+            mes.arquivar(r, "2029-01-05T12:00:00Z")
+            self.assertEqual([len(h["jogadores"]) for h in r["historico"]], [5] * 12 + [3, 3])
+        finally:
+            mes.banco.ativo, mes.banco.comandos = originais
 
     def test_conquistas_seguidas(self):
         cheio = [[3, 100, True], [2, 80, None]]
@@ -555,6 +578,9 @@ if __name__ == "__main__":
         raids = {f"2026-12-{dia:02d}T07:00:00Z": {f"#P{i}": [6, 9000 + i * 500] for i in range(1, ate)}
                  for dia, ate in ((4, 9), (11, 7), (18, 10))}
         mes.completar(d, regs, raids, hoje)
+        atual = d["ranking"]["jogadores"]
+        d["ranking"]["historico"] = [{"mes": m, "guerras": 9 - n, "jogadores": [x | {"pontos": x["pontos"] + 20 - n - 2 * i} for i, x in enumerate(atual[n:] + atual[:n])]}
+                                     for n, m in enumerate(("2026-11", "2026-10", "2026-09", "2026-08", "2026-07"))]
         cwl = [rodada({f"#P{i}": jogo(None if (i, n) == (9, 2) else 3 if (i + n) % 3 else 2, 14 + (i * n) % 3, i % 4 != 0,
                                       [None, 0, 1, 2, 3][(i * 2 + n) % 5]) for i in range(1, 11)}, final=n < 4, venceu=n in (0, 2)) for n in range(5)]
         d["bonus"] = bonus.calcular(d["membros"], "2026-12", "Crystal League I", cwl,
