@@ -386,19 +386,16 @@ def coletar(token):
     clan = buscar(f"/clans/{t}", token)
     if not clan:
         raise RuntimeError("Clã não encontrado: " + TAG)
-    guerra = buscar(f"/clans/{t}/currentwar", token)
-    historico = buscar(f"/clans/{t}/warlog?limit=50", token)
-    liga = buscar(f"/clans/{t}/currentwar/leaguegroup", token)
-    guerras_liga = []
-    if liga:
-        for rodada in liga.get("rounds", []):
-            for wt in rodada.get("warTags", []):
-                if wt == "#0":
-                    continue
-                w = buscar("/clanwarleagues/wars/" + urllib.parse.quote(wt), token)
-                if w:
-                    guerras_liga.append(w)  # todas as guerras do grupo: a tabela precisa delas
-    raids = buscar(f"/clans/{t}/capitalraidseasons?limit={SEMANAS_RAID}", token)
+    # Em paralelo: na Liga são até 28 guerras, e uma por uma o visitante esperaria vários segundos.
+    with ThreadPoolExecutor(max_workers=10) as fila:
+        def juntas(caminhos):
+            return list(fila.map(lambda c: buscar(c, token), caminhos))
+        guerra, historico, liga, raids = juntas([
+            f"/clans/{t}/currentwar", f"/clans/{t}/warlog?limit=50", f"/clans/{t}/currentwar/leaguegroup",
+            f"/clans/{t}/capitalraidseasons?limit={SEMANAS_RAID}"])
+        tags = [wt for r in (liga or {}).get("rounds", []) for wt in r.get("warTags", []) if wt != "#0"]
+        # todas as guerras do grupo: a tabela precisa delas
+        guerras_liga = [w for w in juntas("/clanwarleagues/wars/" + urllib.parse.quote(wt) for wt in tags) if w]
     perfis = buscar_perfis(clan, token)
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dados = montar(clan, guerra, historico, liga, guerras_liga, raids, agora, perfis)

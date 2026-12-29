@@ -45,7 +45,8 @@ class TesteApi(unittest.TestCase):
             os.environ.pop("COC_TOKEN", None)
         self.assertEqual(codigo, 200)
         self.assertIn("s-maxage=300", cache)
-        self.assertNotIn("stale-while-revalidate", cache)
+        self.assertIn("stale-while-revalidate", cache)  # ninguém espera a busca; site.js troca pelo novo em segundos
+        self.assertIn("stale-if-error", cache)  # jogo em manutenção: continua o último dado bom
         self.assertTrue(corpo["token_ok"])
 
     def test_marca(self):
