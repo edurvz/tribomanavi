@@ -11,16 +11,19 @@ from datetime import datetime, timedelta
 import banco
 from mes import mes_anterior, mes_de
 
+# Cada ataque cai em uma linha só: alvo, hora e estrelas juntos. Com 1 estrela ou nenhuma, não pontua.
 PONTOS = {
-    "1º ataque no espelho, antes das 12 horas finais": 3,
-    "Cobertura certa, antes das 12 horas finais": 2,
-    "Ataque nas 12 horas finais (livre)": 1,
-    "Ataque com horário não confirmado": 1,
-    "Vila de 3 estrelas, antes das 12 horas finais": 4,
-    "Vila de 2 estrelas, antes das 12 horas finais": 3,
-    "Vila de 3 estrelas": 3,
-    "Vila de 2 estrelas": 1,
-    "Alvo errado antes da liberação": -2,
+    "Espelho antes das 12 horas finais, 3 estrelas": 4,
+    "Espelho antes das 12 horas finais, 2 estrelas": 3,
+    "Cobertura antes das 12 horas finais, 3 estrelas": 3,
+    "Cobertura antes das 12 horas finais, 2 estrelas": 1,
+    "Alvo livre nas 12 horas finais, 3 estrelas": 3,
+    "Alvo livre nas 12 horas finais, 2 estrelas": 1,
+    "Alvo livre nas 12 horas finais, 3ª estrela em vila que já tinha 2": 1,
+    "Horário não confirmado, 3 estrelas": 3,
+    "Horário não confirmado, 2 estrelas": 1,
+    "Horário não confirmado, 3ª estrela em vila que já tinha 2": 1,
+    "Alvo errado antes das 12 horas finais": -2,
     "Ataque não usado": -3,
 }
 LIVRE = 12   # horas finais em que o alvo é livre
@@ -35,7 +38,7 @@ def marca(g, minutos=0):
 def registro(g):
     """Guerra no formato do site -> só o que a pontuação usa."""
     return {
-        "fim": g["fim"], "final": g["estado"] == "warEnded", "porMembro": g["ataquesPorMembro"], "bases": len(g["bases"]),
+        "fim": g["fim"], "final": g["estado"] == "warEnded", "porMembro": g["ataquesPorMembro"],
         "jogadores": {j["tag"]: {"posicao": j["posicao"], "ataques": [
             {"ordem": a["ordem"], "alvo": a["alvo"]["posicao"], "estrelas": a["estrelas"], "destruicao": a["destruicao"]}
             for a in j["ataques"] if a["alvo"]]} for j in g["jogadores"]},
@@ -64,22 +67,23 @@ def regras_da_guerra(g, antes, depois):
                       key=lambda x: x[0])
     for ordem, tag, i, a in em_ordem:
         alvo, espelho, r = a["alvo"], g["jogadores"][tag]["posicao"], saida[tag]
-        tudo_fechado = sum(e == 3 for e in melhor.values()) == g["bases"]
-        if depois is not None and ordem > depois:
-            r.append("Ataque nas 12 horas finais (livre)")
+        tipo = None
+        if melhor.get(alvo) == 3:
+            pass  # vila já fechada: não ganha nem perde, em qualquer horário
+        elif depois is not None and ordem > depois:
+            tipo = "Alvo livre nas 12 horas finais"
         elif ordem > antes:
-            r.append("Ataque com horário não confirmado")
-        elif melhor.get(alvo) == 3 and not tudo_fechado:
-            pass  # vila já fechada: pelo alvo não ganha nem perde, só conta o resultado
+            tipo = "Horário não confirmado"
         elif i == 0 and alvo == espelho:
-            r.append("1º ataque no espelho, antes das 12 horas finais")
+            tipo = "Espelho antes das 12 horas finais"
         # Espelho fechado por outro: o 1º ataque vira cobertura, sem culpa do jogador.
         elif alvo == espelho or (melhor.get(espelho) == 3 if i == 0 else alvo in melhor):
-            r.append("Cobertura certa, antes das 12 horas finais")
-        elif not tudo_fechado:
-            r.append("Alvo errado antes da liberação")
-        if a["estrelas"] >= 2:
-            r.append(f'Vila de {a["estrelas"]} estrelas' + (", antes das 12 horas finais" if ordem <= antes else ""))
+            tipo = "Cobertura antes das 12 horas finais"
+        else:
+            r.append("Alvo errado antes das 12 horas finais")
+        if tipo and a["estrelas"] >= 2:
+            so_a_terceira = ordem > antes and a["estrelas"] == 3 and melhor.get(alvo) == 2
+            r.append(f'{tipo}, ' + ("3ª estrela em vila que já tinha 2" if so_a_terceira else f'{a["estrelas"]} estrelas'))
         melhor[alvo] = max(melhor.get(alvo, 0), a["estrelas"])
     if g["final"]:
         for tag, j in g["jogadores"].items():
