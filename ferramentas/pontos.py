@@ -111,18 +111,30 @@ def calcular(membros, mes, guerras):
     return {"mes": mes, "guerras": len(guerras), "parcial": any(not g["final"] for g, _, _ in guerras), "jogadores": linhas}
 
 
-def montar(membros, agora):
-    """Pontos do mês; enquanto ele não tem guerra, continua o anterior. None sem banco ou sem guerra."""
+def abrir(lido):
+    """Hash pontos:<mês> do banco -> {id: guerra guardada}."""
+    h, saida = banco.pares(lido), {}
+    for k, v in h.items():
+        if k.startswith("g:"):
+            depois = h.get("depois:" + k[2:])
+            saida[k[2:]] = (json.loads(v), int(h.get("antes:" + k[2:], 0)), None if depois is None else int(depois))
+    return saida
+
+
+def ler(agora):
+    """{mês: {id: guerra guardada}}, do mês atual e depois do anterior. Vazio sem banco."""
     if not banco.ativo():
-        return None
+        return {}
     meses = [mes_de(agora), mes_anterior(mes_de(agora))]
-    for mes, lido in zip(meses, banco.comandos(*[["HGETALL", "pontos:" + m] for m in meses])):
-        h = banco.pares(lido)
-        guerras = []
-        for k, v in h.items():
-            if k.startswith("g:"):
-                depois = h.get("depois:" + k[2:])
-                guerras.append((json.loads(v), int(h.get("antes:" + k[2:], 0)), None if depois is None else int(depois)))
-        if guerras:
-            return calcular(membros, mes, guerras)
-    return None
+    return {mes: abrir(lido) for mes, lido in zip(meses, banco.comandos(*[["HGETALL", "pontos:" + m] for m in meses]))}
+
+
+def montar(membros, lidas):
+    """Pontos do mês; enquanto ele não tem guerra, continua o anterior. None sem banco ou sem guerra."""
+    return next((calcular(membros, mes, list(guerras.values())) for mes, guerras in lidas.items() if guerras), None)
+
+
+def por_guerra(lidas):
+    """{id: {tag: pontos}} de cada guerra guardada, para o ranking do mês."""
+    return {id_: {tag: sum(PONTOS[r] for r in nomes) for tag, nomes in regras_da_guerra(*guerra).items()}
+            for guerras in lidas.values() for id_, guerra in guerras.items()}

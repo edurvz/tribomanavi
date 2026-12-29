@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-28T17:39:27Z",
+ "atualizado": "2026-12-29T17:27:35Z",
  "cla": {
   "nome": "Tribo Manavi (exemplo)",
   "tag": "#2R2RV022J",
@@ -51,6 +51,7 @@
     "querGuerra": false,
     "estrelasGuerra": 999,
     "recordeTrofeus": 5009,
+    "pontosJogos": 40009,
     "herois": [
      {
       "nome": "Barbarian King",
@@ -82,6 +83,7 @@
     "querGuerra": true,
     "estrelasGuerra": 888,
     "recordeTrofeus": 5008,
+    "pontosJogos": 40008,
     "herois": [
      {
       "nome": "Barbarian King",
@@ -113,6 +115,7 @@
     "querGuerra": true,
     "estrelasGuerra": 777,
     "recordeTrofeus": 5007,
+    "pontosJogos": 40007,
     "herois": [
      {
       "nome": "Barbarian King",
@@ -144,6 +147,7 @@
     "querGuerra": false,
     "estrelasGuerra": 666,
     "recordeTrofeus": 5006,
+    "pontosJogos": 40006,
     "herois": [
      {
       "nome": "Barbarian King",
@@ -175,6 +179,7 @@
     "querGuerra": true,
     "estrelasGuerra": 555,
     "recordeTrofeus": 5005,
+    "pontosJogos": 40005,
     "herois": [
      {
       "nome": "Barbarian King",
@@ -206,6 +211,7 @@
     "querGuerra": true,
     "estrelasGuerra": 444,
     "recordeTrofeus": 5004,
+    "pontosJogos": 40004,
     "herois": [
      {
       "nome": "Barbarian King",
@@ -237,6 +243,7 @@
     "querGuerra": false,
     "estrelasGuerra": 333,
     "recordeTrofeus": 5003,
+    "pontosJogos": 40003,
     "herois": [
      {
       "nome": "Barbarian King",
@@ -268,6 +275,7 @@
     "querGuerra": true,
     "estrelasGuerra": 222,
     "recordeTrofeus": 5002,
+    "pontosJogos": 40002,
     "herois": [
      {
       "nome": "Barbarian King",
@@ -299,6 +307,7 @@
     "querGuerra": true,
     "estrelasGuerra": 111,
     "recordeTrofeus": 5001,
+    "pontosJogos": 40001,
     "herois": [
      {
       "nome": "Barbarian King",
@@ -315,14 +324,14 @@
   }
  ],
  "guerra": {
-  "id": "#RCL:2026-12-27T11:51:27Z",
+  "id": "#RCL:2026-12-28T11:39:35Z",
   "estado": "inWar",
   "tipo": "normal",
   "tamanho": 10,
   "ataquesPorMembro": 2,
-  "preparacao": "2026-12-27T11:51:27Z",
-  "inicio": "2026-12-28T10:51:27Z",
-  "fim": "2026-12-29T10:51:27Z",
+  "preparacao": "2026-12-28T11:39:35Z",
+  "inicio": "2026-12-29T10:39:35Z",
+  "fim": "2026-12-30T10:39:35Z",
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
@@ -681,7 +690,7 @@
  "historico": [
   {
    "resultado": "win",
-   "fim": "2026-12-26T17:51:27Z",
+   "fim": "2026-12-27T17:39:35Z",
    "tamanho": 15,
    "adversario": "Outro Clã",
    "brasao": null,
@@ -811,8 +820,8 @@
  },
  "raid": {
   "estado": "ended",
-  "inicio": "2026-12-23T17:51:27Z",
-  "fim": "2026-12-26T17:51:27Z",
+  "inicio": "2026-12-24T17:39:35Z",
+  "fim": "2026-12-27T17:39:35Z",
   "ouro": 250000,
   "raids": 4,
   "ataques": 30,
@@ -835,15 +844,15 @@
  },
  "raidsAnteriores": [
   {
-   "inicio": "2026-12-16T17:51:27Z",
-   "fim": "2026-12-19T17:51:27Z",
+   "inicio": "2026-12-17T17:39:35Z",
+   "fim": "2026-12-20T17:39:35Z",
    "ouro": 190000,
    "raids": 3,
    "ataques": 18
   },
   {
-   "inicio": "2026-12-09T17:51:27Z",
-   "fim": "2026-12-12T17:51:27Z",
+   "inicio": "2026-12-10T17:39:35Z",
+   "fim": "2026-12-13T17:39:35Z",
    "ouro": 180000,
    "raids": 3,
    "ataques": 12
@@ -869,6 +878,7 @@
     "nome": "Jogador 10",
     "cv": 16,
     "guerras": 4,
+    "pontos": 14,
     "estrelas": 19,
     "tres": 3,
     "media": 2.38,
@@ -881,6 +891,7 @@
     "nome": "Jogador 8",
     "cv": 14,
     "guerras": 4,
+    "pontos": 14,
     "estrelas": 19,
     "tres": 3,
     "media": 2.38,
@@ -893,6 +904,7 @@
     "nome": "Jogador 5",
     "cv": 17,
     "guerras": 4,
+    "pontos": 14,
     "estrelas": 19,
     "tres": 3,
     "media": 2.38,
@@ -905,6 +917,7 @@
     "nome": "Jogador 4",
     "cv": 16,
     "guerras": 4,
+    "pontos": 14,
     "estrelas": 19,
     "tres": 3,
     "media": 2.38,
@@ -917,6 +930,7 @@
     "nome": "Jogador 2",
     "cv": 14,
     "guerras": 4,
+    "pontos": 14,
     "estrelas": 19,
     "tres": 3,
     "media": 2.38,
@@ -929,6 +943,7 @@
     "nome": "Jogador 1",
     "cv": 13,
     "guerras": 4,
+    "pontos": 14,
     "estrelas": 19,
     "tres": 3,
     "media": 2.38,
@@ -941,6 +956,7 @@
     "nome": "Jogador 9",
     "cv": 15,
     "guerras": 4,
+    "pontos": 12,
     "estrelas": 18,
     "tres": 2,
     "media": 2.25,
@@ -953,6 +969,7 @@
     "nome": "Jogador 6",
     "cv": 12,
     "guerras": 4,
+    "pontos": 12,
     "estrelas": 18,
     "tres": 2,
     "media": 2.25,
@@ -965,6 +982,7 @@
     "nome": "Jogador 3",
     "cv": 15,
     "guerras": 4,
+    "pontos": 12,
     "estrelas": 18,
     "tres": 2,
     "media": 2.25,
@@ -977,6 +995,7 @@
     "nome": "Jogador 7",
     "cv": 13,
     "guerras": 4,
+    "pontos": -2,
     "estrelas": 11,
     "tres": 3,
     "media": 2.75,
@@ -984,7 +1003,8 @@
     "usados": 4,
     "possiveis": 8
    }
-  ]
+  ],
+  "anterior": null
  },
  "conquistas": [
   {
@@ -1170,65 +1190,13 @@
   "vitorias": 2,
   "jogadores": [
    {
-    "tag": "#P10",
-    "nome": "Jogador 10",
-    "cv": 16,
-    "guerras": 5,
-    "estrelas": 14,
-    "destruicao": 450,
-    "pontos": 33,
-    "extrato": [
-     {
-      "regra": "3 estrelas em CV igual",
-      "vezes": 2,
-      "pontos": 8
-     },
-     {
-      "regra": "3 estrelas em CV inferior",
-      "vezes": 2,
-      "pontos": 4
-     },
-     {
-      "regra": "2 estrelas em CV superior",
-      "vezes": 1,
-      "pontos": 4
-     },
-     {
-      "regra": "CV acima do espelho sem fechar 3 estrelas",
-      "vezes": 1,
-      "pontos": -2
-     },
-     {
-      "regra": "Defesa perfeita: 3 estrelas pretas",
-      "vezes": 1,
-      "pontos": 6
-     },
-     {
-      "regra": "Ótima defesa: 2 estrelas pretas",
-      "vezes": 1,
-      "pontos": 4
-     },
-     {
-      "regra": "Boa defesa: 1 estrela preta",
-      "vezes": 1,
-      "pontos": 2
-     },
-     {
-      "regra": "Cada 100 tropas doadas durante a Liga",
-      "vezes": 7,
-      "pontos": 7
-     }
-    ],
-    "ganha": true
-   },
-   {
     "tag": "#P8",
     "nome": "Jogador 8",
     "cv": 14,
     "guerras": 5,
     "estrelas": 13,
     "destruicao": 450,
-    "pontos": 31,
+    "pontos": 54,
     "extrato": [
      {
       "regra": "3 estrelas em CV igual",
@@ -1269,18 +1237,33 @@
       "regra": "Cada 100 tropas doadas durante a Liga",
       "vezes": 7,
       "pontos": 7
+     },
+     {
+      "regra": "Raid da Capital com os 6 ataques",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "Jogos do Clã com 4.000 pontos ou mais",
+      "vezes": 1,
+      "pontos": 5
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": 14
      }
     ],
     "ganha": true
    },
    {
-    "tag": "#P7",
-    "nome": "Jogador 7",
-    "cv": 13,
+    "tag": "#P10",
+    "nome": "Jogador 10",
+    "cv": 16,
     "guerras": 5,
     "estrelas": 14,
     "destruicao": 450,
-    "pontos": 30,
+    "pontos": 52,
     "extrato": [
      {
       "regra": "3 estrelas em CV igual",
@@ -1313,9 +1296,24 @@
       "pontos": 4
      },
      {
+      "regra": "Boa defesa: 1 estrela preta",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
       "regra": "Cada 100 tropas doadas durante a Liga",
-      "vezes": 6,
-      "pontos": 6
+      "vezes": 7,
+      "pontos": 7
+     },
+     {
+      "regra": "Jogos do Clã com 4.000 pontos ou mais",
+      "vezes": 1,
+      "pontos": 5
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": 14
      }
     ],
     "ganha": true
@@ -1327,7 +1325,7 @@
     "guerras": 5,
     "estrelas": 13,
     "destruicao": 450,
-    "pontos": 28,
+    "pontos": 50,
     "extrato": [
      {
       "regra": "3 estrelas em CV igual",
@@ -1368,6 +1366,21 @@
       "regra": "Cada 100 tropas doadas durante a Liga",
       "vezes": 4,
       "pontos": 4
+     },
+     {
+      "regra": "Raid da Capital com os 6 ataques",
+      "vezes": 3,
+      "pontos": 6
+     },
+     {
+      "regra": "Jogos do Clã com 1.000 a 3.999 pontos",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": 14
      }
     ],
     "ganha": true
@@ -1379,7 +1392,7 @@
     "guerras": 5,
     "estrelas": 14,
     "destruicao": 450,
-    "pontos": 25,
+    "pontos": 47,
     "extrato": [
      {
       "regra": "3 estrelas em CV igual",
@@ -1415,9 +1428,24 @@
       "regra": "Cada 100 tropas doadas durante a Liga",
       "vezes": 3,
       "pontos": 3
+     },
+     {
+      "regra": "Raid da Capital com os 6 ataques",
+      "vezes": 3,
+      "pontos": 6
+     },
+     {
+      "regra": "Jogos do Clã com 1.000 a 3.999 pontos",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": 14
      }
     ],
-    "ganha": false
+    "ganha": true
    },
    {
     "tag": "#P2",
@@ -1426,7 +1454,7 @@
     "guerras": 5,
     "estrelas": 13,
     "destruicao": 450,
-    "pontos": 23,
+    "pontos": 45,
     "extrato": [
      {
       "regra": "3 estrelas em CV igual",
@@ -1462,6 +1490,21 @@
       "regra": "Cada 100 tropas doadas durante a Liga",
       "vezes": 1,
       "pontos": 1
+     },
+     {
+      "regra": "Raid da Capital com os 6 ataques",
+      "vezes": 3,
+      "pontos": 6
+     },
+     {
+      "regra": "Jogos do Clã com 1.000 a 3.999 pontos",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": 14
      }
     ],
     "ganha": false
@@ -1473,7 +1516,7 @@
     "guerras": 5,
     "estrelas": 14,
     "destruicao": 450,
-    "pontos": 20,
+    "pontos": 40,
     "extrato": [
      {
       "regra": "3 estrelas em CV igual",
@@ -1504,6 +1547,16 @@
       "regra": "Boa defesa: 1 estrela preta",
       "vezes": 1,
       "pontos": 2
+     },
+     {
+      "regra": "Raid da Capital com os 6 ataques",
+      "vezes": 3,
+      "pontos": 6
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": 14
      }
     ],
     "ganha": false
@@ -1515,7 +1568,7 @@
     "guerras": 5,
     "estrelas": 13,
     "destruicao": 450,
-    "pontos": 20,
+    "pontos": 40,
     "extrato": [
      {
       "regra": "3 estrelas em CV inferior",
@@ -1541,6 +1594,21 @@
       "regra": "Cada 100 tropas doadas durante a Liga",
       "vezes": 2,
       "pontos": 2
+     },
+     {
+      "regra": "Raid da Capital com os 6 ataques",
+      "vezes": 3,
+      "pontos": 6
+     },
+     {
+      "regra": "Jogos do Clã com 1.000 a 3.999 pontos",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": 12
      }
     ],
     "ganha": false
@@ -1552,7 +1620,7 @@
     "guerras": 5,
     "estrelas": 13,
     "destruicao": 450,
-    "pontos": 17,
+    "pontos": 40,
     "extrato": [
      {
       "regra": "3 estrelas em CV inferior",
@@ -1573,6 +1641,83 @@
       "regra": "Cada 100 tropas doadas durante a Liga",
       "vezes": 5,
       "pontos": 5
+     },
+     {
+      "regra": "Raid da Capital com os 6 ataques",
+      "vezes": 3,
+      "pontos": 6
+     },
+     {
+      "regra": "Jogos do Clã com 4.000 pontos ou mais",
+      "vezes": 1,
+      "pontos": 5
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": 12
+     }
+    ],
+    "ganha": false
+   },
+   {
+    "tag": "#P7",
+    "nome": "Jogador 7",
+    "cv": 13,
+    "guerras": 5,
+    "estrelas": 14,
+    "destruicao": 450,
+    "pontos": 37,
+    "extrato": [
+     {
+      "regra": "3 estrelas em CV igual",
+      "vezes": 2,
+      "pontos": 8
+     },
+     {
+      "regra": "3 estrelas em CV inferior",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "2 estrelas em CV superior",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "CV acima do espelho sem fechar 3 estrelas",
+      "vezes": 1,
+      "pontos": -2
+     },
+     {
+      "regra": "Defesa perfeita: 3 estrelas pretas",
+      "vezes": 1,
+      "pontos": 6
+     },
+     {
+      "regra": "Ótima defesa: 2 estrelas pretas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Cada 100 tropas doadas durante a Liga",
+      "vezes": 6,
+      "pontos": 6
+     },
+     {
+      "regra": "Raid da Capital com os 6 ataques",
+      "vezes": 2,
+      "pontos": 4
+     },
+     {
+      "regra": "Jogos do Clã com 4.000 pontos ou mais",
+      "vezes": 1,
+      "pontos": 5
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": -2
      }
     ],
     "ganha": false
@@ -1584,7 +1729,7 @@
     "guerras": 5,
     "estrelas": 10,
     "destruicao": 360,
-    "pontos": 14,
+    "pontos": 33,
     "extrato": [
      {
       "regra": "3 estrelas em CV inferior",
@@ -1610,6 +1755,21 @@
       "regra": "Cada 100 tropas doadas durante a Liga",
       "vezes": 7,
       "pontos": 7
+     },
+     {
+      "regra": "Raid da Capital com os 6 ataques",
+      "vezes": 1,
+      "pontos": 2
+     },
+     {
+      "regra": "Jogos do Clã com 4.000 pontos ou mais",
+      "vezes": 1,
+      "pontos": 5
+     },
+     {
+      "regra": "Guerras normais do mês anterior",
+      "vezes": 1,
+      "pontos": 12
      }
     ],
     "ganha": false
@@ -1628,30 +1788,20 @@
     "guerras": 2,
     "estrelas": 11,
     "destruicao": 370,
-    "pontos": 19,
+    "pontos": 12,
     "extrato": [
      {
-      "regra": "1º ataque no espelho, antes das 12 horas finais",
+      "regra": "Espelho antes das 12 horas finais, 3 estrelas",
       "vezes": 2,
-      "pontos": 6
+      "pontos": 8
      },
      {
-      "regra": "Cobertura certa, antes das 12 horas finais",
+      "regra": "Cobertura antes das 12 horas finais, 3 estrelas",
       "vezes": 1,
-      "pontos": 2
+      "pontos": 3
      },
      {
-      "regra": "Ataque nas 12 horas finais (livre)",
-      "vezes": 1,
-      "pontos": 1
-     },
-     {
-      "regra": "Vila de 3 estrelas",
-      "vezes": 3,
-      "pontos": 9
-     },
-     {
-      "regra": "Vila de 2 estrelas",
+      "regra": "Alvo livre nas 12 horas finais, 2 estrelas",
       "vezes": 1,
       "pontos": 1
      }
@@ -1664,27 +1814,22 @@
     "guerras": 2,
     "estrelas": 7,
     "destruicao": 260,
-    "pontos": 12,
+    "pontos": 8,
     "extrato": [
      {
-      "regra": "1º ataque no espelho, antes das 12 horas finais",
-      "vezes": 2,
-      "pontos": 6
-     },
-     {
-      "regra": "Ataque nas 12 horas finais (livre)",
+      "regra": "Espelho antes das 12 horas finais, 3 estrelas",
       "vezes": 1,
-      "pontos": 1
+      "pontos": 4
      },
      {
-      "regra": "Vila de 3 estrelas",
+      "regra": "Espelho antes das 12 horas finais, 2 estrelas",
       "vezes": 1,
       "pontos": 3
      },
      {
-      "regra": "Vila de 2 estrelas",
-      "vezes": 2,
-      "pontos": 2
+      "regra": "Alvo livre nas 12 horas finais, 2 estrelas",
+      "vezes": 1,
+      "pontos": 1
      }
     ]
    },
@@ -1695,53 +1840,17 @@
     "guerras": 2,
     "estrelas": 5,
     "destruicao": 190,
-    "pontos": 7,
-    "extrato": [
-     {
-      "regra": "1º ataque no espelho, antes das 12 horas finais",
-      "vezes": 2,
-      "pontos": 6
-     },
-     {
-      "regra": "Vila de 3 estrelas",
-      "vezes": 1,
-      "pontos": 3
-     },
-     {
-      "regra": "Vila de 2 estrelas",
-      "vezes": 1,
-      "pontos": 1
-     },
-     {
-      "regra": "Ataque não usado",
-      "vezes": 1,
-      "pontos": -3
-     }
-    ]
-   },
-   {
-    "tag": "#P3",
-    "nome": "Jogador 3",
-    "cv": 15,
-    "guerras": 2,
-    "estrelas": 6,
-    "destruicao": 190,
     "pontos": 4,
     "extrato": [
      {
-      "regra": "1º ataque no espelho, antes das 12 horas finais",
+      "regra": "Espelho antes das 12 horas finais, 3 estrelas",
+      "vezes": 1,
+      "pontos": 4
+     },
+     {
+      "regra": "Espelho antes das 12 horas finais, 2 estrelas",
       "vezes": 1,
       "pontos": 3
-     },
-     {
-      "regra": "Vila de 3 estrelas",
-      "vezes": 2,
-      "pontos": 6
-     },
-     {
-      "regra": "Atacou vila que já tinha 3 estrelas",
-      "vezes": 1,
-      "pontos": -2
      },
      {
       "regra": "Ataque não usado",
@@ -1757,17 +1866,33 @@
     "guerras": 1,
     "estrelas": 2,
     "destruicao": 80,
-    "pontos": 4,
+    "pontos": 3,
     "extrato": [
      {
-      "regra": "1º ataque no espelho, antes das 12 horas finais",
+      "regra": "Espelho antes das 12 horas finais, 2 estrelas",
       "vezes": 1,
       "pontos": 3
+     }
+    ]
+   },
+   {
+    "tag": "#P3",
+    "nome": "Jogador 3",
+    "cv": 15,
+    "guerras": 2,
+    "estrelas": 6,
+    "destruicao": 190,
+    "pontos": 1,
+    "extrato": [
+     {
+      "regra": "Espelho antes das 12 horas finais, 3 estrelas",
+      "vezes": 1,
+      "pontos": 4
      },
      {
-      "regra": "Vila de 2 estrelas",
+      "regra": "Ataque não usado",
       "vezes": 1,
-      "pontos": 1
+      "pontos": -3
      }
     ]
    },
@@ -1778,15 +1903,10 @@
     "guerras": 1,
     "estrelas": 2,
     "destruicao": 80,
-    "pontos": 2,
+    "pontos": 1,
     "extrato": [
      {
-      "regra": "Ataque nas 12 horas finais (livre)",
-      "vezes": 1,
-      "pontos": 1
-     },
-     {
-      "regra": "Vila de 2 estrelas",
+      "regra": "Alvo livre nas 12 horas finais, 2 estrelas",
       "vezes": 1,
       "pontos": 1
      }
@@ -1829,20 +1949,15 @@
     "guerras": 2,
     "estrelas": 4,
     "destruicao": 170,
-    "pontos": -2,
+    "pontos": -4,
     "extrato": [
      {
-      "regra": "Ataque nas 12 horas finais (livre)",
+      "regra": "Alvo livre nas 12 horas finais, 2 estrelas",
       "vezes": 1,
       "pontos": 1
      },
      {
-      "regra": "Vila de 2 estrelas",
-      "vezes": 2,
-      "pontos": 2
-     },
-     {
-      "regra": "Alvo errado antes da liberação",
+      "regra": "Alvo errado antes das 12 horas finais",
       "vezes": 1,
       "pontos": -2
      },

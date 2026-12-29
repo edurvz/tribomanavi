@@ -195,6 +195,8 @@ def montar_perfil(p):
         "querGuerra": {"in": True, "out": False}.get(p.get("warPreference")),
         "estrelasGuerra": p.get("warStars", 0),
         "recordeTrofeus": p.get("bestTrophies", 0),
+        # Pontos dos Jogos do Clã na vida toda: a API não dá os do mês, bonus.py faz a diferença.
+        "pontosJogos": next((a["value"] for a in p.get("achievements", []) if a.get("name") == "Games Champion"), None),
         "herois": [
             {"nome": h["name"], "nivel": h.get("level"), "maximo": h.get("maxLevel")}
             for h in p.get("heroes", []) if h.get("village") == "home"
@@ -407,19 +409,20 @@ def coletar(token):
     except (OSError, ValueError, banco.Erro) as e:  # o banco nunca pode derrubar o site
         logging.warning("histórico do mês indisponível: %s", e)
         registros, raids_guardados = None, None
-    mes.completar(dados, registros, raids_guardados, agora)
+    try:
+        pontos.guardar(guerras[0], agora)
+        lidas = pontos.ler(agora)
+        dados["pontos"], por_guerra = pontos.montar(dados["membros"], lidas), pontos.por_guerra(lidas)
+    except (OSError, ValueError, banco.Erro) as e:
+        logging.warning("pontos da guerra indisponíveis: %s", e)
+        dados["pontos"], por_guerra = None, {}
+    mes.completar(dados, registros, raids_guardados, agora, por_guerra)
     cwl = {g["id"]: bonus.registro(g, resultado(g) == "win") for g in guerras[1:] if g["estado"] in ("inWar", "warEnded")}
     try:
         dados["bonus"] = bonus.montar(dados["membros"], dados["cla"]["liga"], liga, cwl, agora)
     except (OSError, ValueError, banco.Erro) as e:
         logging.warning("bônus da Liga indisponível: %s", e)
         dados["bonus"] = None
-    try:
-        pontos.guardar(guerras[0], agora)
-        dados["pontos"] = pontos.montar(dados["membros"], agora)
-    except (OSError, ValueError, banco.Erro) as e:
-        logging.warning("pontos da guerra indisponíveis: %s", e)
-        dados["pontos"] = None
     return dados
 
 

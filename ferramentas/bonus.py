@@ -1,12 +1,14 @@
-"""Pontos do bônus da Liga de Guerra (CWL): quem leva as medalhas, só com o que a API do jogo informa.
+"""Pontos do bônus da Liga de Guerra (CWL): a Liga mais o mês anterior (guerras normais, Raid e Jogos do Clã).
 
 guardar() fala com o banco (a API esquece a Liga dias depois do fim); o resto é função pura.
 Mudou um ponto aqui? Mude também a tabela de regras em liga.html.
 """
 import json
+from datetime import datetime
 
 import banco
-from mes import mes_anterior, mes_de
+import pontos
+from mes import mes_anterior, mes_de, ranking
 
 PONTOS = {
     "3 estrelas no espelho com CV superior": 5,
@@ -22,7 +24,12 @@ PONTOS = {
     "Boa defesa: 1 estrela preta": 2,
     "Não perdeu nenhum ataque na Liga": 3,
     "Cada 100 tropas doadas durante a Liga": 1,
+    "Raid da Capital com os 6 ataques": 2,
+    "Raid da Capital com menos de 6 ataques": 1,
+    "Jogos do Clã com 4.000 pontos ou mais": 5,
+    "Jogos do Clã com 1.000 a 3.999 pontos": 2,
 }
+GUERRAS = "Guerras normais do mês anterior"  # valor somado por mes.ranking, com as regras de pontos.py
 DEFESA = ["Defesa perfeita: 3 estrelas pretas", "Ótima defesa: 2 estrelas pretas", "Boa defesa: 1 estrela preta"]
 MAX_DOACAO = 7  # teto de pontos por doação
 
@@ -86,8 +93,37 @@ def vagas(nome_liga, guerras):
     return fixos * (2 if any(g["tamanho"] == 30 for g in guerras) else 1) + sum(bool(g["venceu"]) for g in guerras)
 
 
-def calcular(membros, temporada, nome_liga, guerras, fotos, encerrada):
-    """Classificação do bônus. Só entra quem foi escalado e continua no clã."""
+def edicao_dos_jogos(agora):
+    """Mês dos próximos Jogos do Clã (começam dia 22, às 08:00 UTC)."""
+    mes = agora[:7]
+    if agora < mes + "-22T08:00:00Z":
+        return mes
+    d = datetime.strptime(mes, "%Y-%m")
+    return f"{d.year + d.month // 12}-{d.month % 12 + 1:02d}"
+
+
+def mes_anterior_do_cla(membros, mes, registros, por_guerra, raids, antes, depois):
+    """tag -> {regra: (vezes, pontos)} do mês antes da Liga. antes/depois: pontos da vida toda nos Jogos do Clã."""
+    guerras = {x["tag"]: x["pontos"] for x in ranking(membros, registros, mes, por_guerra)["jogadores"]}
+    saida = {}
+    for m in membros:
+        tag, vezes = m["tag"], {}
+        for inicio, foto in raids.items():
+            ataques = foto.get(tag, [0])[0] if mes_de(inicio) == mes else 0
+            if ataques:
+                r = "Raid da Capital com os 6 ataques" if ataques >= 6 else "Raid da Capital com menos de 6 ataques"
+                vezes[r] = vezes.get(r, 0) + 1
+        fez = int(depois[tag]) - int(antes[tag]) if tag in antes and tag in depois else 0
+        if fez >= 1000:
+            vezes["Jogos do Clã com 4.000 pontos ou mais" if fez >= 4000 else "Jogos do Clã com 1.000 a 3.999 pontos"] = 1
+        saida[tag] = {r: (n, n * PONTOS[r]) for r, n in vezes.items()}
+        if tag in guerras:
+            saida[tag][GUERRAS] = (1, guerras[tag])
+    return saida
+
+
+def calcular(membros, temporada, nome_liga, guerras, fotos, encerrada, extras=None):
+    """Classificação do bônus. Só entra quem foi escalado e continua no clã. extras: ver mes_anterior_do_cla."""
     if not guerras:
         return None
     doacoes, linhas = doado(fotos), []
@@ -104,7 +140,8 @@ def calcular(membros, temporada, nome_liga, guerras, fotos, encerrada):
         centenas = min(MAX_DOACAO, doacoes.get(m["tag"], 0) // 100)
         if centenas:
             vezes["Cada 100 tropas doadas durante a Liga"] = centenas
-        extrato = [{"regra": r, "vezes": vezes[r], "pontos": p * vezes[r]} for r, p in PONTOS.items() if r in vezes]
+        somas = {r: (n, n * PONTOS[r]) for r, n in vezes.items()} | (extras or {}).get(m["tag"], {})
+        extrato = [{"regra": r, "vezes": somas[r][0], "pontos": somas[r][1]} for r in [*PONTOS, GUERRAS] if r in somas]
         ataques = [j["ataque"] for _, j in jogos if j["ataque"]]
         linhas.append({
             "tag": m["tag"], "nome": m["nome"], "cv": m["cv"], "guerras": len(jogos),
@@ -132,10 +169,12 @@ def montar(membros, nome_liga, liga, registros, agora):
     temporada = (liga or {}).get("season")
     if not banco.ativo():
         return calcular(membros, temporada, nome_liga, list(registros.values()), [], acabou(liga, list(registros.values())))
-    cmds = []
+    # A foto antes dos Jogos de um mês também é a de depois dos Jogos do mês anterior. Quem veio sem perfil fica de fora.
+    jogos = [x for m in membros if (m.get("perfil") or {}).get("pontosJogos") is not None for x in (m["tag"], m["perfil"]["pontosJogos"])]
+    cmds = [["HSET", "jogos:" + edicao_dos_jogos(agora), *jogos]] if jogos else []
     if temporada:
         chave = "cwl:" + temporada
-        cmds = [["HSET", chave, "g:" + i, json.dumps(r)] for i, r in registros.items()]
+        cmds += [["HSET", chave, "g:" + i, json.dumps(r)] for i, r in registros.items()]
         if not acabou(liga, list(registros.values())):
             # A liga do clã muda quando a CWL termina; a que vale para o bônus é a do começo.
             foto = json.dumps({m["tag"]: m["doou"] for m in membros})
@@ -148,5 +187,11 @@ def montar(membros, nome_liga, liga, registros, agora):
         guerras = [json.loads(v) for k, v in h.items() if k.startswith("g:")]
         if guerras:
             fotos = [json.loads(h[k]) for k in sorted(h) if k.startswith("d:")]
-            return calcular(membros, t, h.get("liga") or nome_liga, guerras, fotos, acabou(liga, guerras))
+            anterior = mes_anterior(t)
+            g, p, raids, antes, depois = banco.comandos(*[["HGETALL", c] for c in (
+                "guerras:" + anterior, "pontos:" + anterior, "raids", "jogos:" + anterior, "jogos:" + t)])
+            normais = [r for r in map(json.loads, banco.pares(g).values()) if r["tipo"] == "normal" and (r["final"] or r["fim"] <= agora)]
+            extras = mes_anterior_do_cla(membros, anterior, normais, pontos.por_guerra({anterior: pontos.abrir(p)}),
+                                         {k: json.loads(v) for k, v in banco.pares(raids).items()}, banco.pares(antes), banco.pares(depois))
+            return calcular(membros, t, h.get("liga") or nome_liga, guerras, fotos, acabou(liga, guerras), extras)
     return None

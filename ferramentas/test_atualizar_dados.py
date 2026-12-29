@@ -87,7 +87,7 @@ for semana, quem in ((1, (1, 2, 3)), (2, (2, 99))):  # 99 já saiu do clã
                      "bonusAttackLimit": 1, "capitalResourcesLooted": 10000} for i in quem]})
 
 PERFIS = {f"#P{i}": {"warPreference": "out" if i % 3 == 0 else "in", "warStars": i * 111, 
-                     "bestTrophies": 5000 + i,
+                     "bestTrophies": 5000 + i, "achievements": [{"name": "Games Champion", "value": 40000 + i}],
                      "heroes": [{"name": "Barbarian King", "level": 70 + i, "maxLevel": 100, "village": "home"},
                                 {"name": "Archer Queen", "level": 72 + i, "maxLevel": 100, "village": "home"},
                                 {"name": "Battle Machine", "level": 30, "maxLevel": 35, "village": "builderBase"}]}
@@ -249,10 +249,10 @@ def registro(dia, ataques, tipo="normal", final=True, por=2, mes_="12"):
 class Mes(unittest.TestCase):
     AGORA = "2026-12-20T12:00:00Z"
 
-    def dados(self, registros, raids):
+    def dados(self, registros, raids, por_guerra=()):
         d = A.montar(clan=CLAN, guerra=guerra_api("inWar"), historico=HISTORICO, liga=None, guerras_liga=[],
                      raids=RAIDS, agora=self.AGORA, perfis=PERFIS)
-        return mes.completar(d, registros, raids, self.AGORA)
+        return mes.completar(d, registros, raids, self.AGORA, por_guerra)
 
     def quem(self, d, nome):
         return next(c for c in d["conquistas"] if c["nome"] == nome)["quem"]
@@ -279,6 +279,18 @@ class Mes(unittest.TestCase):
         self.assertEqual([x["tag"] for x in r["jogadores"]], ["#P1", "#P2"])
         self.assertEqual([(x["estrelas"], x["usados"], x["possiveis"]) for x in r["jogadores"]], [(15, 4, 4), (9, 2, 4)])
         self.assertEqual(r["jogadores"][0]["media"], 2.5)
+
+    def test_ranking_regua_unica(self):
+        tres, dois = [[3, 100, True], [3, 80, None]], [[2, 70, True]]
+        regs = [registro(1, {"#P1": tres, "#P2": dois}), registro(3, {"#P1": tres, "#P2": dois}),
+                registro(8, {"#P1": [], "#P2": [[3, 100, True]]}, tipo="cwl", por=1), registro(28, {"#P3": dois}, mes_="11")]
+        r = self.dados(regs, {}, {"#X3": {"#P1": 0, "#P2": 7}})["ranking"]
+        # Dia 3 vale pelas regras (P1 só bateu em vila fechada); o resto, pelo resultado, com falta descontada.
+        self.assertEqual([(x["tag"], x["pontos"], x["estrelas"]) for x in r["jogadores"]], [("#P2", 7 - 2 + 3, 7), ("#P1", 6 + 0 - 3, 12)])
+        self.assertEqual((r["anterior"]["mes"], r["anterior"]["jogadores"][0]["pontos"]), ("2026-11", 1 - 3))
+        P = pontos.PONTOS
+        self.assertEqual((mes.VALOR[3], mes.VALOR[2], mes.FALTA),
+                         (P["Horário não confirmado, 3 estrelas"], P["Horário não confirmado, 2 estrelas"], P["Ataque não usado"]))
 
     def test_conquistas_seguidas(self):
         cheio = [[3, 100, True], [2, 80, None]]
@@ -358,6 +370,49 @@ class Bonus(unittest.TestCase):
         b = bonus.calcular(self.MEMBROS, "2027-01", None, g, [], False)
         self.assertEqual([x["tag"] for x in b["jogadores"]], ["#P2", "#P1"])
 
+    def test_edicao_dos_jogos(self):
+        for agora, esperado in [("2026-12-22T07:59:00Z", "2026-12"), ("2026-12-22T08:00:00Z", "2027-01"),
+                                ("2027-01-10T00:00:00Z", "2027-01"), ("2026-11-29T00:00:00Z", "2026-12")]:
+            self.assertEqual(bonus.edicao_dos_jogos(agora), esperado)
+        self.assertEqual([A.montar_perfil(p)["pontosJogos"] for p in (PERFIS["#P1"], {"warStars": 1})], [40001, None])
+
+    def test_banco_soma_o_mes_anterior(self):
+        from servidor_teste import BancoFalso
+        b, originais = BancoFalso(), (bonus.banco.ativo, bonus.banco.comandos)
+        bonus.banco.ativo, bonus.banco.comandos = (lambda: True), b.comandos
+        try:
+            m = [{"tag": f"#P{i}", "nome": f"J{i}", "cv": 15, "doou": 0, "perfil": {"pontosJogos": 1000 * i}} for i in range(1, 5)]
+            bonus.montar(m, "Crystal League III", None, {}, "2027-01-20T12:00:00Z")
+            for x, fez in zip(m, (4000, 1000, 999, 0)):
+                x["perfil"]["pontosJogos"] += fez
+            m[3]["perfil"] = None  # busca do perfil falhou: não pode apagar nem derrubar
+            guerras = [registro(5, {"#P1": [[3, 100, True], [2, 80, None]], "#P2": []}), registro(7, {"#P1": [[3, 100, True]]}, tipo="cwl", por=1)]
+            for g in guerras:
+                g["fim"] = g["fim"].replace("2026-12", "2027-01")
+                b.hset("guerras:2027-01", g["id"], json.dumps(g))
+            for inicio, foto in {"2027-01-08T07:00:00Z": {"#P1": [6, 1], "#P2": [4, 1]}, "2027-01-15T07:00:00Z": {"#P1": [6, 1]},
+                                 "2027-02-05T07:00:00Z": {"#P1": [6, 1]}}.items():
+                b.hset("raids", inicio, json.dumps(foto))
+            viva = {"season": "2027-02", "state": "inWar", "rounds": [{"warTags": ["#A"]}]}
+            liga = {"a": rodada({"#P1": jogo(3), "#P2": jogo(3), "#P3": jogo(3)}, venceu=True)}
+            def nota(r):
+                return {x["tag"]: {e["regra"]: e["pontos"] for e in x["extrato"]} for x in r["jogadores"]}
+            r = bonus.montar(m, "Crystal League III", viva, liga, "2027-02-10T12:00:00Z")
+            n = nota(r)
+            self.assertEqual((n["#P1"][bonus.GUERRAS], n["#P2"][bonus.GUERRAS]), (4, -6))  # guerra da Liga não conta de novo
+            self.assertNotIn(bonus.GUERRAS, n["#P3"])
+            self.assertEqual(n["#P1"]["Raid da Capital com os 6 ataques"], 4)  # só os dois Raids de janeiro
+            self.assertEqual(n["#P2"]["Raid da Capital com menos de 6 ataques"], 1)
+            self.assertEqual((n["#P1"]["Jogos do Clã com 4.000 pontos ou mais"], n["#P2"]["Jogos do Clã com 1.000 a 3.999 pontos"]), (5, 2))
+            self.assertEqual(len(n["#P3"]), 2)  # 999 pontos nos Jogos não contam: só o ataque e não ter faltado
+            for x in m[:3]:
+                x["perfil"]["pontosJogos"] += 4000  # Jogos de fevereiro
+            depois = nota(bonus.montar(m, "Master League III", None, {}, "2027-02-25T12:00:00Z"))
+            self.assertEqual(depois, n)  # resultado fechado não muda mais
+            self.assertEqual(nota(bonus.montar(m, "Master League III", None, {}, "2027-03-01T12:00:00Z")), n)
+        finally:
+            bonus.banco.ativo, bonus.banco.comandos = originais
+
     def test_banco_guarda_a_liga_ate_o_fim(self):
         from servidor_teste import BancoFalso
         b, originais = BancoFalso(), (bonus.banco.ativo, bonus.banco.comandos)
@@ -379,40 +434,57 @@ class Bonus(unittest.TestCase):
             bonus.banco.ativo, bonus.banco.comandos = originais
 
 
-def guerra_pontos(ataques, final=False, bases=5):
+def guerra_pontos(ataques, final=False):
     """ataques: (ordem, posição de quem ataca, alvo, estrelas). Jogador #Pn é a posição n."""
-    return {"fim": "2026-12-29T14:00:00Z", "final": final, "porMembro": 2, "bases": bases, "jogadores": {
+    return {"fim": "2026-12-29T14:00:00Z", "final": final, "porMembro": 2, "jogadores": {
         f"#P{p}": {"posicao": p, "ataques": [{"ordem": o, "alvo": v, "estrelas": e, "destruicao": 90}
                                              for o, q, v, e in ataques if q == p]} for p in range(1, 6)}}
 
 
 class Pontos(unittest.TestCase):
-    ESPELHO, COBERTURA, LIVRE, DUVIDA, TRES, DUAS, ERRADO, FECHADA, FALTA = pontos.PONTOS
+    ESPELHO3, ESPELHO2, COBERTURA3, COBERTURA2, LIVRE3, LIVRE2, LIVRE_3A, DUVIDA3, DUVIDA2, DUVIDA_3A, ERRADO, FALTA = pontos.PONTOS
 
     def regras(self, ataques, antes=99, depois=None, **k):
         return pontos.regras_da_guerra(guerra_pontos(ataques, **k), antes, depois)
 
     def test_alvo_e_ordem_antes_da_marca(self):
-        r = self.regras([(1, 1, 1, 2), (2, 2, 1, 3), (3, 1, 2, 1), (4, 3, 3, 1), (5, 3, 1, 3), (6, 4, 4, 0), (7, 4, 3, 1)])
-        self.assertEqual(r["#P1"], [self.ESPELHO, self.DUAS, self.ERRADO])  # base 2 ainda não tinha sido atacada
-        self.assertEqual(r["#P2"], [self.ERRADO, self.TRES])        # 1º ataque fora do espelho
-        self.assertEqual(r["#P3"], [self.ESPELHO, self.FECHADA, self.TRES])
-        self.assertEqual(r["#P4"], [self.ESPELHO, self.COBERTURA])  # base 3 já atacada e aberta
+        r = self.regras([(1, 1, 1, 2), (2, 2, 1, 3), (3, 1, 2, 3), (4, 3, 3, 2), (5, 3, 1, 3), (6, 4, 4, 1), (7, 4, 3, 2)])
+        self.assertEqual(r["#P1"], [self.ESPELHO2, self.ERRADO])   # base 2 ainda não tinha sido atacada
+        self.assertEqual(r["#P2"], [self.ERRADO])                  # 1º ataque fora do espelho: 3 estrelas não compensam
+        self.assertEqual(r["#P3"], [self.ESPELHO2])                # base 1 já fechada: não ganha nem perde
+        self.assertEqual(r["#P4"], [self.COBERTURA2])              # 1 estrela no espelho não pontua
 
     def test_espelho_fechado_por_outro_nao_pune(self):
         r = self.regras([(1, 1, 2, 3), (2, 2, 4, 3)])
-        self.assertEqual(r["#P2"], [self.COBERTURA, self.TRES])
+        self.assertEqual(r["#P2"], [self.COBERTURA3])
 
     def test_lado_da_marca(self):
-        ataques = [(1, 1, 1, 1), (2, 2, 3, 1), (3, 3, 4, 1), (4, 4, 5, 1)]
+        ataques = [(1, 1, 1, 3), (2, 2, 3, 2), (3, 3, 4, 2), (4, 4, 5, 3), (5, 5, 2, 2)]
         r = self.regras(ataques, antes=2, depois=3)
-        self.assertEqual([r[f"#P{i}"] for i in range(1, 5)], [[self.ESPELHO], [self.ERRADO], [self.DUVIDA], [self.LIVRE]])
-        self.assertEqual(self.regras(ataques, antes=2)["#P4"], [self.DUVIDA])  # ninguém anotou depois da marca
+        self.assertEqual([r[f"#P{i}"] for i in range(1, 6)],
+                         [[self.ESPELHO3], [self.ERRADO], [self.DUVIDA2], [self.LIVRE3], [self.LIVRE2]])
+        self.assertEqual(self.regras(ataques, antes=2)["#P4"], [self.DUVIDA3])  # ninguém anotou depois da marca
+
+    def test_terceira_estrela_em_vila_de_2(self):
+        ataques = [(1, 1, 1, 2), (2, 2, 2, 1), (3, 3, 1, 3), (4, 4, 2, 3)]
+        r = self.regras(ataques, antes=2, depois=2)
+        self.assertEqual((r["#P3"], r["#P4"]), ([self.LIVRE_3A], [self.LIVRE3]))  # vila de 1 estrela vale normal
+        self.assertEqual(self.regras(ataques, antes=2)["#P3"], [self.DUVIDA_3A])
+        cedo = self.regras([(1, 1, 1, 2), (2, 2, 2, 1), (3, 2, 1, 3)])
+        self.assertEqual(cedo["#P2"], [self.COBERTURA3])  # antes da marca nada muda
+
+    def test_vila_ja_fechada_vale_zero_em_qualquer_horario(self):
+        ataques = [(1, 1, 1, 3), (2, 2, 1, 3), (3, 3, 1, 3), (4, 4, 1, 2)]
+        r = self.regras(ataques, antes=2, depois=3)
+        self.assertEqual([r[f"#P{i}"] for i in range(1, 5)], [[self.ESPELHO3], [], [], []])
+
+    def test_valores(self):
+        self.assertEqual(list(pontos.PONTOS.values()), [4, 3, 3, 1, 3, 1, 1, 3, 1, 1, -2, -3])
 
     def test_falta_so_com_guerra_encerrada(self):
         self.assertEqual(self.regras([(1, 1, 1, 1)])["#P2"], [])
-        r = self.regras([(1, 1, 1, 1)], final=True)
-        self.assertEqual((r["#P1"], r["#P2"]), ([self.ESPELHO, self.FALTA], [self.FALTA] * 2))
+        r = self.regras([(1, 1, 1, 3)], final=True)
+        self.assertEqual((r["#P1"], r["#P2"]), ([self.ESPELHO3, self.FALTA], [self.FALTA] * 2))
 
     def test_banco_descobre_o_lado_da_marca(self):
         from servidor_teste import BancoFalso
@@ -429,25 +501,27 @@ class Pontos(unittest.TestCase):
         pontos.banco.ativo, pontos.banco.comandos = (lambda: True), b.comandos
         try:
             membros = [{"tag": f"#P{i}", "nome": f"J{i}", "cv": 15} for i in range(1, 11)]
-            self.assertIsNone(pontos.montar(membros, "2026-12-28T15:00:00Z"))
+            self.assertIsNone(pontos.montar(membros, pontos.ler("2026-12-28T15:00:00Z")))
             ver(1, "2026-12-28T20:00:00Z")
             ver(4, "2026-12-29T01:58:00Z")
             ver(5, "2026-12-29T02:01:00Z")   # dentro da folga: não prova nada
             ver(6, "2026-12-29T02:04:00Z")
             ver(7, "2026-12-29T09:00:00Z")   # não pode mudar a marca
             ver(7, "2026-12-29T14:10:00Z", "warEnded")
-            r = pontos.montar(membros, "2027-01-01T12:00:00Z")  # janeiro sem guerra: mostra dezembro
+            r = pontos.montar(membros, pontos.ler("2027-01-01T12:00:00Z"))  # janeiro sem guerra: mostra dezembro
             regras = {x["tag"]: [e["regra"] for e in x["extrato"]] for x in r["jogadores"]}
             self.assertEqual((r["mes"], r["guerras"], r["parcial"]), ("2026-12", 1, False))
-            self.assertIn(self.ESPELHO, regras["#P4"])
-            self.assertIn(self.DUVIDA, regras["#P5"])
-            self.assertIn(self.DUVIDA, regras["#P6"])
-            self.assertIn(self.LIVRE, regras["#P7"])
-            self.assertEqual(next(x["pontos"] for x in r["jogadores"] if x["tag"] == "#P1"), 3)  # 3 + 3 - 3
+            self.assertIn(self.ESPELHO2, regras["#P4"])
+            self.assertIn(self.DUVIDA2, regras["#P5"])
+            self.assertIn(self.DUVIDA2, regras["#P6"])
+            self.assertIn(self.LIVRE2, regras["#P7"])
+            self.assertEqual(next(x["pontos"] for x in r["jogadores"] if x["tag"] == "#P1"), 1)  # 4 - 3
             self.assertEqual(r["jogadores"][-1]["pontos"], -6)
+            por_guerra = pontos.por_guerra(pontos.ler("2027-01-01T12:00:00Z"))
+            self.assertEqual({t: p for g in por_guerra.values() for t, p in g.items() if t == "#P1"}, {"#P1": 1})
             w.update(startTime="20261230T140000.000Z", endTime="20261230T150000.000Z", state="inWar")  # amistosa de 1 h
             pontos.guardar(A.montar_guerra(w, "normal"), "2026-12-30T14:30:00Z")
-            self.assertEqual(pontos.montar(membros, "2026-12-30T14:30:00Z")["guerras"], 1)
+            self.assertEqual(pontos.montar(membros, pontos.ler("2026-12-30T14:30:00Z"))["guerras"], 1)
         finally:
             pontos.banco.ativo, pontos.banco.comandos = originais
 
@@ -484,7 +558,9 @@ if __name__ == "__main__":
         cwl = [rodada({f"#P{i}": jogo(None if (i, n) == (9, 2) else 3 if (i + n) % 3 else 2, 14 + (i * n) % 3, i % 4 != 0,
                                       [None, 0, 1, 2, 3][(i * 2 + n) % 5]) for i in range(1, 11)}, final=n < 4, venceu=n in (0, 2)) for n in range(5)]
         d["bonus"] = bonus.calcular(d["membros"], "2026-12", "Crystal League I", cwl,
-                                    [{f"#P{i}": 0 for i in range(1, 11)}, {f"#P{i}": i * 90 for i in range(1, 11)}], False)
+                                    [{f"#P{i}": 0 for i in range(1, 11)}, {f"#P{i}": i * 90 for i in range(1, 11)}], False,
+                                    bonus.mes_anterior_do_cla(d["membros"], "2026-12", regs, {}, raids, {f"#P{i}": 0 for i in range(1, 11)},
+                                                              {f"#P{i}": i * 700 for i in range(1, 11)}))
         d["pontos"] = pontos.calcular(d["membros"], "2026-12", [
             (guerra_pontos([(1, 1, 1, 3), (2, 2, 2, 2), (3, 3, 1, 3), (4, 4, 4, 3), (5, 1, 2, 3), (6, 5, 5, 2), (7, 4, 3, 2)], final=True), 5, 5),
             (pontos.registro(A.montar_guerra(guerra, "normal")), 6, 6)])

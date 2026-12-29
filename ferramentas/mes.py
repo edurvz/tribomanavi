@@ -13,6 +13,9 @@ VETERANO = 1000      # estrelas de guerra na carreira
 LENDA = 2000
 TRES_ESTRELAS = 5    # ataques de 3 estrelas no mês
 SEGUIDAS = 3         # guerras ou Raids seguidos
+# Ranking: valor do ataque quando não dá para saber alvo e hora (Liga e guerra antiga). Igual a pontos.py.
+VALOR = {3: 3, 2: 1}
+FALTA = -3
 RAIDS_CONTA = 6      # quantos Raids entram na participação
 
 
@@ -50,8 +53,9 @@ def guardar(guerras, raid, agora):
     return registros, {k: json.loads(v) for k, v in banco.pares(lidos[2]).items()}
 
 
-def ranking(membros, registros, mes):
-    """Soma das estrelas nas guerras já terminadas do mês."""
+def ranking(membros, registros, mes, por_guerra):
+    """Pontos das guerras já terminadas do mês, na mesma régua: pelas regras de pontos.py quando a guerra
+    foi acompanhada, senão só pelo resultado. Cada ataque conta uma vez."""
     do_mes = [r for r in registros if mes_de(r["fim"]) == mes]
     linhas = []
     for m in membros:
@@ -62,6 +66,9 @@ def ranking(membros, registros, mes):
         finais = [(r, lista) for r, lista in jogos if r["final"]]
         linhas.append({
             "tag": m["tag"], "nome": m["nome"], "cv": m["cv"], "guerras": len(jogos),
+            "pontos": sum(por_guerra[r["id"]].get(m["tag"], 0) if r["id"] in por_guerra else
+                          sum(VALOR.get(a[0], 0) for a in lista) + (FALTA * (r["porMembro"] - len(lista)) if r["final"] else 0)
+                          for r, lista in jogos),
             "estrelas": sum(a[0] for a in ataques),
             "tres": sum(a[0] == 3 for a in ataques),
             "media": round(sum(a[0] for a in ataques) / len(ataques), 2) if ataques else 0,
@@ -69,7 +76,7 @@ def ranking(membros, registros, mes):
             "usados": sum(len(lista) for _, lista in finais),
             "possiveis": sum(r["porMembro"] for r, _ in finais),
         })
-    linhas.sort(key=lambda x: (-x["estrelas"], -x["media"], -x["destruicao"]))
+    linhas.sort(key=lambda x: (-x["pontos"], -x["estrelas"], -x["media"], -x["destruicao"]))
     return {"mes": mes, "guerras": len(do_mes), "jogadores": linhas}
 
 
@@ -126,10 +133,13 @@ def participacao(membros, raids):
     return {"total": len(usados), "membros": sorted(linhas, key=lambda x: (-x["raids"], -x["ouro"]))}
 
 
-def completar(dados, registros, raids, agora):
+def completar(dados, registros, raids, agora, por_guerra=()):
     """Junta ranking, conquistas e participação aos dados do site."""
     passados = [r for r in registros or [] if r["final"] or r["fim"] <= agora]
-    rank = None if registros is None else ranking(dados["membros"], passados, mes_de(agora))
+    rank = None if registros is None else ranking(dados["membros"], passados, mes_de(agora), por_guerra)
+    if rank:  # o resultado do mês que passou continua à vista: é por ele que a liderança decide o bônus
+        antes = ranking(dados["membros"], passados, mes_anterior(mes_de(agora)), por_guerra)
+        rank["anterior"] = antes if antes["jogadores"] else None
     dados["ranking"] = rank
     dados["conquistas"] = conquistas(dados, None if registros is None else passados, raids, rank)
     dados["participacaoRaids"] = participacao(dados["membros"], raids) if raids else None

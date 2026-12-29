@@ -37,9 +37,9 @@ class BancoFalso:
     def expire(self, k, s):
         return 1
 
-    def hset(self, k, campo, v):
-        self.d.setdefault(k, {})[campo] = v
-        return 1
+    def hset(self, k, *pares):
+        self.d.setdefault(k, {}).update(zip(pares[::2], pares[1::2]))
+        return len(pares) // 2
 
     def hsetnx(self, k, campo, v):
         h = self.d.setdefault(k, {})
