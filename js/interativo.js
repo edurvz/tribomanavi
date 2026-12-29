@@ -169,30 +169,58 @@ window.Interativo = (() => {
   // ---------- Ranking do mês e conquistas ----------
   const nomeMes = (mes) => new Date(mes + "-15T12:00:00Z").toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
   const comSinal = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
+  const trofeu = (i) => `<img class="trofeu" src="assets/trofeu-${i + 1}.svg" alt="" width="96" height="96">`;
   function tabelaRank(r) { // pontos somados no servidor: ferramentas/mes.py
     const pts = (x) => A.num(x.pontos).replace("-", "−"), un = (x) => (Math.abs(x.pontos) === 1 ? "ponto" : "pontos");
     const usou = (x) => (x.possiveis ? `usou ${x.usados} de ${x.possiveis} ataques` : plural(x.guerras, "guerra", "guerras"));
     const linha = (x, i) => `<li${x.tag === euTag ? ' class="sou-eu"' : ""}><span class="pos">${i + 1}</span>${A.cvImg(x.cv)}
       <span class="rk-nome"><b>${A.esc(x.nome)}</b><small>${plural(x.estrelas, "estrela", "estrelas")} · ${usou(x)}</small></span>
       <span class="bonus-total"><b>${pts(x)}</b><small>${un(x)}</small></span></li>`;
-    const degrau = (x, i) => `<li class="lugar-${i + 1}${x.tag === euTag ? " sou-eu" : ""}">${i ? "" : `<img class="podio-taca" src="${A.ICONE}taca.png" alt="" width="196" height="196">`}${A.cvImg(x.cv)}
+    const degrau = (x, i) => `<li class="lugar-${i + 1}${x.tag === euTag ? " sou-eu" : ""}"><span class="podio-topo">${trofeu(i)}${A.cvImg(x.cv)}</span>
       <span class="rk-nome"><b>${A.esc(x.nome)}</b></span>
       <span class="degrau"><b class="jogo">${i + 1}º</b><span class="podio-total">${pts(x)}<small> ${un(x)}</small></span><small>${plural(x.estrelas, "estrela", "estrelas")}<br>${x.possiveis ? `${x.usados} de ${x.possiveis} ataques` : plural(x.guerras, "guerra", "guerras")}</small></span></li>`;
     const M = 5, l = r.jogadores.map((x) => ({ pontos: x.estrelas, ...x })); // dados antigos em cache não têm pontos
     return `<div class="painel lista-rank"><ol class="podio">${l.slice(0, 3).map(degrau).join("")}</ol>${l.length > 3 ? `<ol start="4">${l.slice(3, M).map((x, i) => linha(x, i + 3)).join("")}</ol>` : ""}${l.length > M ? `<details><summary>Ver todos os ${l.length} jogadores</summary><ol start="${M + 1}">${l.slice(M).map((x, i) => linha(x, i + M)).join("")}</ol></details>` : ""}</div>`;
   }
+  let mesVisto = null; // mês escolhido nas setas; null = o mais recente com resultado
   function ranking() {
-    const el = $("#ranking"), sub = $("#ranking-sub"), r = dados.ranking, antes = r?.anterior;
+    const el = $("#ranking"), sub = $("#ranking-sub"), r = dados.ranking;
     if (!el) return;
+    const fim = r?.historico || [];
+    const meses = r ? [...(r.jogadores.length || !fim.length ? [r] : []), ...fim] : []; // do mais novo para o mais antigo
+    if (!meses.length || !meses[0].jogadores.length) {
+      el.innerHTML = `<div class="painel"><p>O ranking começa a contar na próxima guerra que terminar. O jogo não guarda as guerras antigas por jogador.</p></div>`;
+      return;
+    }
+    const n = Math.max(0, meses.findIndex((m) => m.mes === mesVisto)), m = meses[n], parcial = m === r;
     const conta = "Os pontos das guerras normais também contam para o bônus da próxima Liga.";
+    sub.textContent = parcial ? `Parcial, em ${plural(m.guerras, "guerra terminada", "guerras terminadas")}. ${conta}`
+      : `Resultado final, em ${plural(m.guerras, "guerra", "guerras")}.${m.mes === "2026-12" ? " O site começou a registrar as guerras em 23 de dezembro." : ""}${!r.jogadores.length && !n ? ` O ranking de ${nomeMes(r.mes)} começa quando terminar a primeira guerra do mês.` : ""}`;
+    const seta = (passo, nome) => `<button type="button" class="mes-seta" data-passo="${passo}" aria-label="${nome}"${meses[n + passo] ? "" : " disabled"}></button>`;
+    const nav = meses.length > 1 ? `<div class="mes-nav">${seta(1, "Mês anterior")}<h3 aria-live="polite">${nomeMes(m.mes)}</h3>${seta(-1, "Mês seguinte")}</div>` : `<div class="mes-nav"><h3>${nomeMes(m.mes)}</h3></div>`;
     const nota = `<p class="nota">Cada ataque vale pela <a href="guerra.html#t-pontos">tabela de pontos da guerra</a>: alvo, hora e estrelas. Na Liga de Guerra e nas guerras em que o site não acompanhou a hora, 3 estrelas valem 3 pontos, 2 estrelas valem 1 e ataque não usado tira 3. No empate, vale quem fez mais estrelas.</p>`;
-    if (r?.jogadores.length) {
-      sub.textContent = `Parcial de ${nomeMes(r.mes)}, em ${plural(r.guerras, "guerra terminada", "guerras terminadas")}. ${conta}`;
-      el.innerHTML = tabelaRank(r) + nota + (antes ? `<details class="mes-passado"><summary>Ver o resultado de ${nomeMes(antes.mes)}</summary>${tabelaRank(antes)}</details>` : "");
-    } else if (antes) {
-      sub.textContent = `Resultado final de ${nomeMes(antes.mes)}. ${conta}`;
-      el.innerHTML = tabelaRank(antes) + nota;
-    } else el.innerHTML = `<div class="painel"><p>O ranking começa a contar na próxima guerra que terminar. O jogo não guarda as guerras antigas por jogador.</p></div>`;
+    el.innerHTML = nav + tabelaRank(m) + nota + galeria(fim, m.mes);
+    el.querySelectorAll("[data-passo]").forEach((b) => b.addEventListener("click", () => verMes(meses[n + +b.dataset.passo].mes, `[data-passo="${b.dataset.passo}"]`)));
+    el.querySelectorAll("[data-mes]").forEach((b) => b.addEventListener("click", () => {
+      verMes(b.dataset.mes, ".mes-nav button:enabled");
+      $("#t-rank").scrollIntoView({ behavior: comMovimento() ? "smooth" : "auto", block: "start" });
+    }));
+  }
+  function verMes(mes, foco) {
+    mesVisto = mes;
+    ranking();
+    const alvo = $("#ranking " + foco);
+    (alvo && !alvo.disabled ? alvo : $("#ranking .mes-nav button:enabled"))?.focus({ preventScroll: true });
+    if (comMovimento()) gsap.from("#ranking .podio li", { y: 24, autoAlpha: 0, duration: .35, stagger: .07, ease: "back.out(1.6)", clearProps: "transform,opacity,visibility" });
+  }
+  function galeria(fim, visto) { // um campeão por mês fechado; o toque abre o mês inteiro
+    const quem = (x, i) => (x ? `<span class="gal-nome">${trofeu(i)}<span>${A.esc(x.nome)}</span></span>` : "");
+    const cartao = (m) => `<li><button type="button" data-mes="${m.mes}"${m.mes === visto ? ' aria-current="true"' : ""}>
+      <span class="gal-mes">${nomeMes(m.mes)}</span>${m.jogadores.slice(0, 3).map(quem).join("")}</button></li>`;
+    const M = 3;
+    return `<div class="galeria"><h3>Galeria de campeões</h3>${fim.length
+      ? `<ul>${fim.slice(0, M).map(cartao).join("")}</ul>${fim.length > M ? `<details><summary>Ver todos os ${fim.length} meses</summary><ul>${fim.slice(M).map(cartao).join("")}</ul></details>` : ""}`
+      : `<p class="nota">Quando o mês virar, o pódio final fica guardado aqui para sempre.</p>`}</div>`;
   }
   // ---------- Listas de pontos: cada linha abre o extrato ----------
   function listaPontos(l, M, selo, vazio) {
