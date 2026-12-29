@@ -3,5 +3,16 @@
     "api/dados.py": { "maxDuration": 60 },
     "api/alvos.py": { "maxDuration": 30 }
   },
+  "headers": [
+    {
+      "source": "/(css|js)/(.*)",
+      "has": [{ "type": "query", "key": "v" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }]
+    }
+  ],
   "crons": [{ "path": "/api/dados", "schedule": "0 9 * * *" }]
 }

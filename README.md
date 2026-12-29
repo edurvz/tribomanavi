@@ -63,6 +63,13 @@ Não há mais campos `[PREENCHER`. Se uma regra mudar, ajuste em todos os lugare
 - Testes do script: `python ferramentas/test_atualizar_dados.py`
 - Regerar o exemplo: `python ferramentas/test_atualizar_dados.py --exemplo`
 
+## Velocidade
+
+- O site mostra na hora o que o aparelho guardou da última visita e troca pelos dados novos em segundos (`js/site.js`).
+- Mudou `css` ou `js`? Aumente o `?v=` em **todas** as páginas: o celular guarda esses arquivos por 1 ano.
+- Trocou uma imagem? Use **outro nome de arquivo**: o celular guarda as imagens por 7 dias.
+- As telas usam os `.webp` pequenos; os `.png` grandes ficam só para o cartão do jogador.
+
 ## Limites conhecidos
 
 - A API não dá os pontos do mês nos Jogos do Clã: `bonus.py` faz a diferença do total da conquista "Games Champion". O calendário de eventos é calculado pela regra do jogo.

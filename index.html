@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" href="api/dados" as="fetch" crossorigin>
   <title>Tribo Manavi · Clã de guerra no Clash of Clans</title>
   <meta name="description" content="Clã Tribo Manavi: guerra, CWL e eventos. Veja a guerra ao vivo, os membros e como entrar.">
   <meta name="color-scheme" content="dark">
@@ -17,39 +18,38 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
-  <link rel="stylesheet" href="css/site.css?v=26">
-  <link rel="stylesheet" href="css/interativo.css?v=26">
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/interativo.js?v=26" defer></script>
-  <script src="js/site.js?v=26" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@600;700;800;900&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="css/site.css?v=27">
+  <link rel="stylesheet" href="css/interativo.css?v=27">
+  <script src="js/interativo.js?v=27" defer></script>
+  <script src="js/site.js?v=27" defer></script>
 </head>
 <body data-pagina="index">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="app">
   <aside class="lateral">
-    <a class="marca" href="index.html"><img src="assets/mascara-512.webp" alt="" width="48" height="64"><span><b class="jogo">Tribo Manavi</b><small>#2R2RV022J</small></span></a>
+    <a class="marca" href="index.html"><img src="assets/mascara-128.webp" alt="" width="48" height="64"><span><b class="jogo">Tribo Manavi</b><small>#2R2RV022J</small></span></a>
     <nav aria-label="Principal"><ul>
-      <li><a href="index.html"><img src="assets/mascara-512.webp" alt="" width="40" height="40"><span>Início</span></a></li>
-      <li><a href="guerra.html"><img src="assets/jogo/guerra.png" alt="" width="40" height="40"><span>Guerra</span></a></li>
-      <li><a href="liga.html"><img class="icone-liga" src="assets/jogo/cwl/cristal-3.png" alt="" width="40" height="40"><span>Liga</span></a></li>
-      <li><a href="eventos.html"><img src="assets/jogo/eventos.png" alt="" width="40" height="40"><span>Eventos</span></a></li>
+      <li><a href="index.html"><img src="assets/mascara-128.webp" alt="" width="40" height="40"><span>Início</span></a></li>
+      <li><a href="guerra.html"><img src="assets/jogo/guerra.webp" alt="" width="40" height="40"><span>Guerra</span></a></li>
+      <li><a href="liga.html"><img class="icone-liga" src="assets/jogo/cwl/cristal-3.webp" alt="" width="40" height="40"><span>Liga</span></a></li>
+      <li><a href="eventos.html"><img src="assets/jogo/eventos.webp" alt="" width="40" height="40"><span>Eventos</span></a></li>
       <li><a href="membros.html"><img src="assets/jogo/membros.png" alt="" width="40" height="40"><span>Membros</span></a></li>
-      <li><a href="sobre.html"><img src="assets/jogo/batalha.png" alt="" width="40" height="40"><span>Sobre</span></a></li>
+      <li><a href="sobre.html"><img src="assets/jogo/batalha.webp" alt="" width="40" height="40"><span>Sobre</span></a></li>
     </ul></nav>
     <a class="btn lateral-btn" href="entrar.html">Quero entrar</a>
   </aside>
   <div class="area">
   <div class="barra-topo">
-    <a class="marca-movel" href="index.html"><img src="assets/mascara-512.webp" alt="Tribo Manavi, início" width="30" height="40"></a>
+    <a class="marca-movel" href="index.html"><img src="assets/mascara-128.webp" alt="Tribo Manavi, início" width="30" height="40"></a>
     <p class="status" id="status" role="status">Carregando dados do clã…</p>
     <a class="btn btn-pequeno" href="entrar.html">Quero entrar</a>
   </div>
   <main id="conteudo">
 
     <section class="banner" aria-labelledby="t-cla">
-      <img class="banner-logo" src="assets/mascara-fundo-escuro.png" alt="Logo da Tribo Manavi: máscara tribal com cocar de penas" width="763" height="1024">
+      <img class="banner-logo" src="assets/mascara-fundo-320.webp" fetchpriority="high" alt="Logo da Tribo Manavi: máscara tribal com cocar de penas" width="763" height="1024">
       <div class="banner-texto">
         <p class="aovivo" id="aovivo" hidden></p>
         <h1 id="t-cla">Tribo Manavi</h1>
@@ -57,7 +57,7 @@
         <ul class="chips">
           <li>#2R2RV022J</li>
           <li>Nível <b data-campo="cla.nivel">–</b></li>
-          <li><img class="icone-liga" src="assets/jogo/cwl/cristal-3.png" alt="" width="28" height="28"><b data-campo="cla.liga">–</b></li>
+          <li><img class="icone-liga" src="assets/jogo/cwl/cristal-3.webp" alt="" width="28" height="28"><b data-campo="cla.liga">–</b></li>
           <li><b data-campo="cla.membros">–</b>/50 membros</li>
         </ul>
         <div class="acoes">
@@ -66,7 +66,7 @@
         </div>
       </div>
       <div class="trofeus">
-        <img src="assets/jogo/taca.png" alt="" width="196" height="196">
+        <img src="assets/jogo/taca.webp" alt="" width="196" height="196">
         <strong class="placar-num" data-campo="cla.vitorias">–</strong>
         <span>vitórias em guerra</span>
         <small id="derrotas-empates"></small>
@@ -78,7 +78,7 @@
     <div class="colunas">
       <div class="coluna-principal">
         <section aria-labelledby="t-agora">
-          <h2 id="t-agora"><img src="assets/jogo/guerra.png" alt="" width="42" height="42">Guerra agora</h2>
+          <h2 id="t-agora"><img src="assets/jogo/guerra.webp" alt="" width="42" height="42">Guerra agora</h2>
           <div class="painel placar" id="guerra-resumo" aria-live="polite"></div>
         </section>
         <section aria-labelledby="t-rank">
@@ -128,7 +128,7 @@
     </section>
 
     <section class="painel chamada" aria-labelledby="t-chamada">
-      <img src="assets/mascara-512.webp" alt="" width="382" height="512" loading="lazy">
+      <img src="assets/mascara-320.webp" alt="" width="382" height="512" loading="lazy">
       <div>
         <h2 id="t-chamada">Quer atacar com a gente?</h2>
         <p>Veja os requisitos e fale com a liderança pelo WhatsApp.</p>
@@ -137,12 +137,13 @@
     </section>
   </main>
   <footer class="rodape">
-    <img src="assets/mascara-512.webp" alt="" width="54" height="72">
+    <img src="assets/mascara-128.webp" alt="" width="54" height="72" loading="lazy">
     <p>Tribo Manavi · tag #2R2RV022J · dados do jogo atualizados automaticamente a cada 5 min.</p>
     <p>Este material não é oficial e não é endossado pela Supercell. Para mais informações, consulte a
       <a href="https://www.supercell.com/fan-content-policy">Política de Conteúdo dos Fãs da Supercell</a>.</p>
   </footer>
   </div>
 </div>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
 </body>
 </html>
