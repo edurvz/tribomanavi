@@ -32,6 +32,7 @@ Nada precisa estar instalado no seu PC.
   perfil, cartão do jogador, ranking do mês e conquistas.
 - `api/alvos.py`: reserva de alvo. O membro confirma quem é com o código temporário do próprio jogo.
 - `ferramentas/mes.py`: ranking do mês (pontos de `pontos.py`; na Liga e em guerra sem hora, só pelo resultado) e conquistas. **As regras (1000 doações, 3 guerras seguidas etc.) ficam no topo do arquivo.**
+  Na virada do mês, `arquivar()` guarda o resultado final no banco (`ranking-final`): corrige até o dia 2 e depois não muda mais. O site mostra os meses nas setas e na galeria de campeões.
 - `ferramentas/bonus.py`: pontos e ganhadores do bônus da Liga, 100% automático. Soma a Liga com o mês anterior (guerras normais, Raid e Jogos do Clã). **Os pontos ficam no topo do arquivo; se mudar ali, mude a tabela em `liga.html`.**
   O número de bônus é o fixo da liga (Cristal: 2) mais 1 por guerra vencida; em 30x30 o fixo dobra.
 - `ferramentas/pontos.py`: pontos da guerra normal, por alvo, hora e estrelas. **Os pontos ficam no topo do arquivo; se mudar ali, mude a tabela em `guerra.html`.**
