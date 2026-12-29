@@ -19,10 +19,10 @@
   // Troféu oficial da liga de guerra do clã; fora de liga, o escudo de guerra.
   function ligaIcone(s) {
     const m = /^(\w+) League (I{1,3})$/.exec(s || "");
-    return m && ARQ[m[1]] ? `${ICONE}cwl/${ARQ[m[1]]}-${m[2].length}.png` : `${ICONE}guerra.png`;
+    return m && ARQ[m[1]] ? `${ICONE}cwl/${ARQ[m[1]]}-${m[2].length}.webp` : `${ICONE}guerra.webp`;
   }
   // Arte oficial do Centro de Vila (existe do 2 ao 18 em assets/jogo/cv/).
-  const cvImg = (cv) => cv >= 2 && cv <= 18 ? `<img class="cv-img" src="${ICONE}cv/${cv}.png" alt="" width="48" height="48">` : "";
+  const cvImg = (cv) => cv >= 2 && cv <= 18 ? `<img class="cv-img" src="${ICONE}cv/${cv}.webp" alt="" width="48" height="48" loading="lazy" decoding="async">` : "";
   const cvCelula = (cv) => `<span class="cv-cel">${cvImg(cv)}<span class="cv">CV ${cv ?? "–"}</span></span>`;
   // Três estrelas como no fim de ataque: cheias as conquistadas, vazias as que faltam.
   const tres = (n) => `<span class="tres" role="img" aria-label="${n} de 3 estrelas">${[0, 1, 2].map((i) => i < n ? estrela : `<i class="vazia"></i>`).join("")}</span>`;
@@ -75,7 +75,7 @@
     let [ri, rf] = janelaSemanal(agora);
     const r = dados?.raid;
     if (r?.estado === "ongoing" && r.fim) [ri, rf] = [Date.parse(r.inicio), Date.parse(r.fim)];
-    lista.push({ nome: "Raid da Capital", icone: ICONE + "raid.png", ini: ri, fim: rf });
+    lista.push({ nome: "Raid da Capital", icone: ICONE + "raid.webp", ini: ri, fim: rf });
     const cwlAtiva = ["preparation", "inWar"].includes(dados?.liga?.estado);
     const iconeLiga = ligaIcone(dados?.cla?.liga);
     // Com a CWL rolando, o dado real (fim da rodada atual) vale mais que a regra do calendário.
@@ -83,9 +83,9 @@
     if (cwlAtiva && fimRodada) lista.push({ nome: "CWL: rodada atual", icone: iconeLiga, ini: agora, fim: fimRodada, ativo: true });
     else { const [ci, cf] = janelaMensal(agora, 1, 11); lista.push({ nome: "Liga de Guerra de Clãs", icone: iconeLiga, ini: ci, fim: cf, ativo: cwlAtiva || undefined }); }
     const [ji, jf] = janelaMensal(agora, 22, 28);
-    lista.push({ nome: "Jogos do Clã", icone: ICONE + "jogos-do-cla.png", ini: ji, fim: jf });
+    lista.push({ nome: "Jogos do Clã", icone: ICONE + "jogos-do-cla.webp", ini: ji, fim: jf });
     const fs = ultimaSegunda(agora);
-    lista.push({ nome: "Fim da temporada", icone: ICONE + "taca.png", ini: fs, fim: fs });
+    lista.push({ nome: "Fim da temporada", icone: ICONE + "taca.webp", ini: fs, fim: fs });
     for (const e of lista) if (e.ativo === undefined) e.ativo = agora >= e.ini && agora < e.fim;
     return lista.sort((a, b) => (b.ativo - a.ativo) || (a.ini - b.ini));
   }
@@ -114,8 +114,8 @@
 
   // ---------- Placar da guerra, como na tela de guerra do jogo ----------
   const brasao = (url, nome, classe = "brasao") => url
-    ? `<img class="${classe}" src="${esc(url)}" alt="Brasão de ${esc(nome)}" width="112" height="112">`
-    : `<img class="${classe} sem-brasao" src="${ICONE}guerra.png" alt="" width="112" height="112">`;
+    ? `<img class="${classe}" src="${esc(url)}" alt="Brasão de ${esc(nome)}" width="112" height="112" loading="lazy" decoding="async">`
+    : `<img class="${classe} sem-brasao" src="${ICONE}guerra.webp" alt="" width="112" height="112">`;
   function lado(t, classe) {
     return `<div class="lado ${classe}">${brasao(t.brasao, t.nome)}<span class="lado-nome">${esc(t.nome)}</span>
       <span class="estrelas"><span class="placar-num">${t.estrelas}</span>${estrela}</span></div>`;
@@ -123,7 +123,7 @@
   const resultadoDe = (a, b) => a.estrelas !== b.estrelas ? (a.estrelas > b.estrelas ? "win" : "lose") : a.destruicao !== b.destruicao ? (a.destruicao > b.destruicao ? "win" : "lose") : "tie";
   function placar(g) {
     if (!g || g.estado === "notInWar")
-      return `<div class="placar-vazio"><img src="${ICONE}guerra.png" alt="" width="96" height="96"><p class="resultado">Sem guerra agora</p><p>Assim que a liderança declarar a próxima, ela aparece aqui.</p></div>`;
+      return `<div class="placar-vazio"><img src="${ICONE}guerra.webp" alt="" width="96" height="96"><p class="resultado">Sem guerra agora</p><p>Assim que a liderança declarar a próxima, ela aparece aqui.</p></div>`;
     const tipo = g.tipo === "cwl" ? "Liga de Guerra de Clãs" : "Guerra de clãs";
     const total = (g.tamanho || 0) * (g.ataquesPorMembro || 1);
     let rodape;
@@ -132,7 +132,7 @@
     else { const res = resultadoDe(g.nos, g.eles); rodape = `<p class="resultado ${res}">${RESULTADO[res]}!</p>`; }
     return `<p class="placar-tipo">${tipo} · ${g.tamanho} contra ${g.tamanho}</p>
       <div class="placar-lados">${lado(g.nos, "nos")}
-        <div class="centro"><img src="${ICONE}guerra.png" alt="" width="96" height="96"><span>×</span></div>
+        <div class="centro"><img src="${ICONE}guerra.webp" alt="" width="96" height="96"><span>×</span></div>
         ${lado(g.eles, "eles")}</div>
       <div class="destruicao">
         <div class="barra" title="Destruição"><i style="width:${Math.min(100, g.nos.destruicao)}%"></i><b>${num(g.nos.destruicao)}%</b></div>
@@ -150,7 +150,7 @@
       const nome = g.tipo === "cwl" ? "CWL" : "Guerra";
       vivo.innerHTML = g.estado === "inWar" ? `${nome} em andamento · termina em ${contador(g.fim)}` : `${nome} em preparação · batalha em ${contador(g.inicio)}`;
       vivo.hidden = false;
-    }
+    } else if (vivo) vivo.hidden = true;
     if ($("#derrotas-empates")) $("#derrotas-empates").textContent = `${num(c.derrotas)} derrotas · ${num(c.empates)} empates`;
 
     const ul = $("#ultimas"), h = dados.historico || [];
@@ -206,7 +206,7 @@
     const mais = $("#historico-mais"), MOSTRAR_GUERRAS = 8;
     if (mais && (dados.historico || []).length > MOSTRAR_GUERRAS) {
       const tabela = $("#historico");
-      tabela.classList.add("curta"); mais.hidden = false;
+      if (mais.hidden) { tabela.classList.add("curta"); mais.hidden = false; }
       mais.onclick = () => {
         const curta = tabela.classList.toggle("curta");
         mais.setAttribute("aria-expanded", String(!curta));
@@ -290,9 +290,9 @@
     const dz = $("#destaques"), d = dados.destaques || {};
     const item = (icone, titulo, valor, extra) => `<li class="painel destaque"><div class="icone"><img src="${icone}" alt="" width="58" height="58"></div><div><h3>${titulo}</h3><strong>${valor}</strong><span class="nota">${extra}</span></div></li>`;
     if (dz) dz.innerHTML = [
-      d.doador && item(`${ICONE}batalha.png`, "Maior doador", esc(d.doador.nome), `${num(d.doador.doou)} tropas doadas`),
+      d.doador && item(`${ICONE}batalha.webp`, "Maior doador", esc(d.doador.nome), `${num(d.doador.doou)} tropas doadas`),
       d.mvp && item(`${ICONE}estrela.png`, "MVP da guerra", esc(d.mvp.nome), `${d.mvp.estrelas} estrelas · ${num(d.mvp.destruicao)}% somados`),
-      g?.faltam?.length && g.estado !== "preparation" && item(`${ICONE}guerra.png`, "Faltam atacar", `${g.faltam.length} jogador${g.faltam.length > 1 ? "es" : ""}`, `<a href="guerra.html">Ver quem</a>`),
+      g?.faltam?.length && g.estado !== "preparation" && item(`${ICONE}guerra.webp`, "Faltam atacar", `${g.faltam.length} jogador${g.faltam.length > 1 ? "es" : ""}`, `<a href="guerra.html">Ver quem</a>`),
     ].filter(Boolean).join("") || `<li class="painel">Sem destaques ainda.</li>`;
 
     const lid = $("#lideranca");
@@ -303,9 +303,12 @@
     tabelaMembros(dados.membros || []);
   }
 
-  function tabelaMembros(membros) {
+  let membros = [], redesenharMembros = null; // a tabela liga os botões uma vez e guarda a ordem escolhida
+  function tabelaMembros(lista) {
     const t = $("#membros");
     if (!t) return;
+    membros = lista;
+    if (redesenharMembros) return redesenharMembros();
     let chave = "trofeus", desc = true;
     // Liga ranqueada do jogador (ícone que a API manda) + troféu ao lado do número.
     const ligaJ = (m) => m.liga?.icone ? `<img class="liga-img" src="${esc(m.liga.icone)}" alt="${esc(m.liga.nome)}" title="${esc(m.liga.nome)}" width="36" height="36" loading="lazy">` : "";
@@ -333,61 +336,119 @@
       else { chave = b.dataset.chave; desc = typeof membros[0]?.[chave] === "number"; }
       desenhar();
     }));
+    redesenharMembros = desenhar;
     desenhar();
   }
 
+  let buscando = false;
   function status(dados) {
     const el = $("#status");
     if (!dados) { el.textContent = "Não foi possível carregar os dados do clã agora. Tente recarregar a página."; return; }
     if (!dados.atualizado) { el.textContent = "Aguardando a primeira atualização automática dos dados do clã."; return; }
     const min = Math.round((Date.now() - Date.parse(dados.atualizado)) / 60000);
     const ha = min < 1 ? "agora mesmo" : min < 60 ? `há ${min} min` : `há ${Math.round(min / 60)} h`;
-    el.textContent = (dados.exemplo ? "DADOS DE EXEMPLO (falsos) · " : "") + `Atualizado ${ha}`;
-    if (!dados.exemplo && min <= 120) el.classList.add("ok");
+    const texto = (dados.exemplo ? "DADOS DE EXEMPLO (falsos) · " : "") + `Atualizado ${ha}` + (buscando ? " · buscando novos…" : "");
+    if (el.textContent !== texto) el.textContent = texto;
+    el.classList.toggle("ok", !dados.exemplo && min <= 120);
   }
 
-  // ---------- Movimento (GSAP). Sem GSAP ou com movimento reduzido, tudo já está visível. ----------
+  // ---------- Movimento (GSAP) ----------
+  // Só carrega depois que a página já mostrou os dados. Celular fraco, economia de dados ou movimento reduzido: não carrega.
+  function carregarMovimento() {
+    if (navigator.connection?.saveData || navigator.deviceMemory <= 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const script = (nome) => new Promise((ok, falha) => {
+      const el = document.createElement("script");
+      el.src = `https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/${nome}.min.js`;
+      el.onload = ok; el.onerror = falha;
+      document.head.append(el);
+    });
+    script("gsap").then(() => script("ScrollTrigger")).then(animar, () => {}); // sem GSAP tudo já está visível
+  }
   function animar() {
-    if (!window.gsap) return;
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      if ($(".banner")) tl.from(".banner-logo", { scale: .8, rotation: -4, autoAlpha: 0, duration: .7, ease: "back.out(1.6)" })
-        .from(".banner-texto > *", { y: 18, autoAlpha: 0, duration: .45, stagger: .06 }, "<.15")
-        .from(".trofeus img", { scale: 0, rotation: 12, duration: .6, ease: "back.out(2)" }, "<.1");
-      if ($(".placar-lados")) {
-        tl.from(".lado.nos", { x: -70, autoAlpha: 0, duration: .55 }, "<.15")
-          .from(".lado.eles", { x: 70, autoAlpha: 0, duration: .55 }, "<")
-          .from(".centro", { scale: 0, duration: .5, ease: "back.out(2.2)" }, "<.2")
-          .from(".estrelas", { scale: 0, duration: .45, stagger: .1, ease: "back.out(2.5)" }, "<.1")
-          .from(".barra i", { scaleX: 0, transformOrigin: (i) => (i ? "right" : "left"), duration: .8, stagger: .1 }, "<");
-      }
-      if (window.ScrollTrigger) {
-        gsap.registerPlugin(ScrollTrigger);
-        gsap.utils.toArray("main section").forEach((s) => {
-          if (s.classList.contains("banner")) return;
-          const partes = s.querySelectorAll(":scope > h2, :scope > .painel, :scope > ul > li, :scope > ol > li, :scope > div > ul > li, :scope > .rolagem, :scope > .duas > *");
-          if (!partes.length) return;
-          gsap.from(partes, { y: 24, autoAlpha: 0, duration: .5, stagger: .05, ease: "power2.out", scrollTrigger: { trigger: s, start: "top 90%", once: true } });
-        });
-      }
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      // Nada que a pessoa já esteja vendo some para animar: no topo só há um leve impulso.
+      gsap.from(".banner-logo, .trofeus img, .placar-lados .centro", { scale: .9, duration: .5, stagger: .06, ease: "back.out(2)" });
+      gsap.utils.toArray("main section").forEach((s) => {
+        if (s.classList.contains("banner") || s.getBoundingClientRect().top < innerHeight) return;
+        const partes = s.querySelectorAll(":scope > h2, :scope > .painel, :scope > ul > li, :scope > ol > li, :scope > div > ul > li, :scope > .rolagem, :scope > .duas > *");
+        if (!partes.length) return;
+        gsap.from(partes, { y: 24, autoAlpha: 0, duration: .5, stagger: .05, ease: "power2.out", scrollTrigger: { trigger: s, start: "top 90%", once: true } });
+      });
     });
   }
 
-  // Primeiro os dados ao vivo da função da Vercel; se falhar, o dados.json do repositório.
+  // ---------- Dados: mostra na hora o que este aparelho guardou e troca quando chega o novo ----------
+  const GUARDADO = "tribo-dados", VELHO = 6 * 60000, espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
   const pegar = (url, opcoes) => fetch(url, opcoes).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const carregar = new URLSearchParams(location.search).has("exemplo")
-    ? pegar("ferramentas/exemplo.json", { cache: "no-store" })
-    : pegar("api/dados").then((d) => (d?.atualizado ? d : pegar("dados.json", { cache: "no-store" })));
-  carregar
-    .then((dados) => {
-      status(dados);
-      if (dados?.atualizado) preencher(dados);
-      else document.querySelectorAll("#guerra-resumo, #raid-resumo").forEach((el) => (el.innerHTML = "<p>Aguardando os dados do clã.</p>"));
+  const idade = (d) => Date.now() - Date.parse(d.atualizado);
+  const semHora = (d) => JSON.stringify({ ...d, atualizado: "" });
+  let atual = null;
+
+  function pintar(dados) {
+    const primeira = !atual, mudou = primeira || semHora(dados) !== semHora(atual);
+    // Lista que a pessoa abriu continua aberta depois da troca.
+    const chave = (d) => (d.parentElement.closest("[id]")?.id || "") + "|" + (d.querySelector("summary b") || d.querySelector("summary"))?.textContent;
+    const abertas = mudou && !primeira ? new Set([...document.querySelectorAll("main details[open]")].map(chave)) : new Set();
+    if (mudou) {
+      preencher(dados);
       desenharEventos($("#eventos-proximos"), dados, 4);
       desenharEventos($("#eventos-todos"), dados, 10);
       tick();
-      setInterval(tick, 1000);
-      animar();
-    });
+      if (abertas.size) document.querySelectorAll("main details").forEach((d) => { if (abertas.has(chave(d))) d.open = true; });
+      window.ScrollTrigger?.refresh();
+    }
+    atual = dados;
+    status(dados);
+    if (!primeira) return;
+    setInterval(tick, 1000);
+    carregarMovimento();
+  }
+  function receber(dados) {
+    if (!dados?.atualizado || (atual && Date.parse(dados.atualizado) <= Date.parse(atual.atualizado))) return;
+    pintar(dados);
+    try { localStorage.setItem(GUARDADO, JSON.stringify(dados)); } catch { /* sem espaço: só não abre na hora da próxima vez */ }
+  }
+  // O servidor entrega o que tem e busca o novo por trás; aqui se pede de novo até ele chegar.
+  let ultima = 0;
+  async function renovar(pedir) {
+    if (buscando || !atual || idade(atual) < VELHO || Date.now() - ultima < VELHO) return;
+    ultima = Date.now(); buscando = true; status(atual);
+    if (pedir) receber(await pegar("api/dados", { cache: "no-store" }));
+    for (const ms of [2500, 4000, 8000]) {
+      if (idade(atual) < VELHO) break;
+      await espera(ms);
+      receber(await pegar("api/dados", { cache: "no-store" }));
+    }
+    buscando = false; status(atual);
+  }
+  function semDados(dados) {
+    status(dados);
+    document.querySelectorAll("#guerra-resumo, #raid-resumo").forEach((el) => (el.innerHTML = "<p>Aguardando os dados do clã.</p>"));
+    desenharEventos($("#eventos-proximos"), dados, 4);
+    desenharEventos($("#eventos-todos"), dados, 10);
+    tick(); setInterval(tick, 1000);
+  }
+  async function iniciar() {
+    if (new URLSearchParams(location.search).has("exemplo")) {
+      const d = await pegar("ferramentas/exemplo.json", { cache: "no-store" });
+      return d ? pintar(d) : semDados(d);
+    }
+    try {
+      const g = JSON.parse(localStorage.getItem(GUARDADO));
+      if (g?.atualizado && idade(g) < 2 * D) pintar(g);
+    } catch { atual = null; try { localStorage.removeItem(GUARDADO); } catch { /* sem armazenamento */ } }
+    const d = await pegar("api/dados"); // já começou a baixar no <head> (preload)
+    receber(d);
+    if (!atual) { // API fora do ar: o dados.json do repositório
+      const reserva = await pegar("dados.json", { cache: "no-store" });
+      if (!reserva?.atualizado) return semDados(reserva);
+      pintar(reserva);
+    }
+    renovar(false);
+    const conferir = () => { if (!document.hidden) { status(atual); renovar(true); } };
+    setInterval(conferir, 60000);
+    document.addEventListener("visibilitychange", conferir);
+  }
+  iniciar();
 })();

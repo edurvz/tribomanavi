@@ -40,7 +40,7 @@ window.Interativo = (() => {
 
   function painelEu() {
     const el = $("#eu");
-    if (!el) return;
+    if (!el || (document.activeElement?.tagName === "SELECT" && el.contains(document.activeElement))) return; // não troca a lista na mão de quem escolhe
     el.hidden = false;
     const m = eu(), g = dados.guerra;
     if (!m) {
@@ -94,6 +94,7 @@ window.Interativo = (() => {
 
   // ---------- Perfil do jogador ----------
   const HEROIS = { "Barbarian King": "Rei Bárbaro", "Archer Queen": "Rainha Arqueira", "Grand Warden": "Grande Guardião", "Royal Champion": "Campeã Real", "Minion Prince": "Príncipe Servo", "Dragon Duke": "Duque Dracônico" };
+  const EXT = (icone) => (["estrela", "trofeu"].includes(icone) ? "png" : "webp"); // esses dois já são pequenos
   const minhas = (tag) => (dados.conquistas || []).filter((c) => c.quem.includes(tag));
   function perfil(m) {
     const d = janela("perfil", "Perfil de " + m.nome), p = m.perfil, medalhas = minhas(m.tag), mes = dados.ranking?.jogadores.find((x) => x.tag === m.tag);
@@ -102,7 +103,7 @@ window.Interativo = (() => {
       ${p && typeof p.querGuerra === "boolean" ? `<p class="disp-selo ${p.querGuerra ? "dentro" : "fora"}">${p.querGuerra ? "Dentro da guerra" : "Fora da guerra"}</p>` : ""}
       <dl>${p ? dado("Estrelas de guerra", A.num(p.estrelasGuerra)) : ""}${dado("Troféus agora", A.num(m.trofeus))}${p ? dado("Recorde de troféus", A.num(p.recordeTrofeus)) : ""}${dado("Tropas doadas", A.num(m.doou))}</dl>
       ${mes ? `<h3>Guerras do mês</h3><p>${plural(mes.guerras, "guerra", "guerras")}, ${plural(mes.estrelas, "estrela", "estrelas")}, ${plural(mes.tres, "ataque", "ataques")} de 3 estrelas${mes.possiveis ? `. Usou ${mes.usados} de ${mes.possiveis} ataques` : ""}.</p>` : ""}
-      ${medalhas.length ? `<h3>Conquistas</h3><ul class="medalhas-perfil">${medalhas.map((c) => `<li><img src="${A.ICONE}${c.icone}.png" alt="" width="28" height="28">${A.esc(c.nome)}</li>`).join("")}</ul>` : ""}
+      ${medalhas.length ? `<h3>Conquistas</h3><ul class="medalhas-perfil">${medalhas.map((c) => `<li><img src="${A.ICONE}${c.icone}.${EXT(c.icone)}" alt="" width="28" height="28">${A.esc(c.nome)}</li>`).join("")}</ul>` : ""}
       ${p ? `<h3>Heróis</h3><ul class="herois">${p.herois.map((h) => `<li><span class="nome">${A.esc(HEROIS[h.nome] || h.nome)}</span><b>${h.nivel}<small> de ${h.maximo}</small></b></li>`).join("") || "<li>Nenhum herói ainda.</li>"}</ul>`
         : `<p>O jogo não devolveu os heróis deste jogador agora. Tente de novo em alguns minutos.</p>`}
       <div class="acoes"><button type="button" class="btn btn-pequeno" data-cartao>Fazer cartão</button>
@@ -169,7 +170,7 @@ window.Interativo = (() => {
   // ---------- Ranking do mês e conquistas ----------
   const nomeMes = (mes) => new Date(mes + "-15T12:00:00Z").toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
   const comSinal = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
-  const trofeu = (i) => `<img class="trofeu" src="assets/trofeu-${i + 1}.svg" alt="" width="96" height="96">`;
+  const trofeu = (i) => `<img class="trofeu" src="assets/trofeu-${i + 1}.svg" alt="" width="96" height="96" loading="lazy" decoding="async">`;
   function tabelaRank(r) { // pontos somados no servidor: ferramentas/mes.py
     const pts = (x) => A.num(x.pontos).replace("-", "−"), un = (x) => (Math.abs(x.pontos) === 1 ? "ponto" : "pontos");
     const usou = (x) => (x.possiveis ? `usou ${x.usados} de ${x.possiveis} ataques` : plural(x.guerras, "guerra", "guerras"));
@@ -260,7 +261,7 @@ window.Interativo = (() => {
     if (!el || !dados.conquistas) return;
     el.innerHTML = dados.conquistas.map((c) => {
       const tenho = c.quem.includes(euTag);
-      return `<li><details class="medalha${c.quem.length ? "" : " vazia"}"><summary><img src="${A.ICONE}${c.icone}.png" alt="" width="44" height="44"><span><b>${A.esc(c.nome)}</b><small>${c.quem.length ? `${plural(c.quem.length, "membro", "membros")}${tenho ? ", você também" : ""}` : "ninguém ainda"}</small></span></summary>
+      return `<li><details class="medalha${c.quem.length ? "" : " vazia"}"><summary><img src="${A.ICONE}${c.icone}.${EXT(c.icone)}" alt="" width="44" height="44" loading="lazy" decoding="async"><span><b>${A.esc(c.nome)}</b><small>${c.quem.length ? `${plural(c.quem.length, "membro", "membros")}${tenho ? ", você também" : ""}` : "ninguém ainda"}</small></span></summary>
         <p>${A.esc(c.regra)}.</p><p class="nota">${c.quem.length ? c.quem.map((t) => A.esc(membro(t)?.nome)).join(", ") : c.historico ? "Conta a partir das guerras e Raids que o site for registrando." : "Seja o primeiro."}</p></details></li>`;
     }).join("");
   }
@@ -433,17 +434,29 @@ window.Interativo = (() => {
     desenharLinhas(true);
   }
 
+  let mapaLigado = null; // id da guerra desenhada: os botões são ligados uma vez, e dado novo só redesenha
   function montarMapa() {
     const caixa = $("#mapa"), g = g_();
     if (!caixa) return;
+    const outraGuerra = mapaLigado !== null && mapaLigado !== (g?.id || "");
+    if (outraGuerra) { mapa.aberta = null; if (mapa.sim) mapa.sim = { nos: {}, eles: {} }; }
     const resumo = $("#mapa-resumo");
     // O dados.json antigo de reserva não tem os alvos; sem eles não há mapa.
     if (!g || g.estado === "notInWar" || !g.bases) { caixa.closest("section").classList.add("sem-guerra"); resumo.textContent = temGuerra(g) ? "O mapa não carregou agora. Tente de novo em alguns minutos." : "O mapa aparece aqui quando a próxima guerra começar."; return; }
+    caixa.closest("section").classList.remove("sem-guerra");
     const faltam = g.bases.filter((b) => b.estrelas < 3).length;
     resumo.textContent = g.estado === "preparation" ? "A batalha ainda não começou. Toque numa vila para ver quem é o adversário."
       : `${faltam ? `${faltam} de ${g.bases.length} bases inimigas ainda sem 3 estrelas.` : "Todas as bases inimigas levaram 3 estrelas."} Toque numa vila para ver os ataques.`;
     $('#mapa-modos [data-modo="simular"]').hidden = g.estado !== "inWar";
     $("#mapa-nos").textContent = g.nos.nome; $("#mapa-eles").textContent = g.eles.nome;
+    if (mapaLigado !== null) {
+      mapaLigado = g.id || "";
+      if (mapa.sim) atualizarSim(); else desenharVilas();
+      desenharLinhas();
+      detalhe();
+      return;
+    }
+    mapaLigado = g.id || "";
     desenharVilas();
     caixa.addEventListener("click", (e) => {
       const v = e.target.closest(".vila"), acao = e.target.closest("[data-acao]");
@@ -477,9 +490,8 @@ window.Interativo = (() => {
     irPara();
     addEventListener("hashchange", irPara);
 
-    if (!temGuerra(g)) return;
     const atualizar = async () => { // não redesenha enquanto a pessoa simula ou digita
-      if (document.hidden) return;
+      if (document.hidden || !temGuerra(g_())) return;
       const antes = JSON.stringify(reserva);
       await api();
       if (JSON.stringify(reserva) === antes || mapa.sim) return;
