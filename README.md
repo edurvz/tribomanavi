@@ -31,8 +31,8 @@ Nada precisa estar instalado no seu PC.
 - `js/interativo.js` e `css/interativo.css`: "Quem é você?", mapa da guerra, simulador, reserva de alvo,
   perfil, cartão do jogador, ranking do mês e conquistas.
 - `api/alvos.py`: reserva de alvo. O membro confirma quem é com o código temporário do próprio jogo.
-- `ferramentas/mes.py`: ranking e conquistas. **As regras (1000 doações, 3 guerras seguidas etc.) ficam no topo do arquivo.**
-- `ferramentas/bonus.py`: pontos e ganhadores do bônus da Liga, 100% automático. **Os pontos ficam no topo do arquivo; se mudar ali, mude a tabela em `liga.html`.**
+- `ferramentas/mes.py`: ranking do mês (pontos de `pontos.py`; na Liga e em guerra sem hora, só pelo resultado) e conquistas. **As regras (1000 doações, 3 guerras seguidas etc.) ficam no topo do arquivo.**
+- `ferramentas/bonus.py`: pontos e ganhadores do bônus da Liga, 100% automático. Soma a Liga com o mês anterior (guerras normais, Raid e Jogos do Clã). **Os pontos ficam no topo do arquivo; se mudar ali, mude a tabela em `liga.html`.**
   O número de bônus é o fixo da liga (Cristal: 2) mais 1 por guerra vencida; em 30x30 o fixo dobra.
 - `ferramentas/pontos.py`: pontos da guerra normal, por alvo, hora e estrelas. **Os pontos ficam no topo do arquivo; se mudar ali, mude a tabela em `guerra.html`.**
   O jogo só informa a ordem dos ataques, então o site anota o último ataque visto perto da marca de 12 horas.
@@ -68,7 +68,7 @@ Procure por `[PREENCHER` nos arquivos:
 
 ## Limites conhecidos
 
-- Pontos dos Jogos do Clã não existem na API: o calendário de eventos é calculado pela regra do jogo.
+- A API não dá os pontos do mês nos Jogos do Clã: `bonus.py` faz a diferença do total da conquista "Games Champion". O calendário de eventos é calculado pela regra do jogo.
 - O GitHub pode atrasar a rodada agendada alguns minutos.
 - O histórico só aparece com o registro de guerra público no jogo (está público).
 - Este material não é oficial e não é endossado pela Supercell (aviso no rodapé de todas as páginas).
