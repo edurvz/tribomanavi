@@ -114,9 +114,12 @@ select:hover, input:hover { border-color: var(--ouro-escuro); }
 .lista-rank .podio { display: flex; justify-content: center; align-items: flex-end; gap: clamp(.4rem, 2vw, 1rem); max-width: 34rem; margin: 0 auto 1rem; }
 .lista-rank .podio li { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: 0; border: 0; text-align: center; }
 .podio .lugar-2 { order: -1; }
-.podio .podio-taca { width: 3.4rem; height: auto; }
-.lista-rank .podio .cv-img { width: 3.4rem; height: 3.4rem; }
-.lista-rank .podio .lugar-1 .cv-img { width: 4.6rem; height: 4.6rem; }
+/* Troféu em destaque, com o centro de vila encostado no canto. */
+.podio-topo { position: relative; display: block; width: 5rem; }
+.podio-topo .trofeu { width: 100%; height: auto; }
+.lista-rank .podio .cv-img { position: absolute; right: -.7rem; bottom: -.2rem; width: 2.5rem; height: 2.5rem; }
+.podio .lugar-1 .podio-topo { width: 7rem; }
+.lista-rank .podio .lugar-1 .cv-img { width: 3.1rem; height: 3.1rem; }
 .podio .rk-nome { width: 100%; line-height: 1.2; }
 .degrau {
   width: 100%; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .7rem .3rem; border-radius: 12px 12px 0 0;
@@ -130,7 +133,26 @@ select:hover, input:hover { border-color: var(--ouro-escuro); }
 .lugar-1 .degrau .jogo { font-size: 2.3rem; }
 .lugar-1 .degrau .jogo { color: #fff; }
 .lugar-1 .podio-total small { color: var(--contorno); }
-.mes-passado { margin-top: 1rem; }
+.mes-nav { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-bottom: .7rem; }
+.mes-nav h3 { margin: 0; min-width: 11.5rem; text-align: center; }
+.mes-nav h3::first-letter, .gal-mes::first-letter { text-transform: uppercase; }
+.mes-seta { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 3px solid var(--contorno); border-radius: 12px; background: var(--ouro); box-shadow: inset 0 3px 0 rgba(255,255,255,.35); cursor: pointer; transition: transform .12s ease-out; }
+.mes-seta::before { content: ""; width: 1.4rem; height: 1.4rem; background: var(--contorno); -webkit-mask: var(--seta) center / contain no-repeat; mask: var(--seta) center / contain no-repeat; transform: rotate(90deg); }
+.mes-seta[data-passo="-1"]::before { transform: rotate(-90deg); }
+.mes-seta:active { transform: translateY(2px); }
+.mes-seta:disabled { background: #3a3a3a; box-shadow: none; cursor: default; }
+.galeria { margin-top: 1.4rem; }
+.galeria ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .6rem; }
+.galeria button { width: 100%; height: 100%; display: flex; flex-wrap: wrap; align-content: flex-start; gap: .3rem .8rem; padding: .7rem .8rem; text-align: left; font: 700 .92rem/1.25 var(--corpo); color: var(--texto-2); background: var(--ameixa-3); border: 3px solid var(--contorno); border-radius: 12px; cursor: pointer; }
+.galeria button:hover, .galeria button[aria-current] { border-color: var(--ouro); }
+.gal-mes { font: 400 1.05rem/1.2 var(--titulo); color: var(--ouro-claro); }
+.gal-mes, .gal-mes + .gal-nome { flex: 1 0 100%; }
+.gal-nome { flex: 1 1 7rem; min-width: 0; display: flex; align-items: center; gap: .45rem; }
+.gal-nome > span { min-width: 0; overflow-wrap: anywhere; }
+.gal-nome .trofeu { width: 1.5rem; height: auto; flex: none; }
+.gal-mes + .gal-nome { font-size: 1.05rem; font-weight: 800; color: #fff; }
+.gal-mes + .gal-nome .trofeu { width: 2.1rem; }
+.galeria details { margin-top: .6rem; }
 .lugar-2 .degrau { --cor: #6b6b6b; min-height: 7.6rem; }
 .lugar-3 .degrau { --cor: #8f2c0a; min-height: 6.4rem; }
 .lista-rank details { margin: .4rem 0 0; padding: 0; background: none; border: 0; }
