@@ -1,5 +1,5 @@
 {
- "atualizado": "2027-01-01T09:40:34Z",
+ "atualizado": "2027-01-01T18:09:04Z",
  "cla": {
   "nome": "Tribo Manavi",
   "tag": "#2R2RV022J",
@@ -77,8 +77,8 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 498,
-   "doou": 510,
-   "recebeu": 735,
+   "doou": 593,
+   "recebeu": 788,
    "xp": 131,
    "liga": {
     "nome": "P.E.K.K.A League 22",
@@ -130,7 +130,7 @@
    "funcao": "Colíder",
    "trofeus": 436,
    "doou": 137,
-   "recebeu": 1679,
+   "recebeu": 2008,
    "xp": 164,
    "liga": {
     "nome": "Dragon League 28",
@@ -386,7 +386,7 @@
    "trofeus": 368,
    "doou": 0,
    "recebeu": 83,
-   "xp": 185,
+   "xp": 186,
    "liga": {
     "nome": "Golem League 21",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
@@ -436,9 +436,9 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 351,
-   "doou": 98,
+   "doou": 146,
    "recebeu": 0,
-   "xp": 73,
+   "xp": 74,
    "liga": {
     "nome": "Wizard League 11",
     "icone": "https://api-assets.clashofclans.com/leaguetiers/125/XazuJHG2wjBq39KEA4g4hh1nKJQwVO0fRoVDPHvWwAY.png"
@@ -540,7 +540,7 @@
    "cv": 14,
    "funcao": "Ancião",
    "trofeus": 333,
-   "doou": 0,
+   "doou": 47,
    "recebeu": 0,
    "xp": 184,
    "liga": {
@@ -566,6 +566,53 @@
      {
       "nome": "Grand Warden",
       "nivel": 42,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 25,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 50,
+      "maximo": 100
+     }
+    ]
+   }
+  },
+  {
+   "nome": "shanks",
+   "tag": "#GQRGV8V22",
+   "cv": 13,
+   "funcao": "Membro",
+   "trofeus": 325,
+   "doou": 117,
+   "recebeu": 141,
+   "xp": 137,
+   "liga": {
+    "nome": "Witch League 18",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 545,
+    "recordeTrofeus": 400,
+    "pontosJogos": 108650,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 75,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 75,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 50,
       "maximo": 90
      },
      {
@@ -733,6 +780,58 @@
    }
   },
   {
+   "nome": "speed palm",
+   "tag": "#R0PPCUVQQ",
+   "cv": 15,
+   "funcao": "Colíder",
+   "trofeus": 260,
+   "doou": 35,
+   "recebeu": 48,
+   "xp": 150,
+   "liga": {
+    "nome": "Golem League 21",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 533,
+    "recordeTrofeus": 445,
+    "pontosJogos": 112050,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 70,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 90,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 53,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 32,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 59,
+      "maximo": 100
+     },
+     {
+      "nome": "Dragon Duke",
+      "nivel": 10,
+      "maximo": 30
+     }
+    ]
+   }
+  },
+  {
    "nome": "tiquin",
    "tag": "#QVYUJ8J2G",
    "cv": 16,
@@ -832,53 +931,6 @@
       "nome": "Dragon Duke",
       "nivel": 15,
       "maximo": 30
-     }
-    ]
-   }
-  },
-  {
-   "nome": "shanks",
-   "tag": "#GQRGV8V22",
-   "cv": 13,
-   "funcao": "Membro",
-   "trofeus": 203,
-   "doou": 117,
-   "recebeu": 94,
-   "xp": 137,
-   "liga": {
-    "nome": "Witch League 18",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 545,
-    "recordeTrofeus": 400,
-    "pontosJogos": 108650,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 75,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 75,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 50,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 25,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 50,
-      "maximo": 100
      }
     ]
    }
@@ -988,58 +1040,6 @@
    }
   },
   {
-   "nome": "speed palm",
-   "tag": "#R0PPCUVQQ",
-   "cv": 15,
-   "funcao": "Colíder",
-   "trofeus": 151,
-   "doou": 35,
-   "recebeu": 0,
-   "xp": 150,
-   "liga": {
-    "nome": "Golem League 21",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/WkqDvnK0CXI-Nc0TNTKG_fSuzRYoLRC54HFOdMCxVTI.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 533,
-    "recordeTrofeus": 445,
-    "pontosJogos": 112050,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 70,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 90,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 53,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 32,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 59,
-      "maximo": 100
-     },
-     {
-      "nome": "Dragon Duke",
-      "nivel": 10,
-      "maximo": 30
-     }
-    ]
-   }
-  },
-  {
    "nome": "NAN UCHIHA",
    "tag": "#9RRVJRY0R",
    "cv": 16,
@@ -1139,6 +1139,53 @@
       "nome": "Dragon Duke",
       "nivel": 25,
       "maximo": 30
+     }
+    ]
+   }
+  },
+  {
+   "nome": "philip.wak",
+   "tag": "#QJRGQ9RRP",
+   "cv": 14,
+   "funcao": "Membro",
+   "trofeus": 96,
+   "doou": 50,
+   "recebeu": 0,
+   "xp": 128,
+   "liga": {
+    "nome": "Witch League 18",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
+   },
+   "perfil": {
+    "querGuerra": true,
+    "estrelasGuerra": 389,
+    "recordeTrofeus": 455,
+    "pontosJogos": 61700,
+    "herois": [
+     {
+      "nome": "Barbarian King",
+      "nivel": 71,
+      "maximo": 115
+     },
+     {
+      "nome": "Archer Queen",
+      "nivel": 74,
+      "maximo": 115
+     },
+     {
+      "nome": "Grand Warden",
+      "nivel": 51,
+      "maximo": 90
+     },
+     {
+      "nome": "Royal Champion",
+      "nivel": 25,
+      "maximo": 60
+     },
+     {
+      "nome": "Minion Prince",
+      "nivel": 50,
+      "maximo": 100
      }
     ]
    }
@@ -1451,59 +1498,12 @@
    }
   },
   {
-   "nome": "philip.wak",
-   "tag": "#QJRGQ9RRP",
-   "cv": 14,
-   "funcao": "Membro",
-   "trofeus": 30,
-   "doou": 50,
-   "recebeu": 0,
-   "xp": 128,
-   "liga": {
-    "nome": "Witch League 18",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/GeLamlTvRYNnZp5lEW64pyaORN30rCdrxTjU7oJoTN8.png"
-   },
-   "perfil": {
-    "querGuerra": true,
-    "estrelasGuerra": 389,
-    "recordeTrofeus": 455,
-    "pontosJogos": 61700,
-    "herois": [
-     {
-      "nome": "Barbarian King",
-      "nivel": 71,
-      "maximo": 115
-     },
-     {
-      "nome": "Archer Queen",
-      "nivel": 74,
-      "maximo": 115
-     },
-     {
-      "nome": "Grand Warden",
-      "nivel": 50,
-      "maximo": 90
-     },
-     {
-      "nome": "Royal Champion",
-      "nivel": 25,
-      "maximo": 60
-     },
-     {
-      "nome": "Minion Prince",
-      "nivel": 50,
-      "maximo": 100
-     }
-    ]
-   }
-  },
-  {
    "nome": "STF.TDJ edu",
    "tag": "#20UVCP8UY",
    "cv": 16,
    "funcao": "Colíder",
    "trofeus": 16,
-   "doou": 85,
+   "doou": 215,
    "recebeu": 0,
    "xp": 162,
    "liga": {
@@ -1575,7 +1575,7 @@
      },
      {
       "nome": "Archer Queen",
-      "nivel": 103,
+      "nivel": 104,
       "maximo": 115
      },
      {
@@ -1810,7 +1810,7 @@
    "cv": 15,
    "funcao": "Membro",
    "trofeus": 0,
-   "doou": 272,
+   "doou": 275,
    "recebeu": 0,
    "xp": 169,
    "liga": {
@@ -1835,7 +1835,7 @@
      },
      {
       "nome": "Grand Warden",
-      "nivel": 63,
+      "nivel": 65,
       "maximo": 90
      },
      {
@@ -1845,7 +1845,7 @@
      },
      {
       "nome": "Minion Prince",
-      "nivel": 57,
+      "nivel": 58,
       "maximo": 100
      },
      {
@@ -1918,8 +1918,8 @@
    "recebeu": 0,
    "xp": 196,
    "liga": {
-    "nome": "Witch League 16",
-    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/a3zg3PSqri2WrWD8tGzKs0hJ5OrND1Rx1SJ45f5O0gE.png"
+    "nome": "Witch League 17",
+    "icone": "https://api-assets.clashofclans.com/leaguetiers/125/3mEMvpajLceJ3EKu7u_JIh_cOEsT7wyh701zum9hqCY.png"
    },
    "perfil": {
     "querGuerra": false,
@@ -2055,7 +2055,7 @@
    "cv": 13,
    "funcao": "Membro",
    "trofeus": 0,
-   "doou": 83,
+   "doou": 166,
    "recebeu": 0,
    "xp": 132,
    "liga": {
@@ -2224,1348 +2224,288 @@
   }
  ],
  "guerra": {
-  "id": "#2JYY0U9CU:2026-12-30T00:06:56Z",
-  "estado": "warEnded",
-  "tipo": "normal",
-  "tamanho": 25,
-  "ataquesPorMembro": 2,
-  "preparacao": "2026-12-30T00:06:56Z",
-  "inicio": "2026-12-30T23:06:56Z",
-  "fim": "2026-12-31T23:06:56Z",
+  "id": "#LUPPC98L:2027-01-01T14:35:56Z",
+  "estado": "preparation",
+  "tipo": "cwl",
+  "tamanho": 15,
+  "ataquesPorMembro": 1,
+  "preparacao": "2027-01-01T14:35:56Z",
+  "inicio": "2027-01-02T14:35:54Z",
+  "fim": "2027-01-03T14:35:54Z",
   "nos": {
    "nome": "Tribo Manavi",
    "tag": "#2R2RV022J",
-   "estrelas": 75,
-   "destruicao": 100.0,
-   "ataques": 46,
+   "estrelas": 0,
+   "destruicao": 0.0,
+   "ataques": 0,
    "brasao": "https://api-assets.clashofclans.com/badges/200/2RMMryPvByzQ3twIaQEbr5KpmmyQecyaWgh3L9oPSkI.png"
   },
   "eles": {
-   "nome": "sigma skibidi",
-   "tag": "#2JYY0U9CU",
-   "estrelas": 75,
-   "destruicao": 100.0,
-   "ataques": 38,
-   "brasao": "https://api-assets.clashofclans.com/badges/200/c5fjMbBtoYQAtskD1lnH1WoAEP5BhtdwjuIzU9Mf3To.png"
+   "nome": "AULIABAD WAR ★★",
+   "tag": "#LUPPC98L",
+   "estrelas": 0,
+   "destruicao": 0.0,
+   "ataques": 0,
+   "brasao": "https://api-assets.clashofclans.com/badges/200/LPug530ixJT2NZtwT0EI_4VnG55MkANVOXooIpGnNVw.png"
   },
-  "faltam": [
-   "João pedro",
-   "HenriqueSouza",
-   "maycon",
-   "shanks"
-  ],
+  "faltam": [],
   "jogadores": [
    {
     "tag": "#2JV0UC2JP",
     "nome": "wederson",
     "cv": 18,
     "posicao": 1,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 65,
-      "alvo": {
-       "nome": "ruyeru",
-       "posicao": 1
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 66,
-      "alvo": {
-       "nome": "aura❤",
-       "posicao": 2
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
+   },
+   {
+    "tag": "#JG2RJC9R",
+    "nome": "Ace™",
+    "cv": 16,
+    "posicao": 2,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
     "tag": "#Q0YJG92U2",
     "nome": "Lous",
     "cv": 16,
-    "posicao": 2,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 72,
-      "alvo": {
-       "nome": "JONY46KURNIAWAN",
-       "posicao": 7
-      },
-      "espelho": false
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 73,
-      "alvo": {
-       "nome": "mamankjago99",
-       "posicao": 9
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "posicao": 3,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
+   },
+   {
+    "tag": "#88VG0VJ2Q",
+    "nome": "Ainz Ooal Gown",
+    "cv": 19,
+    "posicao": 4,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
     "tag": "#R02VULYCR",
     "nome": "Hashirama",
     "cv": 16,
-    "posicao": 3,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 44,
-      "alvo": {
-       "nome": "Nam WaLs 22",
-       "posicao": 3
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 45,
-      "alvo": {
-       "nome": "Che Guevara",
-       "posicao": 4
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "posicao": 5,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
     "tag": "#PYQRGR8C8",
     "nome": "Martins Itachi",
     "cv": 16,
-    "posicao": 4,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 83,
-      "alvo": {
-       "nome": "~\"N@NDO\"™",
-       "posicao": 14
-      },
-      "espelho": false
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 84,
-      "alvo": {
-       "nome": "Agus Ŕendenğ",
-       "posicao": 16
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "posicao": 6,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
+   },
+   {
+    "tag": "#20UVCP8UY",
+    "nome": "STF.TDJ edu",
+    "cv": 16,
+    "posicao": 7,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
     "tag": "#2LCV2Q2LR",
     "nome": "João pedro",
     "cv": 15,
-    "posicao": 5,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 61,
-      "alvo": {
-       "nome": "Caesar",
-       "posicao": 5
-      },
-      "espelho": true
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "posicao": 8,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
+   },
+   {
+    "tag": "#22GLQ8YV2",
+    "nome": "luiza",
+    "cv": 15,
+    "posicao": 9,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
     "tag": "#YVCPGCGQ",
     "nome": "H1R05H1",
     "cv": 15,
-    "posicao": 6,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 74,
-      "alvo": {
-       "nome": "baku hantam",
-       "posicao": 8
-      },
-      "espelho": false
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 75,
-      "alvo": {
-       "nome": "日本",
-       "posicao": 10
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "posicao": 10,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
     "tag": "#P89LC2GRV",
     "nome": "patrik",
     "cv": 15,
-    "posicao": 7,
-    "ataques": [
-     {
-      "estrelas": 1,
-      "destruicao": 64,
-      "ordem": 54,
-      "alvo": {
-       "nome": "JONY46KURNIAWAN",
-       "posicao": 7
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 1,
-      "destruicao": 88,
-      "ordem": 59,
-      "alvo": {
-       "nome": "mamankjago99",
-       "posicao": 9
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "posicao": 11,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
-    "tag": "#LJPYP0PLL",
-    "nome": "HenriqueSouza",
-    "cv": 15,
-    "posicao": 8,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 65,
-      "ordem": 48,
-      "alvo": {
-       "nome": "baku hantam",
-       "posicao": 8
-      },
-      "espelho": true
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "tag": "#QVYUJ8J2G",
+    "nome": "tiquin",
+    "cv": 16,
+    "posicao": 12,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
-    "tag": "#GJ28JCQQR",
-    "nome": "maycon",
+    "tag": "#28RRPRJUC",
+    "nome": "MarcosGabrielP",
     "cv": 15,
-    "posicao": 9,
-    "ataques": [
-     {
-      "estrelas": 1,
-      "destruicao": 82,
-      "ordem": 58,
-      "alvo": {
-       "nome": "mamankjago99",
-       "posicao": 9
-      },
-      "espelho": true
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#LYY2PYL0C",
-    "nome": "Blaackeey",
-    "cv": 15,
-    "posicao": 10,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 90,
-      "ordem": 22,
-      "alvo": {
-       "nome": "日本",
-       "posicao": 10
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 63,
-      "alvo": {
-       "nome": "Wanz023",
-       "posicao": 17
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "posicao": 13,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
     "tag": "#GYUUURG0Y",
     "nome": "Alienware",
     "cv": 15,
-    "posicao": 11,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 80,
-      "alvo": {
-       "nome": "SmalL×CraChoT",
-       "posicao": 12
-      },
-      "espelho": false
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 82,
-      "alvo": {
-       "nome": "KI AJENG DIMAS",
-       "posicao": 13
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#9QGGCJQRC",
-    "nome": "Jhonny 1626 Br",
-    "cv": 15,
-    "posicao": 12,
-    "ataques": [
-     {
-      "estrelas": 1,
-      "destruicao": 82,
-      "ordem": 13,
-      "alvo": {
-       "nome": "SmalL×CraChoT",
-       "posicao": 12
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 14,
-      "alvo": {
-       "nome": "moon_2",
-       "posicao": 22
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#YCUP2U88G",
-    "nome": "《 João Miguel 》",
-    "cv": 15,
-    "posicao": 13,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 59,
-      "ordem": 68,
-      "alvo": {
-       "nome": "KI AJENG DIMAS",
-       "posicao": 13
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 1,
-      "destruicao": 67,
-      "ordem": 70,
-      "alvo": {
-       "nome": "Agus Ŕendenğ",
-       "posicao": 16
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#20R88V82G",
-    "nome": "Luís Novack",
-    "cv": 15,
     "posicao": 14,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 82,
-      "ordem": 15,
-      "alvo": {
-       "nome": "~\"N@NDO\"™",
-       "posicao": 14
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 76,
-      "alvo": {
-       "nome": "senyap",
-       "posicao": 15
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#R8QJPY28U",
-    "nome": "rafa kk1809",
-    "cv": 15,
-    "posicao": 15,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 56,
-      "ordem": 9,
-      "alvo": {
-       "nome": "senyap",
-       "posicao": 15
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 2,
-      "destruicao": 57,
-      "ordem": 40,
-      "alvo": {
-       "nome": "promil",
-       "posicao": 18
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#G90JQJ2JL",
-    "nome": "wederson 4",
-    "cv": 15,
-    "posicao": 16,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 76,
-      "ordem": 60,
-      "alvo": {
-       "nome": "Agus Ŕendenğ",
-       "posicao": 16
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 62,
-      "alvo": {
-       "nome": "promil",
-       "posicao": 18
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    },
    {
     "tag": "#LL8JGCRVC",
     "nome": "LUAN",
     "cv": 15,
-    "posicao": 17,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 69,
-      "alvo": {
-       "nome": "Kaboom.",
-       "posicao": 11
-      },
-      "espelho": false
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 71,
-      "alvo": {
-       "nome": "Dandi sniper",
-       "posicao": 6
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#R0VG0PCC8",
-    "nome": "ya",
-    "cv": 16,
-    "posicao": 18,
-    "ataques": [
-     {
-      "estrelas": 1,
-      "destruicao": 41,
-      "ordem": 11,
-      "alvo": {
-       "nome": "promil",
-       "posicao": 18
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 1,
-      "destruicao": 49,
-      "ordem": 67,
-      "alvo": {
-       "nome": "JONY46KURNIAWAN",
-       "posicao": 7
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#UJ88LGPR",
-    "nome": "JUNINHO",
-    "cv": 14,
-    "posicao": 19,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 52,
-      "alvo": {
-       "nome": "CALHANOGLU",
-       "posicao": 19
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 2,
-      "destruicao": 92,
-      "ordem": 53,
-      "alvo": {
-       "nome": "SmalL×CraChoT",
-       "posicao": 12
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#LJJR892VV",
-    "nome": "Louse",
-    "cv": 15,
-    "posicao": 20,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 2,
-      "alvo": {
-       "nome": "BUSET",
-       "posicao": 20
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 64,
-      "alvo": {
-       "nome": "KELABANG 2",
-       "posicao": 23
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#V888QU8U",
-    "nome": "isaac uchiha",
-    "cv": 14,
-    "posicao": 21,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 1,
-      "alvo": {
-       "nome": "adm×kher",
-       "posicao": 21
-      },
-      "espelho": true
-     },
-     {
-      "estrelas": 2,
-      "destruicao": 74,
-      "ordem": 55,
-      "alvo": {
-       "nome": "KinGhost",
-       "posicao": 24
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#QJRGQ9RRP",
-    "nome": "philip.wak",
-    "cv": 14,
-    "posicao": 22,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 56,
-      "alvo": {
-       "nome": "El Maqoli",
-       "posicao": 25
-      },
-      "espelho": false
-     },
-     {
-      "estrelas": 2,
-      "destruicao": 85,
-      "ordem": 57,
-      "alvo": {
-       "nome": "KELABANG 2",
-       "posicao": 23
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#QVPVP09UR",
-    "nome": "Velhiinho",
-    "cv": 13,
-    "posicao": 23,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 77,
-      "alvo": {
-       "nome": "KinGhost",
-       "posicao": 24
-      },
-      "espelho": false
-     },
-     {
-      "estrelas": 2,
-      "destruicao": 95,
-      "ordem": 78,
-      "alvo": {
-       "nome": "~\"N@NDO\"™",
-       "posicao": 14
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#GQRGV8V22",
-    "nome": "shanks",
-    "cv": 13,
-    "posicao": 24,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 88,
-      "ordem": 49,
-      "alvo": {
-       "nome": "KinGhost",
-       "posicao": 24
-      },
-      "espelho": true
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
-   },
-   {
-    "tag": "#R0CUQ0YRU",
-    "nome": "frostydrango",
-    "cv": 15,
-    "posicao": 25,
-    "ataques": [
-     {
-      "estrelas": 1,
-      "destruicao": 79,
-      "ordem": 79,
-      "alvo": {
-       "nome": "Agus Ŕendenğ",
-       "posicao": 16
-      },
-      "espelho": false
-     },
-     {
-      "estrelas": 1,
-      "destruicao": 69,
-      "ordem": 81,
-      "alvo": {
-       "nome": "~\"N@NDO\"™",
-       "posicao": 14
-      },
-      "espelho": null
-     }
-    ],
-    "sofreu": 3,
-    "sofreuDestruicao": 100
+    "posicao": 15,
+    "ataques": [],
+    "sofreu": 0,
+    "sofreuDestruicao": 0
    }
   ],
   "bases": [
    {
-    "nome": "ruyeru",
-    "cv": 18,
+    "nome": "SS SUBRATA",
+    "cv": 19,
     "posicao": 1,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 3,
-      "alvo": {
-       "nome": "wederson",
-       "posicao": 1
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 6,
-      "alvo": {
-       "nome": "Lous",
-       "posicao": 2
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "aura❤",
-    "cv": 16,
-    "posicao": 2,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 16,
-      "alvo": {
-       "nome": "João pedro",
-       "posicao": 5
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 17,
-      "alvo": {
-       "nome": "H1R05H1",
-       "posicao": 6
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "Nam WaLs 22",
-    "cv": 16,
-    "posicao": 3,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 18,
-      "alvo": {
-       "nome": "《 João Miguel 》",
-       "posicao": 13
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 27,
-      "alvo": {
-       "nome": "Jhonny 1626 Br",
-       "posicao": 12
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "Che Guevara",
-    "cv": 16,
-    "posicao": 4,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 4,
-      "alvo": {
-       "nome": "Martins Itachi",
-       "posicao": 4
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 5,
-      "alvo": {
-       "nome": "Hashirama",
-       "posicao": 3
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "Caesar",
-    "cv": 16,
-    "posicao": 5,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 81,
-      "ordem": 10,
-      "alvo": {
-       "nome": "João pedro",
-       "posicao": 5
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "Dandi sniper",
-    "cv": 15,
-    "posicao": 6,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 36,
-      "alvo": {
-       "nome": "Velhiinho",
-       "posicao": 23
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 37,
-      "alvo": {
-       "nome": "philip.wak",
-       "posicao": 22
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "JONY46KURNIAWAN",
-    "cv": 15,
-    "posicao": 7,
-    "estrelas": 3,
-    "destruicao": 100,
+    "estrelas": 0,
+    "destruicao": 0,
     "ataques": []
    },
    {
-    "nome": "baku hantam",
-    "cv": 15,
-    "posicao": 8,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 23,
-      "alvo": {
-       "nome": "Blaackeey",
-       "posicao": 10
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 1,
-      "destruicao": 86,
-      "ordem": 24,
-      "alvo": {
-       "nome": "Alienware",
-       "posicao": 11
-      },
-      "espelho": null
-     }
-    ]
+    "nome": "♡♡ SA ♡♡",
+    "cv": 18,
+    "posicao": 2,
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
    },
    {
-    "nome": "mamankjago99",
+    "nome": "SD SUBRATA 4",
+    "cv": 18,
+    "posicao": 3,
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
+   },
+   {
+    "nome": "SHOHIDUL ISLAM",
+    "cv": 18,
+    "posicao": 4,
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
+   },
+   {
+    "nome": "ShiShiR ObErOi",
+    "cv": 17,
+    "posicao": 5,
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
+   },
+   {
+    "nome": "AS Arafat Asif",
+    "cv": 16,
+    "posicao": 6,
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
+   },
+   {
+    "nome": "Somun",
+    "cv": 16,
+    "posicao": 7,
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
+   },
+   {
+    "nome": "MD.SHKIB KHAN",
+    "cv": 16,
+    "posicao": 8,
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
+   },
+   {
+    "nome": "Yunus",
     "cv": 15,
     "posicao": 9,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 32,
-      "alvo": {
-       "nome": "rafa kk1809",
-       "posicao": 15
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 2,
-      "destruicao": 99,
-      "ordem": 33,
-      "alvo": {
-       "nome": "Lous",
-       "posicao": 2
-      },
-      "espelho": null
-     }
-    ]
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
    },
    {
-    "nome": "日本",
+    "nome": "Mohammad Emon",
     "cv": 15,
     "posicao": 10,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 90,
-      "ordem": 28,
-      "alvo": {
-       "nome": "rafa kk1809",
-       "posicao": 15
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 30,
-      "alvo": {
-       "nome": "ya",
-       "posicao": 18
-      },
-      "espelho": null
-     }
-    ]
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
    },
    {
-    "nome": "Kaboom.",
+    "nome": "Biplob",
     "cv": 15,
     "posicao": 11,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 29,
-      "alvo": {
-       "nome": "Alienware",
-       "posicao": 11
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 31,
-      "alvo": {
-       "nome": "wederson 4",
-       "posicao": 16
-      },
-      "espelho": null
-     }
-    ]
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
    },
    {
-    "nome": "SmalL×CraChoT",
-    "cv": 15,
+    "nome": "CONFIRM",
+    "cv": 14,
     "posicao": 12,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 38,
-      "alvo": {
-       "nome": "shanks",
-       "posicao": 24
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 39,
-      "alvo": {
-       "nome": "frostydrango",
-       "posicao": 25
-      },
-      "espelho": null
-     }
-    ]
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
    },
    {
-    "nome": "KI AJENG DIMAS",
-    "cv": 15,
+    "nome": "ARAFAT ASIF 2",
+    "cv": 14,
     "posicao": 13,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 87,
-      "ordem": 8,
-      "alvo": {
-       "nome": "《 João Miguel 》",
-       "posicao": 13
-      },
-      "espelho": null
-     }
-    ]
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
    },
    {
-    "nome": "~\"N@NDO\"™",
+    "nome": "Mahin",
     "cv": 15,
     "posicao": 14,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 7,
-      "alvo": {
-       "nome": "Luís Novack",
-       "posicao": 14
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 1,
-      "destruicao": 85,
-      "ordem": 41,
-      "alvo": {
-       "nome": "Lous",
-       "posicao": 2
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "senyap",
-    "cv": 15,
-    "posicao": 15,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 56,
-      "ordem": 50,
-      "alvo": {
-       "nome": "Lous",
-       "posicao": 2
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 51,
-      "alvo": {
-       "nome": "Hashirama",
-       "posicao": 3
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "Agus Ŕendenğ",
-    "cv": 15,
-    "posicao": 16,
-    "estrelas": 3,
-    "destruicao": 100,
+    "estrelas": 0,
+    "destruicao": 0,
     "ataques": []
    },
    {
-    "nome": "Wanz023",
-    "cv": 15,
-    "posicao": 17,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": []
-   },
-   {
-    "nome": "promil",
-    "cv": 15,
-    "posicao": 18,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 42,
-      "alvo": {
-       "nome": "ya",
-       "posicao": 18
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 43,
-      "alvo": {
-       "nome": "Louse",
-       "posicao": 20
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "CALHANOGLU",
-    "cv": 16,
-    "posicao": 19,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 20,
-      "alvo": {
-       "nome": "HenriqueSouza",
-       "posicao": 8
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 21,
-      "alvo": {
-       "nome": "maycon",
-       "posicao": 9
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "BUSET",
-    "cv": 15,
-    "posicao": 20,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": []
-   },
-   {
-    "nome": "adm×kher",
-    "cv": 16,
-    "posicao": 21,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 25,
-      "alvo": {
-       "nome": "isaac uchiha",
-       "posicao": 21
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 26,
-      "alvo": {
-       "nome": "LUAN",
-       "posicao": 17
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "moon_2",
-    "cv": 16,
-    "posicao": 22,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 34,
-      "alvo": {
-       "nome": "JUNINHO",
-       "posicao": 19
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 35,
-      "alvo": {
-       "nome": "Louse",
-       "posicao": 20
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "KELABANG 2",
-    "cv": 15,
-    "posicao": 23,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": []
-   },
-   {
-    "nome": "KinGhost",
-    "cv": 15,
-    "posicao": 24,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 2,
-      "destruicao": 78,
-      "ordem": 12,
-      "alvo": {
-       "nome": "《 João Miguel 》",
-       "posicao": 13
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 19,
-      "alvo": {
-       "nome": "patrik",
-       "posicao": 7
-      },
-      "espelho": null
-     }
-    ]
-   },
-   {
-    "nome": "El Maqoli",
+    "nome": "kabir",
     "cv": 13,
-    "posicao": 25,
-    "estrelas": 3,
-    "destruicao": 100,
-    "ataques": [
-     {
-      "estrelas": 3,
-      "destruicao": 100,
-      "ordem": 46,
-      "alvo": {
-       "nome": "frostydrango",
-       "posicao": 25
-      },
-      "espelho": null
-     },
-     {
-      "estrelas": 1,
-      "destruicao": 15,
-      "ordem": 47,
-      "alvo": {
-       "nome": "João pedro",
-       "posicao": 5
-      },
-      "espelho": null
-     }
-    ]
+    "posicao": 15,
+    "estrelas": 0,
+    "destruicao": 0,
+    "ataques": []
    }
   ]
  },
@@ -4066,165 +3006,174 @@
    "destruicaoDeles": 53.8
   }
  ],
- "liga": null,
+ "liga": {
+  "estado": "preparation",
+  "temporada": "2027-01-01",
+  "clas": [
+   "GanGNaM NatioN",
+   "420 fam",
+   "↑ K S A ↑",
+   "AULIABAD WAR ★★",
+   "Ko Lu Chaw",
+   "RedemptionArmy",
+   "Tribo Manavi",
+   "✨DARKSIDE✨"
+  ],
+  "rodadas": [
+   {
+    "adversario": "AULIABAD WAR ★★",
+    "brasao": "https://api-assets.clashofclans.com/badges/200/LPug530ixJT2NZtwT0EI_4VnG55MkANVOXooIpGnNVw.png",
+    "estado": "preparation",
+    "nossaDestruicao": 0.0,
+    "destruicaoDeles": 0.0,
+    "nossasEstrelas": 0,
+    "estrelasDeles": 0,
+    "resultado": null
+   }
+  ],
+  "tabela": [
+   {
+    "nome": "GanGNaM NatioN",
+    "tag": "#8QJ200G",
+    "brasao": "https://api-assets.clashofclans.com/badges/70/LV1XzwI-cPl-bIs4b5loXhaMlhGd702xjEhkEvlI6KE.png",
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "420 fam",
+    "tag": "#2RRPQJ8C9",
+    "brasao": "https://api-assets.clashofclans.com/badges/70/Sik9pXZvsqQ7Cw5jkpnv8ZZt-Di6pKYNnES8-141_vo.png",
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "↑ K S A ↑",
+    "tag": "#2JPVPQU9R",
+    "brasao": "https://api-assets.clashofclans.com/badges/70/pxp1k-yfcm5nmMS7uKK87QWaNy1aO_TBCiz7A_w9CSE.png",
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "AULIABAD WAR ★★",
+    "tag": "#LUPPC98L",
+    "brasao": "https://api-assets.clashofclans.com/badges/70/LPug530ixJT2NZtwT0EI_4VnG55MkANVOXooIpGnNVw.png",
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "Ko Lu Chaw",
+    "tag": "#2UP98UL8V",
+    "brasao": "https://api-assets.clashofclans.com/badges/70/gEsehsswwyDXPdPs68jt2s2JrV-zCOJ_ooRlPS5bxbE.png",
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "RedemptionArmy",
+    "tag": "#2LJVJ2JQP",
+    "brasao": "https://api-assets.clashofclans.com/badges/70/QdPOcswHrDIL9d9-j-KxlOFtIeMguOgmAZZqPAwzhqI.png",
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   },
+   {
+    "nome": "Tribo Manavi",
+    "tag": "#2R2RV022J",
+    "brasao": "https://api-assets.clashofclans.com/badges/70/2RMMryPvByzQ3twIaQEbr5KpmmyQecyaWgh3L9oPSkI.png",
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": true
+   },
+   {
+    "nome": "✨DARKSIDE✨",
+    "tag": "#2PYC920J2",
+    "brasao": "https://api-assets.clashofclans.com/badges/70/alkjnxdL8bUle9ANREgOb0wx5UF0LfWLdtp21Y7gneg.png",
+    "estrelas": 0,
+    "destruicao": 0,
+    "vitorias": 0,
+    "jogadas": 0,
+    "nos": false
+   }
+  ]
+ },
  "raid": {
-  "estado": "ended",
-  "inicio": "2026-12-25T07:00:00Z",
-  "fim": "2026-12-28T07:00:00Z",
-  "ouro": 388109,
-  "raids": 5,
-  "ataques": 122,
+  "estado": "ongoing",
+  "inicio": "2027-01-01T07:00:00Z",
+  "fim": "2027-01-04T07:00:00Z",
+  "ouro": 115272,
+  "raids": 1,
+  "ataques": 32,
   "participantes": [
    {
-    "tag": "#28RRPRJUC",
-    "nome": "MarcosGabrielP",
+    "tag": "#LYY2PYL0C",
+    "nome": "Blaackeey",
     "ataques": 6,
     "limite": 6,
-    "ouro": 26919
-   },
-   {
-    "tag": "#R02VULYCR",
-    "nome": "Hashirama",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 25770
-   },
-   {
-    "tag": "#QJRGQ9RRP",
-    "nome": "philip.wak",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 25684
-   },
-   {
-    "tag": "#88VG0VJ2Q",
-    "nome": "Ainz Ooal Gown",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 24248
-   },
-   {
-    "tag": "#Q0YJG92U2",
-    "nome": "Lous",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 20535
-   },
-   {
-    "tag": "#802YYUCPY",
-    "nome": "mano da zuera",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 20058
+    "ouro": 27840
    },
    {
     "tag": "#GQRGV8V22",
     "nome": "shanks",
     "ataques": 6,
     "limite": 6,
-    "ouro": 19800
+    "ouro": 22783
    },
    {
-    "tag": "#QVYUJ8J2G",
-    "nome": "tiquin",
+    "tag": "#R02VULYCR",
+    "nome": "Hashirama",
     "ataques": 6,
     "limite": 6,
-    "ouro": 18907
-   },
-   {
-    "tag": "#2JV0UC2JP",
-    "nome": "wederson",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18758
-   },
-   {
-    "tag": "#20R88V82G",
-    "nome": "Luís Novack",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18212
-   },
-   {
-    "tag": "#G90JQJ2JL",
-    "nome": "wederson 4",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18139
-   },
-   {
-    "tag": "#20UVCP8UY",
-    "nome": "STF.TDJ edu",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 18109
-   },
-   {
-    "tag": "#GQLYQPC8L",
-    "nome": "BRABOXX3",
-    "ataques": 5,
-    "limite": 5,
-    "ouro": 17545
-   },
-   {
-    "tag": "#9QLPLGPCP",
-    "nome": "alanzinho",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 17494
+    "ouro": 21919
    },
    {
     "tag": "#R0PPCUVQQ",
     "nome": "speed palm",
     "ataques": 6,
     "limite": 6,
-    "ouro": 17301
+    "ouro": 20316
    },
    {
-    "tag": "#V888QU8U",
-    "nome": "isaac uchiha",
+    "tag": "#QJRGQ9RRP",
+    "nome": "philip.wak",
     "ataques": 6,
     "limite": 6,
-    "ouro": 16866
+    "ouro": 14534
    },
    {
-    "tag": "#R8QJPY28U",
-    "nome": "rafa kk1809",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 15193
-   },
-   {
-    "tag": "#UJ88LGPR",
-    "nome": "JUNINHO",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 13702
-   },
-   {
-    "tag": "#R0VG0PCC8",
-    "nome": "ya",
-    "ataques": 4,
-    "limite": 6,
-    "ouro": 12695
-   },
-   {
-    "tag": "#QLVLULUYY",
-    "nome": "NIX9",
-    "ataques": 6,
-    "limite": 6,
-    "ouro": 11334
-   },
-   {
-    "tag": "#9RRVJRY0R",
-    "nome": "NAN UCHIHA",
-    "ataques": 5,
+    "tag": "#20R88V82G",
+    "nome": "Luís Novack",
+    "ataques": 2,
     "limite": 5,
-    "ouro": 10840
+    "ouro": 7880
    }
   ]
  },
  "raidsAnteriores": [
+  {
+   "inicio": "2026-12-25T07:00:00Z",
+   "fim": "2026-12-28T07:00:00Z",
+   "ouro": 388109,
+   "raids": 5,
+   "ataques": 122
+  },
   {
    "inicio": "2026-12-18T07:00:00Z",
    "fim": "2026-12-21T07:00:00Z",
@@ -4252,25 +3201,14 @@
    "ouro": 420955,
    "raids": 6,
    "ataques": 150
-  },
-  {
-   "inicio": "2026-11-20T07:00:00Z",
-   "fim": "2026-11-23T07:00:00Z",
-   "ouro": 374609,
-   "raids": 5,
-   "ataques": 130
   }
  ],
  "destaques": {
   "doador": {
    "nome": "rafa kk1809",
-   "doou": 510
+   "doou": 593
   },
-  "mvp": {
-   "nome": "wederson",
-   "estrelas": 6,
-   "destruicao": 200
-  }
+  "mvp": null
  },
  "pontos": null,
  "ranking": null,
@@ -4314,16 +3252,7 @@
    "nome": "Guerra perfeita",
    "regra": "Todos os ataques da guerra com 3 estrelas",
    "icone": "estrela",
-   "quem": [
-    "#2JV0UC2JP",
-    "#GYUUURG0Y",
-    "#LJJR892VV",
-    "#LL8JGCRVC",
-    "#PYQRGR8C8",
-    "#Q0YJG92U2",
-    "#R02VULYCR",
-    "#YVCPGCGQ"
-   ],
+   "quem": [],
    "historico": false,
    "ativa": true
   },
@@ -4332,25 +3261,11 @@
    "regra": "Usou todos os ataques do último Raid",
    "icone": "raid",
    "quem": [
-    "#20R88V82G",
-    "#20UVCP8UY",
-    "#28RRPRJUC",
-    "#2JV0UC2JP",
-    "#802YYUCPY",
-    "#88VG0VJ2Q",
-    "#9RRVJRY0R",
-    "#G90JQJ2JL",
-    "#GQLYQPC8L",
     "#GQRGV8V22",
-    "#Q0YJG92U2",
+    "#LYY2PYL0C",
     "#QJRGQ9RRP",
-    "#QLVLULUYY",
-    "#QVYUJ8J2G",
     "#R02VULYCR",
-    "#R0PPCUVQQ",
-    "#R8QJPY28U",
-    "#UJ88LGPR",
-    "#V888QU8U"
+    "#R0PPCUVQQ"
    ],
    "historico": false,
    "ativa": true
